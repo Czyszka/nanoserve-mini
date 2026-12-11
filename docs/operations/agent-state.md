@@ -100,6 +100,12 @@ schema identifiers are exported from `benchmarks/scripts/_schemas.py`.
 Active issues and where each stands — the project's live pulse. One line each:
 status, not a task list. Update when work moves.
 
+- **(bez issue) — potok Qwen4 w Claude Code:** plan **draft**
+  `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (ewaluacja → harness →
+  destylacja → pakiet offline 2×A6000; nowy tor poza roadmapą). Na gałęzi
+  `claude/relaxed-brown-y9fubk` leży niezmodyfikowany szablon Karotte
+  `agent-evals/` (3.0.166, agent `claude-code`); nic nie uruchamiano.
+  Następny krok: akceptacja planu + issue, potem krok 0 (weryfikacja modelu).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy
   2026-08-11 (exporter w compose + CSV liczników + scrape job + dashboardy
