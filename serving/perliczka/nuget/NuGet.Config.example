@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+  <packageSources>
+    <clear />
+    <add key="Perliczka"
+         value="https://nuget.perliczka.local:8443/repository/nuget-group/index.json" />
+  </packageSources>
+
+  <!-- Wymagane, jesli w Visual Studio/org jest wlaczone Package Source Mapping. -->
+  <packageSourceMapping>
+    <packageSource key="Perliczka">
+      <package pattern="*" />
+    </packageSource>
+  </packageSourceMapping>
+</configuration>

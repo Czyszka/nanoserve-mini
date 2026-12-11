@@ -1,12 +1,14 @@
 # Perliczka: dwa modele na dwoch wyspach NVLink (4+4) za LiteLLM Proxy.
 #
 #   GPU 0-3  DeepSeek-V4.1-Flash-1017   vLLM  :8104   (TP4 + DSpark + KV offload CPU+dysk)
-#   GPU 4-7  MiniMax-M3.1-Flash         vLLM  :8102   (TP4 + DSpark, FP8 KV, Marlin MoE)
+#   GPU 4-7  GLM-5.3-Flash              vLLM  :8106   (TP4 + DFlash2; profil `glm`)
 #            LiteLLM Proxy              :8100 -> 4000 (routing po nazwie modelu, /v1/messages dla Claude Code)
 #            Grafana :3101, Prometheus :9190, dcgm-exporter (bez portu na hoscie)
 #
+# MiniMax-M3.1 usuniety 2026-11-17 (rezygnacja z modelu).
 # Uruchomienie: cp .env.example .env && uzupelnij sekrety, potem:
-#   docker compose up -d                            -> modele + LiteLLM
+#   docker compose up -d                            -> DeepSeek + LiteLLM
+#   docker compose up -d vllm-glm53                 -> + GLM na wyspie 4-7
 #   docker compose --profile observability up -d    -> + Prometheus/Grafana/DCGM
 # Szczegoly i zastrzezenia: README.md w tym katalogu.
 
@@ -17,9 +19,6 @@ services:
   # Wymaga vLLM >= 0.31.0 (poprawka KV offload vllm-project/vllm#57145);
   # `latest` = v0.33.0 (2026-11-02) spelnia.
   # Host RAM: ~183 GiB przypiete na tablice Engram + 32 GiB warstwy CPU KV.
-  # Odstepstwo od recepty (CUDA OOM przy starcie z domyslnymi): jawne
-  # gpu-memory-utilization / max-model-len / max-num-seqs, sterowane z .env.
-  # Z wartosciami 0.85 / 131072 / 64 startuje i dziala (potwierdzone na serwerze).
   vllm-dsv41:
     image: vllm/vllm-openai:latest
     container_name: vllm-dsv41
@@ -54,21 +53,31 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
+    # --max-model-len: model natywnie obsluguje 1,048,576 tokenow (config
+    # text_config.max_position_embeddings; YaRN x16 wzgledem 65,536), wiec
+    # wiecej nie ma sensu. Na 4xH200 przy util 0.85 vLLM raportuje 7,909,908
+    # tokenow KV w GPU (30,87 GiB na GPU), czyli pelny 1M zostawia ~7,5x
+    # wspolbieznosci; reszte doklada tier CPU (32 GiB) + katalog fs w
+    # --kv-transfer-config. Prefill dlugich promptow idzie porcjami (chunked
+    # prefill, max_num_batched_tokens=8192).
+    # UWAGA: klient (Claude Code) dla nierozpoznanej nazwy modelu zaklada 200k
+    # i tam kompaktuje - po stronie klienta trzeba ustawic
+    # CLAUDE_CODE_MAX_CONTEXT_TOKENS, inaczej ten limit nie jest uzywany.
     command: >-
       --model deepseek-ai/DeepSeek-V4.1-Flash-1017
       --served-model-name=deepseek-v4.1-flash
       --host=0.0.0.0 --port=8104
       --tokenizer-mode deepseek_v41
       --tensor-parallel-size 4
-      --gpu-memory-utilization ${DSV41_GPU_MEM_UTIL:-0.85}
-      --max-model-len ${DSV41_MAX_MODEL_LEN:-131072}
-      --max-num-seqs ${DSV41_MAX_NUM_SEQS:-64}
       --engram-config '{"cpu_offload":true}'
+      --gpu-memory-utilization ${DSV41_GPU_MEM_UTIL:-0.85}
+      --max-model-len ${DSV41_MAX_MODEL_LEN:-1048576}
+      --max-num-seqs ${DSV41_MAX_NUM_SEQS:-32}
       --tool-call-parser deepseek_v41
       --enable-auto-tool-choice
       --reasoning-parser deepseek_v41
       --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"probabilistic","rejection_sample_method":"block","enable_adaptive_verification":true}'
-      --language-model-only
+      --limit-mm-per-prompt '{"image": 64}'
       --kv-transfer-config '{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":34359738368,"blocks_per_chunk":4,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/mnt/kv_cache","n_read_threads":32,"n_write_threads":16}]}}'
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8104/health || exit 1"]
@@ -79,35 +88,131 @@ services:
     networks:
       - perliczka_net
 
-  # MiniMax-M3.1-Flash: flagi z wariantu Hopper FP8 recepty vLLM
-  # (vllm-project/vllm#63244), z dwiema zmianami:
-  #   - TP4 zamiast TP8 (jedna wyspa); recepta Hopper zaklada TP8, TP4 niezweryfikowane,
-  #   - DSpark wlaczony; upstream wylacza go na Hopperze, konfiguracja 3-tokenowa
-  #     jak w SemiAnalysis InferenceX#4423 (H200) — niezweryfikowana.
-  # Wylaczenie spekulacji: MINIMAX_SPEC_TOKENS=0 w .env NIE dziala (dspark wymaga >0) —
-  # usun linie --speculative-config.
-  # Obraz: `latest` = v0.33.0 ma juz MiniMax M3 (MiniMaxM3Sparse*, parsery minimax_m3);
-  # wczesniej wymagany byl dedykowany tag minimax-m31-flash-x86_64-cu134.
-  vllm-minimax:
+  # GLM-5.3-Flash: recepta vLLM models/zai-org/GLM-5.3-Flash.yaml, wariant FP8
+  # (domyslny); walidowana na 4xH200, TP4 (min. 386 GB VRAM).
+  # Obraz `latest` = v0.33.0: ma juz Glm5Next (z interfejsem EAGLE3, potrzebnym
+  # przez DFlash2), DFlash2DraftModel i parsery glm47. Dedykowany tag
+  # glm53-flash-x86_64-cu130 (0.28.1rc1, 2026-09-09) jest ZA STARY — DFlash2
+  # wywala sie tam na `Model does not support EAGLE3 interface`.
+  # Na Hopperze KV cache tylko BF16 — NIE dodawac `--kv-cache-dtype fp8`
+  # (to dziala wylacznie na Blackwellu). FlashInfer >= 0.6.17 jest w obrazie.
+  #
+  # UWAGA: wszystkie 8 GPU jest zajete (DeepSeek 0-3, GLM 4-7); MiniMax
+  # usuniety 2026-11-17. GLM potrzebuje calej wyspy 4xH200 - ten serwis siedzi
+  # na DRUGIEJ wyspie NVLink (4-7). Profil `glm` - domyslne
+  # `docker compose up -d` go nie rusza. Start (podaj NAZWE serwisu; samo
+  # `--profile glm up -d` podnioslby tez pozostale modele):
+  #   docker compose up -d vllm-glm53
+  #
+  # Spekulacja: zewnetrzny drafter DFlash2 (incoai/GLM-5.3-Flash-DFlash2,
+  # 2,3 GB, licencja cc-by-nc-nd-4.0), pobrany przez download-glm53-flash.sh.
+  # num_speculative_tokens=7, bo block_size draftera = 8 (recepta wymaga 7).
+  # Wymaga vLLM >= 0.29.0 (u nas `latest` = v0.33.0); na starym obrazie
+  # glm53-flash-x86_64-cu130 method=dflash konczy sie na `Model does not
+  # support EAGLE3 interface`. NIE `dspark` — to metoda DeepSeeka.
+  # Alternatywa bez draftera: wbudowany MTP (warstwa 45 checkpointu), 5 tokenow:
+  #   --speculative-config '{"method":"mtp","num_speculative_tokens":5}'
+  vllm-glm53:
+    profiles: ["glm"]
     image: vllm/vllm-openai:latest
-    container_name: vllm-minimax
-    hostname: vllm-minimax
+    container_name: vllm-glm53
+    hostname: vllm-glm53
     restart: unless-stopped
     privileged: true
     ipc: host
     ports:
-      - "${MINIMAX_HOST_PORT:-8102}:8102"
+      - "${GLM_HOST_PORT:-8106}:8106"
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    environment:
+      VLLM_WORKER_MULTIPROC_METHOD: spawn
+      NCCL_CUMEM_ENABLE: "1"
+      # Druga wyspa NVLink 4-7 (MiniMax usuniety 2026-11-17). Wyspa 0-3
+      # nalezy do DeepSeeka; zmiana na nia: GLM_CUDA_VISIBLE_DEVICES=0,1,2,3.
+      CUDA_VISIBLE_DEVICES: "${GLM_CUDA_VISIBLE_DEVICES:-4,5,6,7}"
+      VLLM_ENGINE_READY_TIMEOUT_S: "3600"
+    volumes:
+      # Wagi jako lokalny katalog (nie cache HF) — patrz download-glm53-flash.sh.
+      - ${GLM_MODEL_DIR:-/SASRAID/models/vllm_model}:/models:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # --max-model-len: model natywnie do 1,048,576 tokenow (config
+    # max_position_embeddings, bez rope_scaling). KV cache na wyspie 4-7 przy
+    # util 0.85: 2,572,860 tokenow w GPU (35,16 GiB/GPU, ~59 KB/token — 3,6x
+    # wiecej niz DeepSeek), wiec pelny 1M daje ~2,45x wspolbieznosci (przy
+    # 262144 bylo 9,8x). GLM nie ma tieru offload jak DeepSeek; przy stalym
+    # obciazeniu dlugimi sesjami mozna dodac --kv-transfer-config.
+    # UWAGA: klient zaklada teraz 1M dla kazdego modelu
+    # (CLAUDE_CODE_MAX_CONTEXT_TOKENS) — nizszy limit tutaj konczylby sie
+    # bledem "prompt too long" po przelaczeniu na /model sonnet.
+    # KV offload: tier CPU 200 GiB (214748364800 B). GLM ma ~59 KB KV/token,
+    # block_size 128 i blocks_per_chunk 4 -> chunk 512 tokenow (~30 MB), czyli
+    # ~3,6M tokenow w CPU. Tier pamieta wyeksmitowane/cache'owane prefiksy
+    # (prefix cache), ale aktywne requesty i tak musza byc w GPU — nie zwieksza
+    # limitu rownoleglych 1M requestow, tylko ogranicza ich ponowne preflille.
+    # Pinned (torch.zeros pin_memory), ~200 GiB z 2,3 TB wolnego RAM.
+    command: >-
+      --model /models/GLM-5.3-Flash
+      --served-model-name=glm-5.3-flash
+      --host=0.0.0.0 --port=8106
+      --tensor-parallel-size 4
+      --gpu-memory-utilization ${GLM_GPU_MEM_UTIL:-0.85}
+      --max-model-len ${GLM_MAX_MODEL_LEN:-1048576}
+      --max-num-seqs ${GLM_MAX_NUM_SEQS:-64}
+      --no-enable-flashinfer-autotune
+      --tool-call-parser glm47
+      --enable-auto-tool-choice
+      --reasoning-parser glm47
+      --speculative-config '{"method":"dflash","model":"/models/GLM-5.3-Flash-DFlash2","num_speculative_tokens":7}'
+      --kv-transfer-config '{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":214748364800,"blocks_per_chunk":4,"eviction_policy":"lru"}}'
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8106/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 60
+      start_period: 60m
+    networks:
+      - perliczka_net
+
+  # Qwen3.8-Flash-Next (BF16; 125B + 51B N-gram embeddings, 6B aktywnych) na
+  # wyspie 4-7, zamiennie z GLM (profil `qwen`). Przepis recipes.vllm.ai
+  # zaklada TEP8 na 8xH200; tutaj TP4 na jednej wyspie NVLink (brak ruchu
+  # cross-island, ale konfiguracja niezwalidowana przez przepis).
+  # BF16 335,28 GiB -> ~84 GiB/GPU; zostaje ~40 GiB/GPU na KV (FP8) i aktywacje.
+  # Flagi z przepisu: MTP 3, FP8 KV + indexer, Triton MoE, EP, parsery qwen3.
+  # Start (GLM musi byc zatrzymany - ta sama wyspa):
+  #   docker compose stop vllm-glm53
+  #   docker compose up -d vllm-qwen
+  # Powrot: docker compose stop vllm-qwen && docker compose start vllm-glm53
+  vllm-qwen:
+    profiles: ["qwen"]
+    image: vllm/vllm-openai:latest
+    container_name: vllm-qwen
+    hostname: vllm-qwen
+    restart: unless-stopped
+    privileged: true
+    ipc: host
+    ports:
+      - "${QWEN_HOST_PORT:-8108}:8108"
     ulimits:
       memlock: -1
       stack: 67108864
     environment:
       HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:?set HF_TOKEN in .env}
-      # Szybkie pobieranie przez backend Xet (hf_transfer jest wycofywany).
       HF_XET_HIGH_PERFORMANCE: "1"
       VLLM_WORKER_MULTIPROC_METHOD: spawn
       NCCL_CUMEM_ENABLE: "1"
-      # Wyspa NVLink 4-7.
-      CUDA_VISIBLE_DEVICES: "${MINIMAX_CUDA_VISIBLE_DEVICES:-4,5,6,7}"
+      # Rust frontend NIE ma /v1/messages (501); Claude Code wymaga Anthropic
+      # API, wiec zostajemy na Python frontend. "1" = szybszy HTTP, ale tylko
+      # OpenAI API (chat/completions).
+      VLLM_USE_RUST_FRONTEND: "0"
+      CUDA_VISIBLE_DEVICES: "${QWEN_CUDA_VISIBLE_DEVICES:-4,5,6,7}"
       VLLM_ENGINE_READY_TIMEOUT_S: "3600"
     volumes:
       - ${MODELS_DIR:-/SASRAID/models/vllm_models}:/root/.cache/huggingface
@@ -119,27 +224,89 @@ services:
               count: all
               capabilities: [gpu]
     command: >-
-      --model MiniMaxAI/MiniMax-M3.1-Flash
-      --served-model-name=minimax-m3.1-flash
-      --host=0.0.0.0 --port=8102
+      --model Qwen/Qwen3.8-Flash-Next
+      --served-model-name=qwen3.8-flash-next
+      --host=0.0.0.0 --port=8108
       --tensor-parallel-size 4
-      --block-size 128
-      --disable-hybrid-kv-cache-manager
+      --enable-expert-parallel
+      --moe-backend triton
+      --enable-prefix-caching
+      --max-num-seqs ${QWEN_MAX_NUM_SEQS:-128}
       --kv-cache-dtype fp8
       --attention-config '{"indexer_kv_dtype":"fp8"}'
-      --compilation-config '{"cudagraph_mode":"FULL_AND_PIECEWISE"}'
-      --moe-backend marlin
-      --max-model-len ${MINIMAX_MAX_MODEL_LEN:-262144}
-      --max-num-seqs ${MINIMAX_MAX_NUM_SEQS:-80}
-      --limit-mm-per-prompt '{"video":0}'
-      --gpu-memory-utilization 0.9
-      --no-enable-log-requests
-      --tool-call-parser minimax_m3
       --enable-auto-tool-choice
-      --reasoning-parser minimax_m3
-      --speculative-config '{"method":"dspark","num_speculative_tokens":${MINIMAX_SPEC_TOKENS:-3},"rejection_sample_method":"block"}'
+      --tool-call-parser qwen3_coder
+      --reasoning-parser qwen3
+      --speculative-config '{"method":"mtp","num_speculative_tokens":${QWEN_SPEC_TOKENS:-3}}'
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:8102/health || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8108/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 60
+      start_period: 60m
+    networks:
+      - perliczka_net
+
+  # Inkling-2-Small (thinkingmachines, NVFP4: 594B total / 17B active, MoE
+  # 8/384, multimodal, Apache-2.0) — wyspa 4-7, zamiennie z GLM/Qwen (profil
+  # `inkling`). Wymaga vLLM >= 0.35.0 (unreleased) -> obraz `nightly` (cu132).
+  # Wagi ~393,5 GB; na H200 TP4 przepis daje max-model-len 131072 (1M request
+  # potrzebuje 64,47 GiB KV i NIE miesci sie na TP4 — offload tego nie zmienia,
+  # bo aktywny request musi miec KV w GPU). DSpark jest wbudowany, ale WYLACZONY:
+  # implementacja Inkling2 wymaga workspace backend="mnnvl" (NVSwitch multicast),
+  # ktorego nasze 2 wyspy NVLink 4+4 nie maja (assert w dspark.py).
+  # MTP nie jest alternatywa: checkpoint to model_type=inkling2_dspark, a vLLM
+  # odrzuca method=mtp bez zgodnego draftu (dspark-only).
+  # KV CPU offload (200 GiB) pomaga wspolbieznosci/prefix cache, nie podnosi
+  # limitu pojedynczego requestu. max-num-seqs 16 zamiast 256 (przepis) —
+  # mniejsze bufory/graphy, dla CC wystarczajace.
+  # Start (GLM/Qwen musza byc zatrzymane):
+  #   docker compose stop vllm-glm53
+  #   docker compose --profile inkling up -d vllm-inkling
+  vllm-inkling:
+    profiles: ["inkling"]
+    image: vllm/vllm-openai:nightly
+    container_name: vllm-inkling
+    hostname: vllm-inkling
+    restart: unless-stopped
+    privileged: true
+    ipc: host
+    ports:
+      - "${INKLING_HOST_PORT:-8110}:8110"
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    environment:
+      HUGGING_FACE_HUB_TOKEN: ${HF_TOKEN:?set HF_TOKEN in .env}
+      HF_XET_HIGH_PERFORMANCE: "1"
+      VLLM_WORKER_MULTIPROC_METHOD: spawn
+      NCCL_CUMEM_ENABLE: "1"
+      CUDA_VISIBLE_DEVICES: "${INKLING_CUDA_VISIBLE_DEVICES:-4,5,6,7}"
+      VLLM_ENGINE_READY_TIMEOUT_S: "3600"
+    volumes:
+      - ${MODELS_DIR:-/SASRAID/models/vllm_models}:/root/.cache/huggingface
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: >-
+      --model thinkingmachines/Inkling-2-Small
+      --served-model-name=inkling-2-small
+      --host=0.0.0.0 --port=8110
+      --tensor-parallel-size 4
+      --gpu-memory-utilization ${INKLING_GPU_MEM_UTIL:-0.9}
+      --kv-cache-dtype ${INKLING_KV_DTYPE:-auto}
+      --max-model-len ${INKLING_MAX_MODEL_LEN:-131072}
+      --max-num-seqs ${INKLING_MAX_NUM_SEQS:-16}
+      --reasoning-parser inkling
+      --enable-auto-tool-choice
+      --tool-call-parser inkling
+      --kv-transfer-config '{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":214748364800,"blocks_per_chunk":4,"eviction_policy":"lru"}}'
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8110/health || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 60
@@ -148,15 +315,13 @@ services:
       - perliczka_net
 
   litellm:
-    # main-stable = ruchomy tag ostatniego wydania stable (nie nightly `latest`).
-    image: ghcr.io/berriai/litellm:main-stable
+    # Wersja przypieta na sztywno (wczesniej ruchomy tag `main-stable`).
+    image: ghcr.io/berriai/litellm:1.99.4
     container_name: litellm-perliczka
     hostname: litellm-perliczka
     restart: unless-stopped
     depends_on:
       vllm-dsv41:
-        condition: service_started
-      vllm-minimax:
         condition: service_started
     ports:
       - "${LITELLM_HOST_PORT:-8100}:4000"
@@ -179,6 +344,40 @@ services:
     networks:
       - perliczka_net
 
+  # --- Nexus: testowy proxy NuGet (profil "nuget", nie startuje z observability).
+  # Pierwsze uruchomienie trwa 1-2 min; haslo admina w /nexus-data/admin.password.
+  nexus:
+    profiles: ["nuget"]
+    image: sonatype/nexus3:latest
+    container_name: nexus-nuget
+    hostname: nexus-nuget
+    restart: unless-stopped
+    ports:
+      - "10.50.13.1:8081:8081"
+    volumes:
+      - nexus-data:/nexus-data
+    networks:
+      - perliczka_net
+
+  # Caddy: HTTPS dla Nexus (wewnetrzne CA, port 8443). Certyfikat root trzeba
+  # zaimportowac na kliencie Windows do CurrentUser\Root.
+  caddy:
+    profiles: ["nuget"]
+    image: caddy:latest
+    container_name: caddy-nuget
+    hostname: caddy-nuget
+    restart: unless-stopped
+    depends_on:
+      - nexus
+    ports:
+      - "10.50.13.1:8443:8443"
+    volumes:
+      - ./nuget:/etc/caddy:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks:
+      - perliczka_net
+
   # --- Monitoring: kopia sprawdzonego stacku z serving/compose/ (observability),
   # konfiguracja w ./monitoring. Bez image-renderera (niepotrzebny do podgladu).
   # Profil "observability": domyslnie NIE startuje. Wlaczenie:
@@ -192,7 +391,9 @@ services:
     ports:
       - "${PROMETHEUS_HOST_PORT:-9190}:9090"
     volumes:
-      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # Katalog, nie pojedynczy plik: edycja pliku przez rename nie zostawia
+      # kontenera z zamontowanym starym inode.
+      - ./monitoring/prometheus:/etc/prometheus:ro
       - ${PROMETHEUS_DATA_DIR:-/home/ubuntusrv2/perliczka_proj/prometheus-data}:/prometheus
     command:
       - "--config.file=/etc/prometheus/prometheus.yml"
@@ -222,6 +423,27 @@ services:
     networks:
       - perliczka_net
 
+  ipmi-exporter:
+    profiles: ["observability"]
+    # Lokalny KCS: /dev/ipmi0. Obraz domyslnie dziala jako nobody, a FreeIPMI
+    # wymaga roota do /dev/ipmi0 - dlatego user 0:0 + device + SYS_RAWIO.
+    image: prometheuscommunity/ipmi-exporter:v1.10.1
+    container_name: ipmi-exporter-perliczka
+    hostname: ipmi-exporter-perliczka
+    restart: unless-stopped
+    user: "0:0"
+    devices:
+      - /dev/ipmi0:/dev/ipmi0
+    cap_add:
+      - SYS_RAWIO
+    volumes:
+      - ./monitoring/ipmi/ipmi.yml:/etc/ipmi_exporter.yml:ro
+    command:
+      - "--config.file=/etc/ipmi_exporter.yml"
+      - "--web.listen-address=:9290"
+    networks:
+      - perliczka_net
+
   dcgm-exporter:
     profiles: ["observability"]
     # Ten sam tag co w serving/compose (zweryfikowany 2026-08-11, DCGM 4.5.2 / exporter 4.8.1).
@@ -248,6 +470,11 @@ services:
               capabilities: [gpu]
     networks:
       - perliczka_net
+
+volumes:
+  nexus-data:
+  caddy-data:
+  caddy-config:
 
 networks:
   perliczka_net:

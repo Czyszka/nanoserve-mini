@@ -1,9 +1,15 @@
-# LiteLLM Proxy dla stacku perliczka. Routing po polu `model`:
+# LiteLLM Proxy dla perliczka. Routing po polu `model`:
 #   deepseek-v4.1-flash -> vllm-dsv41:8104
-#   minimax-m3.1-flash  -> vllm-minimax:8102
-# Claude Code wola /v1/messages (Anthropic API); LiteLLM tlumaczy je na
-# OpenAI chat completions vLLM-a. Nazwy modeli = ANTHROPIC_DEFAULT_*_MODEL
-# w claude-code.env.example.
+#   inkling-2-small     -> vllm-inkling:8110 (profil `inkling`, wyspa 4-7, model pomocniczy)
+# GLM-5.3-Flash usuniety z proxy 2026-12-02 (zastapiony Inklingiem). Kontener
+# vllm-glm53 i profil `glm` zostaja w compose jako rollback, ale proxy go nie
+# serwuje — klienci nie widza tej nazwy na /v1/models ani /model list.
+# MiniMax usuniety z proxy i z compose 2026-11-17 (rezygnacja z modelu).
+# Claude Code wola /v1/messages (Anthropic API); vLLM 0.33 wystawia ten
+# endpoint natywnie, wiec LiteLLM przekazuje zadanie bez tlumaczenia na OpenAI.
+# supported_endpoints ponizej to wlasnie opt-in do tego pass-through
+# (model_info.supported_endpoints zawierajace "/v1/messages" w LiteLLM 1.99.4).
+# Nazwy modeli = ANTHROPIC_DEFAULT_*_MODEL w claude-code.env.
 
 model_list:
   - model_name: deepseek-v4.1-flash
@@ -11,12 +17,36 @@ model_list:
       model: hosted_vllm/deepseek-v4.1-flash
       api_base: http://vllm-dsv41:8104/v1
       api_key: dummy
+    model_info:
+      # DeepSeek V4.1 Flash ma wieżę wizyjną (vision_config w checkpointcie).
+      # Bez tej flagi LiteLLM 1.99.4 nie ogłasza obsługi obrazów klientom.
+      supports_vision: true
+      supported_endpoints:
+        - /v1/chat/completions
+        - /v1/messages
 
-  - model_name: minimax-m3.1-flash
+  # Inkling-2-Small — wyspa 4-7, TP4, natywne 1M, bez spekulacji (DSpark
+  # wymaga NVSwitch multicast, MTP odrzucony przez checkpoint dspark-only).
+  - model_name: inkling-2-small
     litellm_params:
-      model: hosted_vllm/minimax-m3.1-flash
-      api_base: http://vllm-minimax:8102/v1
+      model: hosted_vllm/inkling-2-small
+      api_base: http://vllm-inkling:8110/v1
       api_key: dummy
+    model_info:
+      # `id` = nazwa modelu (domyslnie LiteLLM generuje losowy hash). Router
+      # rejestruje pelny model_info pod `id`; sciezka /v1/messages szuka
+      # capability po samej nazwie modelu (bez prefiksu providera), wiec bez
+      # wpisu pod nazwa flaga ponizej nie jest widoczna.
+      id: inkling-2-small
+      supported_endpoints:
+        - /v1/chat/completions
+        - /v1/messages
+      # Bez tego LiteLLM 1.99.4 uznaje model za "bez extended thinking" i WYCINA
+      # `thinking` + `output_config.effort` z requestu CC (warning "Dropping
+      # adaptive `thinking`/`output_config.effort`"). vLLM obsluguje ten
+      # interfejs natywnie, wiec deklarujemy go, zeby effort (low/high) dochodzil
+      # do Inklinga zamiast byc wycinany lub mapowany na domyslne `max`.
+      supports_adaptive_thinking: true
 
 litellm_settings:
   # Claude Code wysyla parametry Anthropic-specyficzne; nieobslugiwane przez
