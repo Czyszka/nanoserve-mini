@@ -1,6 +1,6 @@
 # Potok poprawy Qwen4 w Claude Code (ewaluacja → harness → destylacja → pakiet offline)
 
-**Status:** draft (do akceptacji; issue jeszcze nie założone)
+**Status:** aktywny (zaakceptowany 2026-12-11; issue: #52)
 **Data:** 2026-12-11
 **Zakres względem roadmapy:** nowy tor poza `docs/project/roadmap.md`. Roadmapy
 nie zmieniamy; w jej zakresie mieści się tylko pomiar serwera pod ruchem
@@ -27,8 +27,10 @@ potoku. Zestaw ewaluacyjny i zbiór trajektorii zostają.
 - Sprzęt docelowy: 2× RTX A6000 (Ampere, bez natywnego FP8).
 - Nauczyciele: tylko modele o otwartych wagach z perliczki
   (`deepseek-v4.1-flash`, `inkling-2-small`).
-- Harness: Claude Code; runner ewaluacji: Karotte (`agent-evals/`, agent
-  `claude-code`, provider `hosted_vllm`, `--proxy` na LiteLLM :8100).
+- Harness: Claude Code przez LiteLLM :8100. Runner: do rozstrzygnięcia w
+  kroku 0 (patrz §2b) — bezpośrednio w obrazach zadań albo Karotte
+  (`agent-evals/`).
+- Zadania: prawdziwe zgłoszenia z GitHuba (§2a), nie zadania generowane.
 
 **Miara sukcesu:** odsetek rozwiązanych zadań odłożonych, mierzony na
 artefakcie w docelowej kwantyzacji. Wartość „X %" ustalamy po kroku 2 (baza).
@@ -38,13 +40,60 @@ artefakcie w docelowej kwantyzacji. Wartość „X %" ustalamy po kroku 2 (baza)
 | # | Krok | Wynik | Zależne od modelu |
 |---|---|---|---|
 | 0 | Weryfikacja modelu: rozmiar wag, kwantyzacja mieszcząca się w 96 GB z kontekstem ≥ 64k, parser tool-calli w vLLM, `/v1/messages` | Notatka „jak serwować na H200 i na A6000" | tak |
-| 1 | Zestaw ewaluacyjny: zadania C#/Python z testami, podział trening/odłożone od pierwszego dnia | Zamrożony zestaw odłożony | nie |
+| 1 | Zestaw ewaluacyjny z gotowych zbiorów (§2a); podział trening/odłożone **po repozytoriach** od pierwszego dnia | Zamrożony zestaw odłożony | nie |
 | 2 | Baza: model standardowy w docelowej kwantyzacji, 5 powtórzeń na zadanie | Wynik bazowy + rozrzut (próg istotności) | nazwa modelu |
 | 3 | Strojenie harnessu: parser, okno i próg kompakcji, thinking, limit wyjścia, mapowanie ról | Najlepsza konfiguracja bez treningu | tak |
-| 4 | Fabryka danych: zadania generowane → przebiegi nauczycieli → filtr udanych | Zbiór trajektorii w formacie Claude Code | nie |
+| 4 | Fabryka danych: zadania treningowe (§2a) → przebiegi nauczycieli → zapis surowych żądań z LiteLLM → filtr udanych → render szablonem ucznia | Zbiór trajektorii w formacie Claude Code | nie |
 | 5 | Trening: LoRA sparametryzowana modelem bazowym | Adapter + wynik na zestawie odłożonym | nazwa, hiperparametry |
 | 6 | Pakiet offline: scalenie, kwantyzacja, compose dla 2×A6000, ustawienia Claude Code | Paczka do przeniesienia | format kwantyzacji |
 | 7 | Raport: baza vs harness vs dotrenowany | Write-up w `docs/` | nie |
+
+## 2a. Źródła zadań
+
+| Rola | C# | Python |
+|---|---|---|
+| Zestaw odłożony | **SWE-Sharp-Bench** (150 zadań, 17 repozytoriów) | podzbiór SWE-bench Verified |
+| Trening | zgłoszenia wydobyte potokiem SWE-Sharp-Bench z **innych** repozytoriów (licencje MIT/Apache) | SWE-Gym |
+
+Zadania generowane tylko jako uzupełnienie, gdy trajektorii C# będzie za mało.
+Wydobywanie własnych zgłoszeń C# zaczyna się dopiero w etapie II.
+
+## 2b. Krok 0 — ustalenia z 2026-12-11 (źródła publiczne, bez serwera)
+
+**SWE-Sharp-Bench** (`microsoft/prose`, `misc/SWE-Sharp-Bench`; kod MIT, dane
+CDLA-Permissive-2.0):
+
+- Format SWE-bench: `base_commit`, `patch`, `test_patch`, `FAIL_TO_PASS`,
+  `PASS_TO_PASS`. Harness ocenia **patch** w obrazie dockera per zadanie
+  (`python -m swe_sharp_bench.cli --predictions_path ...`); sam agenta nie
+  uruchamia.
+- W repo są też skrypty potoku: `get_top_repos.py`, `scrape_instances.py`,
+  `run_instances.py` (filtr wykonaniem) — do wydobycia zadań treningowych.
+- Rozkład jest skośny: Avalonia 41 zadań (27 %), MessagePack-CSharp 18,
+  Polly 14, serilog 12, spectre.console 10, efcore 9. Wynik raportować także
+  per repozytorium. Zgłoszenia z lat 2020–2025 (kontaminacja prawdopodobna;
+  dla porównania „przed/po" na tym samym modelu nieistotna).
+- Punkt odniesienia z tablicy autorów (2025-08): 8–47 % rozwiązanych,
+  zależnie od modelu i agenta.
+
+**Qwen4-35B-A3B** (fakty z bloga vLLM i poradników; karta modelu na HF
+niedostępna z sesji roboczej — **do potwierdzenia**):
+
+- Serwowanie: obraz `vllm/vllm-openai:qwen4` (wydanie 0.34.0 jest starsze niż
+  model), `--tool-call-parser qwen4 --reasoning-parser qwen4
+  --enable-auto-tool-choice`; istnieje checkpoint `Qwen/Qwen4-35B-A3B-FP8`.
+- Rozmiar FP8 wg poradnika: ~39,7 GB na GPU + ~20,5 GB RAM hosta na tablicę
+  osadzeń n-gramowych. W 2×48 GB mieści się z zapasem na KV.
+- **RTX A6000 (Ampere) nie ma na liście sprzętu w przepisie vLLM.** Otwarte:
+  czy jądra nowej architektury (GDN + sparse attention) i FP8 działają na
+  Ampere; alternatywa to GGUF (llama.cpp).
+- Dotrenowanie: README Qwen4 wskazuje Unsloth, Swift i LLaMA-Factory;
+  obsługa LoRA dla tej architektury i `--lora-modules` w vLLM — niepotwierdzone.
+
+**Wniosek dla runnera:** zadania przychodzą jako obrazy per repozytorium, a
+ocena to porównanie patcha z testami. Najprostsza ścieżka: uruchomić
+`claude -p` w obrazie zadania, zebrać `git diff`, ocenić harnessem zbioru.
+Karotte nie jest do tego potrzebna; decyzja o losie `agent-evals/` po pilocie.
 
 ## 3. Etapy
 
@@ -76,6 +125,8 @@ publiczne tablice wyników.
 
 ## 6. Otwarte
 
-- Założyć issue („co i dlaczego") i podpiąć tu numer.
-- Skąd zadania C#: własne generowane czy adaptacja publicznych zbiorów.
-- Runtime Karotte na serwerze: docker czy Firecracker.
+- Potwierdzić na karcie modelu: rozmiary wag, minimalna wersja vLLM, LoRA.
+- Sprawdzić Qwen4 na realnej karcie RTX A6000 (H200 nie odtworzy ograniczeń
+  Ampere).
+- Pilot runnera: 3–5 zadań SWE-Sharp-Bench, Claude Code + `deepseek-v4.1-flash`.
+- Los `agent-evals/` (Karotte): zostaje, jeśli przyda się w etapie II.
