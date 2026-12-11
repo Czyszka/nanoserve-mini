@@ -3,6 +3,11 @@
 .env.*
 !.env.example
 
+# Local serving secrets/generated TLS
+serving/**/claude-code.env
+serving/**/caddy-root.crt
+serving/**/.secrets/
+
 # Python
 .venv/
 __pycache__/

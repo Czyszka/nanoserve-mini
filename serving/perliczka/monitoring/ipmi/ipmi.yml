@@ -1,0 +1,11 @@
+# Konfiguracja ipmi_exporter dla lokalnego KCS (/dev/ipmi0).
+# Prometheus scrapuje zwykłe /metrics; moduł "default" jest używany domyślnie.
+modules:
+  default:
+    collectors:
+      - bmc
+      - ipmi
+      - dcmi
+      - chassis
+      - sel
+      - sel-events
