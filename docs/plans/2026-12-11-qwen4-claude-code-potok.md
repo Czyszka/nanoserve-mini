@@ -27,9 +27,9 @@ potoku. Zestaw ewaluacyjny i zbiór trajektorii zostają.
 - Sprzęt docelowy: 2× RTX A6000 (Ampere, bez natywnego FP8).
 - Nauczyciele: tylko modele o otwartych wagach z perliczki
   (`deepseek-v4.1-flash`, `inkling-2-small`).
-- Harness: Claude Code przez LiteLLM :8100. Runner: do rozstrzygnięcia w
-  kroku 0 (patrz §2b) — bezpośrednio w obrazach zadań albo Karotte
-  (`agent-evals/`).
+- Harness: Claude Code przez LiteLLM :8100. **Runner: Karotte**
+  (`agent-evals/`, agent `claude-code`, provider `hosted_vllm`) — decyzja
+  2026-12-12; jeden runner dla ewaluacji i dla rolloutów treningowych (§2c).
 - Zadania: prawdziwe zgłoszenia z GitHuba (§2a), nie zadania generowane.
 
 **Miara sukcesu:** odsetek rozwiązanych zadań odłożonych, mierzony na
@@ -90,10 +90,38 @@ niedostępna z sesji roboczej — **do potwierdzenia**):
 - Dotrenowanie: README Qwen4 wskazuje Unsloth, Swift i LLaMA-Factory;
   obsługa LoRA dla tej architektury i `--lora-modules` w vLLM — niepotwierdzone.
 
-**Wniosek dla runnera:** zadania przychodzą jako obrazy per repozytorium, a
-ocena to porównanie patcha z testami. Najprostsza ścieżka: uruchomić
-`claude -p` w obrazie zadania, zebrać `git diff`, ocenić harnessem zbioru.
-Karotte nie jest do tego potrzebna; decyzja o losie `agent-evals/` po pilocie.
+**Wniosek dla runnera:** zadania przychodzą jako obrazy per zadanie
+(Ubuntu 22.04, repo w `/testbed`), a ocena to porównanie patcha z testami.
+Karotte buduje jeden obraz na środowisko (Amazon Linux 2023), więc zadań nie
+da się podpiąć wprost — trzeba je przenieść (§2c).
+
+## 2c. Karotte jako runner (decyzja 2026-12-12)
+
+Zgłoszenia SWE-Sharp-Bench stają się zadaniami Karotte:
+
+- **Zadanie = instancja zbioru.** `pre_hook` wystawia repo na `base_commit`
+  w katalogu ucznia; instrukcja kroku = `problem_statement`.
+- **Sędzia = testy z `test_patch`.** Ocena na kopii niedostępnej dla agenta:
+  nałożenie `test_patch`, uruchomienie `FAIL_TO_PASS` i `PASS_TO_PASS`.
+- **Zależności offline.** SDK .NET i pakiety NuGet w obrazie (uczeń nie ma
+  sieci); punkt wyjścia: skrypty `setup_env.sh` / `setup_repo.sh` harnessu
+  zbioru oraz toolchain `csharp` z szablonu `language-toolchains`.
+- **Jeden obraz na repozytorium**, nie na cały zbiór (17 repozytoriów z różnymi
+  wersjami SDK nie zmieści się rozsądnie w jednym obrazie).
+
+Koszt i skutki:
+
+- Przeniesienie jest droższe niż uruchomienie agenta w gotowych obrazach.
+- Wyniki nie będą ściśle porównywalne z tablicą autorów (inny obraz bazowy,
+  inny sędzia). Dla porównania „przed/po" na tym samym modelu to bez znaczenia.
+- Zysk: ten sam runner, transkrypt i księgowanie tokenów w ewaluacji i w
+  treningu oraz ocena odporna na podmianę testów — istotne w rundach, w
+  których uczeń uczy się na własnych przebiegach.
+
+**Pilot (warunek wejścia w krok 1):** jedno małe repozytorium (kandydat:
+`serilog/serilog`, 12 zadań) przeniesione do Karotte i zwalidowane: patch
+wzorcowy daje wynik 1, pusty patch daje 0. Jeśli przeniesienie jednego
+repozytorium zajmie więcej niż ~3 dni, wracamy do decyzji o runnerze.
 
 ## 3. Etapy
 
@@ -128,5 +156,6 @@ publiczne tablice wyników.
 - Potwierdzić na karcie modelu: rozmiary wag, minimalna wersja vLLM, LoRA.
 - Sprawdzić Qwen4 na realnej karcie RTX A6000 (H200 nie odtworzy ograniczeń
   Ampere).
-- Pilot runnera: 3–5 zadań SWE-Sharp-Bench, Claude Code + `deepseek-v4.1-flash`.
-- Los `agent-evals/` (Karotte): zostaje, jeśli przyda się w etapie II.
+- Pilot Karotte wg §2c (jedno repozytorium, walidacja patchem wzorcowym),
+  potem pierwsze przebiegi Claude Code + `deepseek-v4.1-flash`.
+- Runtime Karotte na serwerze: docker czy Firecracker.
