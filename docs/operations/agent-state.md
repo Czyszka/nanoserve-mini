@@ -107,9 +107,11 @@ status, not a task list. Update when work moves.
   SWE-Gym). Krok 0 rozpoczęty ze źródeł publicznych (ustalenia w §2b planu);
   nic nie uruchamiano na serwerze. **Runner: Karotte** (decyzja 2026-12-12,
   §2c planu); na gałęzi `claude/relaxed-brown-y9fubk` leży jeszcze
-  niezmodyfikowany szablon `agent-evals/`. Następny krok: pilot — jedno
-  repozytorium SWE-Sharp-Bench przeniesione do Karotte i zwalidowane patchem
-  wzorcowym; równolegle potwierdzić Qwen4 na RTX A6000.
+  niezmodyfikowany szablon `agent-evals/`. **Następny krok: sesja serwerowa**
+  `docs/plans/2026-12-14-agent-evals-przygotowanie-srodowiska.md` (draft:
+  instalacja Karotte, budowa obrazu, przebiegi `builtin` i `claude-code` na
+  obu modelach, jedno zadanie serilog z SWE-Sharp-Bench). Potem: przeniesienie
+  `serilog/serilog` do Karotte; równolegle potwierdzić Qwen4 na RTX A6000.
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy
   2026-08-11 (exporter w compose + CSV liczników + scrape job + dashboardy
