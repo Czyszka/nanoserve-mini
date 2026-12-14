@@ -106,7 +106,7 @@ status, not a task list. Update when work moves.
   prawdziwe zgłoszenia (C#: SWE-Sharp-Bench, Python: SWE-bench Verified /
   SWE-Gym). Krok 0 rozpoczęty ze źródeł publicznych (ustalenia w §2b planu);
   nic nie uruchamiano na serwerze. **Runner: Karotte** (decyzja 2026-12-12,
-  §2c planu); na gałęzi `claude/relaxed-brown-y9fubk` leży jeszcze
+  §2c planu); w repo leży jeszcze
   niezmodyfikowany szablon `agent-evals/`. **Następny krok: sesja serwerowa**
   `docs/plans/2026-12-14-agent-evals-przygotowanie-srodowiska.md` (draft:
   instalacja Karotte, budowa obrazu, przebiegi `builtin` i `claude-code` na

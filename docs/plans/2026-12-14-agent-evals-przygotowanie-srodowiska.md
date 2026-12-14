@@ -57,7 +57,7 @@ Ustaw trzy ścieżki pod swój serwer (pierwsze dwie to jedyne miejsca do edycji
 ```bash
 REPO=$HOME/nanoserve-mini                      # checkout tego repo
 PERL=$REPO/serving/perliczka                   # katalog z docker-compose.yml i .env perliczki
-BRANCH=claude/relaxed-brown-y9fubk             # po merge'u: main
+BRANCH=main
 ```
 
 ```bash
