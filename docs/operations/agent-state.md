@@ -106,10 +106,13 @@ status, not a task list. Update when work moves.
   prawdziwych zgłoszeń). **Sesja 2026-12-16 wykonana** (`dd01a29`,
   `results/raw/2026-12-16_agent_evals_env/`, wyniki w §2d planu): obraz
   Karotte zbudowany, `builtin` i `claude-code` przechodzą zadanie próbne na
-  DeepSeek i Inkling. **Otwarte:** poprawka wzorcowa `serilog__serilog-2116`
-  w harnessie SWE-Sharp-Bench wyszła jako nierozwiązana (diagnoza przed
-  przenoszeniem zadań do Karotte); proxy z piaskownicy idzie przez nietrwały
-  kontener pomocniczy; `/` zajęty w 96 %; wagi Qwen4 niepobrane. Compose
+  DeepSeek i Inkling. Harness SWE-Sharp-Bench wymagał poprawki (`449a4e9`,
+  patch w `results/raw/2026-12-16_agent_evals_env/`); po niej poprawka
+  wzorcowa `serilog__serilog-2116` jest zaliczana. **Następny krok: sesja
+  serwerowa** `docs/plans/2026-12-16-agent-evals-walidacja-gold-i-porzadki.md`
+  (draft: walidacja 12 zadań serilog + 12 z innych repozytoriów, dysk, sieć
+  piaskownicy, wagi Qwen4 w tle). **Otwarte:** proxy z piaskownicy idzie przez
+  nietrwały kontener pomocniczy; `/` zajęty w 96 %; wagi Qwen4 niepobrane. Compose
   perliczki poprawiony pod realne ustawienia Inkling (1M, util 0,95).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy

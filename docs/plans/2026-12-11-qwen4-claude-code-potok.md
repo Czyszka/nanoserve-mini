@@ -134,7 +134,7 @@ surowych, nie tylko na NOTES).
 | B — fałszywy model | OK, 2/2 kroki |
 | C — `builtin` | OK na obu modelach, 2/2 kroki |
 | D — `claude-code` | OK na obu modelach, 2/2 kroki, tool-calling działa |
-| E — SWE-Sharp-Bench, poprawka wzorcowa `serilog__serilog-2116` | **nierozwiązane** (0 błędów harnessu, obrazy zbudowane, 9 min 43 s) |
+| E — SWE-Sharp-Bench, poprawka wzorcowa `serilog__serilog-2116` | najpierw nierozwiązane; **po poprawce harnessu zaliczone** (`449a4e9`: FAIL_TO_PASS 1/1, PASS_TO_PASS 3/3, 1 min 55 s) |
 | F — Inkling | `max_model_len` 1 048 576, `GPU_MEM_UTIL` 0,95, `KV_DTYPE` auto |
 | G — wagi Qwen4 | pominięte: katalog modeli jest własnością roota |
 
@@ -155,9 +155,13 @@ Obserwacje:
 
 Otwarte po sesji (blokują krok 1):
 
-1. Diagnoza E: `report.json` i `test_output.txt` dla `serilog__serilog-2116`
-   z katalogu logów harnessu; powtórka walidacji na 2–3 innych zadaniach, żeby
-   odróżnić wadę jednego zadania od wady środowiska.
+1. ~~Diagnoza E~~ — zrobiona na serwerze (`449a4e9`). Przyczyna: błąd w
+   publicznym harnessie (`create_scripts.py`: warunek `'dotnet' in instance`
+   nigdy nie jest prawdziwy, więc po `--filter` trafiały ścieżki plików `.cs`
+   zamiast filtra testów → MSB1008). Poprawka:
+   `results/raw/2026-12-16_agent_evals_env/swe-sharp-bench-harness-fix.patch`.
+   Zwalidowana na **jednym** zadaniu; walidacja szersza w sesji
+   `docs/plans/2026-12-16-agent-evals-walidacja-gold-i-porzadki.md`.
 2. Stałe połączenie piaskownicy z LiteLLM zamiast kontenera pomocniczego.
 3. Miejsce na dysku dla obrazów i wag; prawo zapisu do katalogu modeli.
 
