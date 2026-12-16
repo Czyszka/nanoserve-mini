@@ -1,0 +1,18 @@
+diff --git a/misc/SWE-Sharp-Bench/harness/swe_sharp_bench/create_scripts.py b/misc/SWE-Sharp-Bench/harness/swe_sharp_bench/create_scripts.py
+index 78d56c4..532a67c 100644
+--- a/misc/SWE-Sharp-Bench/harness/swe_sharp_bench/create_scripts.py
++++ b/misc/SWE-Sharp-Bench/harness/swe_sharp_bench/create_scripts.py
+@@ -100,10 +100,10 @@ def get_test_directives(instance: SWEbenchInstance) -> list:
+     Returns:
+         directives (list): List of test directives
+     """
+-    if instance["repo"] in ["chocolatey/choco", "dotnet/BenchmarkDotNet", "ardalis/CleanArchitecture", "AvaloniaUI__Avalonia"]:
++    if instance["repo"] in ["chocolatey/choco", "dotnet/BenchmarkDotNet", "ardalis/CleanArchitecture", "AvaloniaUI/Avalonia"]:
+         return []
+-
+-    if 'dotnet' in instance:
++
++    if instance.get("repo") in MAP_REPO_VERSION_TO_SPECS_CS:
+         all_tests_to_run = instance.get("FAIL_TO_PASS", []) + instance.get("PASS_TO_PASS", [])
+         filter_subset = "\"" + " | ".join([f"FullyQualifiedName~{test}" for test in all_tests_to_run]) + "\""
+         return [filter_subset]

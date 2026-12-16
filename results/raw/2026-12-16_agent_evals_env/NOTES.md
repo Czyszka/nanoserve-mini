@@ -8,3 +8,5 @@
 - 11:32 G: pominięte - MODELS_DIR=/SASRAID/models/vllm_models jest root-owned (drwxr-xr-x), brak prawa zapisu dla ubuntusrv2
 - 11:41 Cz.7: microsoft/prose sklonowane lokalnie do /home/ubuntusrv2/work/prose (sparse misc/SWE-Sharp-Bench, venv w harness/.venv) do reuzycia; 150 instancji przekonwertowane do JSON
 - 11:52 E: serilog-2116 gold resolved=0/1 (unresolved, errors=0, empty_patches=0; obrazy zbudowane, czas 9m43s) - patrz sharp_gold.log
+- 13:27 E diagnoza: eval.sh po --filter doklejal sciezki .cs z test_patch zamiast filtra (create_scripts.py: if 'dotnet' in instance nigdy prawdziwe) -> MSB1008. Poprawka w ~/work/prose (swe-sharp-bench-harness-fix.patch) + wyjatek AvaloniaUI/Avalonia.
+- 13:27 E po poprawce: validate-gold-fix resolved=1/1 (FAIL_TO_PASS 1/1, PASS_TO_PASS 3/3, 5/5 testow passed, 1m55s) - sharp_gold_fix.log, sharp_gold_fix_report.json
