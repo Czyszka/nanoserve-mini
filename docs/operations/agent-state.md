@@ -100,18 +100,17 @@ schema identifiers are exported from `benchmarks/scripts/_schemas.py`.
 Active issues and where each stands — the project's live pulse. One line each:
 status, not a task list. Update when work moves.
 
-- **#52 — potok Qwen4 w Claude Code:** plan **aktywny**
+- **#52 — potok Qwen4 w Claude Code:** plan nadrzędny
   `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (ewaluacja → harness →
-  destylacja LoRA → pakiet offline 2×A6000; nowy tor poza roadmapą). Zadania:
-  prawdziwe zgłoszenia (C#: SWE-Sharp-Bench, Python: SWE-bench Verified /
-  SWE-Gym). Krok 0 rozpoczęty ze źródeł publicznych (ustalenia w §2b planu);
-  nic nie uruchamiano na serwerze. **Runner: Karotte** (decyzja 2026-12-12,
-  §2c planu); w repo leży jeszcze
-  niezmodyfikowany szablon `agent-evals/`. **Następny krok: sesja serwerowa**
-  `docs/plans/2026-12-14-agent-evals-przygotowanie-srodowiska.md` (draft:
-  instalacja Karotte, budowa obrazu, przebiegi `builtin` i `claude-code` na
-  obu modelach, jedno zadanie serilog z SWE-Sharp-Bench). Potem: przeniesienie
-  `serilog/serilog` do Karotte; równolegle potwierdzić Qwen4 na RTX A6000.
+  destylacja LoRA → pakiet offline 2×A6000; runner Karotte, zadania z
+  prawdziwych zgłoszeń). **Sesja 2026-12-16 wykonana** (`dd01a29`,
+  `results/raw/2026-12-16_agent_evals_env/`, wyniki w §2d planu): obraz
+  Karotte zbudowany, `builtin` i `claude-code` przechodzą zadanie próbne na
+  DeepSeek i Inkling. **Otwarte:** poprawka wzorcowa `serilog__serilog-2116`
+  w harnessie SWE-Sharp-Bench wyszła jako nierozwiązana (diagnoza przed
+  przenoszeniem zadań do Karotte); proxy z piaskownicy idzie przez nietrwały
+  kontener pomocniczy; `/` zajęty w 96 %; wagi Qwen4 niepobrane. Compose
+  perliczki poprawiony pod realne ustawienia Inkling (1M, util 0,95).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy
   2026-08-11 (exporter w compose + CSV liczników + scrape job + dashboardy

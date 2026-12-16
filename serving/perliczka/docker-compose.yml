@@ -250,9 +250,14 @@ services:
   # Inkling-2-Small (thinkingmachines, NVFP4: 594B total / 17B active, MoE
   # 8/384, multimodal, Apache-2.0) — wyspa 4-7, zamiennie z GLM/Qwen (profil
   # `inkling`). Wymaga vLLM >= 0.35.0 (unreleased) -> obraz `nightly` (cu132).
-  # Wagi ~393,5 GB; na H200 TP4 przepis daje max-model-len 131072 (1M request
-  # potrzebuje 64,47 GiB KV i NIE miesci sie na TP4 — offload tego nie zmienia,
-  # bo aktywny request musi miec KV w GPU). DSpark jest wbudowany, ale WYLACZONY:
+  # Wagi ~393,5 GB; przepis dla H200 TP4 daje max-model-len 131072 (1M request
+  # potrzebuje 64,47 GiB KV). Stan na serwerze 2026-12-16: dziala z pelnym
+  # oknem 1048576 przy INKLING_GPU_MEM_UTIL=0.95 i INKLING_KV_DTYPE=auto
+  # (potwierdzone przez /v1/models: max_model_len=1048576;
+  # results/raw/2026-12-16_agent_evals_env/). Przy OOM na starcie: wroc do
+  # INKLING_MAX_MODEL_LEN=131072. Offload nie podnosi limitu pojedynczego
+  # requestu (aktywny request musi miec KV w GPU). DSpark jest wbudowany, ale
+  # WYLACZONY:
   # implementacja Inkling2 wymaga workspace backend="mnnvl" (NVSwitch multicast),
   # ktorego nasze 2 wyspy NVLink 4+4 nie maja (assert w dspark.py).
   # MTP nie jest alternatywa: checkpoint to model_type=inkling2_dspark, a vLLM
@@ -297,9 +302,9 @@ services:
       --served-model-name=inkling-2-small
       --host=0.0.0.0 --port=8110
       --tensor-parallel-size 4
-      --gpu-memory-utilization ${INKLING_GPU_MEM_UTIL:-0.9}
+      --gpu-memory-utilization ${INKLING_GPU_MEM_UTIL:-0.95}
       --kv-cache-dtype ${INKLING_KV_DTYPE:-auto}
-      --max-model-len ${INKLING_MAX_MODEL_LEN:-131072}
+      --max-model-len ${INKLING_MAX_MODEL_LEN:-1048576}
       --max-num-seqs ${INKLING_MAX_NUM_SEQS:-16}
       --reasoning-parser inkling
       --enable-auto-tool-choice

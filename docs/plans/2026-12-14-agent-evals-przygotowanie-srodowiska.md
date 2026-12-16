@@ -1,6 +1,12 @@
 # Sesja serwerowa — przygotowanie środowiska Karotte + Claude Code na modelach perliczki (#52)
 
-**Status:** draft → aktywny w dniu sesji
+**Status:** zamknięty — sesja wykonana 2026-12-16 (commit `dd01a29`,
+`results/raw/2026-12-16_agent_evals_env/`). Bramki A, B, D i wynik C: OK.
+E: poprawka wzorcowa serilog-2116 **nie przeszła** (do diagnozy). G pominięte
+(katalog modeli należy do roota). Odstępstwa od planu: sesję prowadził agent
+(Claude Code + DeepSeek) w worktree; kontener z domyślnego bridge nie osiąga
+hosta na :8100, więc proxy poszło przez pomocniczy kontener
+`agent-evals-proxy` (bridge + `perliczka_net`). Wnioski: plan nadrzędny §2d.
 **Maszyna:** ubuntusrv2 (8×H200 NVL). Wszystko lokalnie na serwerze — żadnych
 usług chmurowych; internet tylko do jednorazowych pobrań (obrazy, binarka
 Claude Code, wagi).

@@ -123,6 +123,44 @@ Koszt i skutki:
 wzorcowy daje wynik 1, pusty patch daje 0. Jeśli przeniesienie jednego
 repozytorium zajmie więcej niż ~3 dni, wracamy do decyzji o runnerze.
 
+## 2d. Wyniki sesji 2026-12-16 (przygotowanie środowiska)
+
+Źródło: `results/raw/2026-12-16_agent_evals_env/` (zweryfikowane na plikach
+surowych, nie tylko na NOTES).
+
+| Bramka | Wynik |
+|---|---|
+| A — obraz Karotte (docker) | OK, 1,19 GB, Claude Code 2.1.332 w obrazie |
+| B — fałszywy model | OK, 2/2 kroki |
+| C — `builtin` | OK na obu modelach, 2/2 kroki |
+| D — `claude-code` | OK na obu modelach, 2/2 kroki, tool-calling działa |
+| E — SWE-Sharp-Bench, poprawka wzorcowa `serilog__serilog-2116` | **nierozwiązane** (0 błędów harnessu, obrazy zbudowane, 9 min 43 s) |
+| F — Inkling | `max_model_len` 1 048 576, `GPU_MEM_UTIL` 0,95, `KV_DTYPE` auto |
+| G — wagi Qwen4 | pominięte: katalog modeli jest własnością roota |
+
+Obserwacje:
+
+- **Narzut Claude Code:** ~19,2 tys. tokenów wejścia na wywołanie na DeepSeek
+  i ~22,0 tys. na Inkling (prompt systemowy + narzędzia), wobec ~1 tys. dla
+  `builtin`. Zadanie próbne: 4–5 wywołań, czyli 77–111 tys. tokenów wejścia
+  łącznie. Transkrypt raportuje `cache_read_tokens: 0` — trafienia prefix
+  cache trzeba czytać z metryk vLLM, nie z transkryptu.
+- **Sieć:** kontener na domyślnym bridge nie osiąga `host:8100` (timeout).
+  Obejście z sesji (`agent-evals-proxy`, adres `172.17.0.2:8100`) jest
+  nietrwałe i nieopisane w repo — do zastąpienia stałym rozwiązaniem.
+- **Dysk:** `/` zajęty w 96 % (71 GB wolne). Za mało na obrazy 17 repozytoriów
+  i wagi Qwen4 — obrazy i dane tego toru muszą trafić na `/SASRAID`.
+- **Karotte:** narzędzie globalne 3.0.176, środowisko przypięte do 3.0.166
+  (`uv.lock`) — przebiegi szły na przypiętej wersji.
+
+Otwarte po sesji (blokują krok 1):
+
+1. Diagnoza E: `report.json` i `test_output.txt` dla `serilog__serilog-2116`
+   z katalogu logów harnessu; powtórka walidacji na 2–3 innych zadaniach, żeby
+   odróżnić wadę jednego zadania od wady środowiska.
+2. Stałe połączenie piaskownicy z LiteLLM zamiast kontenera pomocniczego.
+3. Miejsce na dysku dla obrazów i wag; prawo zapisu do katalogu modeli.
+
 ## 3. Etapy
 
 - **Etap I (kroki 0–3, ~1–2 tyg.):** pierwsza liczba i odpowiedź, ile daje sama
