@@ -1,0 +1,583 @@
+Building container image with command: 'docker build --file Containerfile --tag karotte .'
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 8.23kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/amazonlinux:2023.8.20250818.0
+#2 DONE 1.9s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 224B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 707.48kB 0.0s done
+#4 DONE 0.1s
+
+#5 [stage-0  1/28] FROM docker.io/library/amazonlinux:2023.8.20250818.0@sha256:f5077958231a41decbd60c59c48cdb30519b77fdd326e829893470e3a8aa2e55
+#5 resolve docker.io/library/amazonlinux:2023.8.20250818.0@sha256:f5077958231a41decbd60c59c48cdb30519b77fdd326e829893470e3a8aa2e55 done
+#5 sha256:f5077958231a41decbd60c59c48cdb30519b77fdd326e829893470e3a8aa2e55 2.38kB / 2.38kB done
+#5 sha256:560127c6c7ca1994d63c94751d2b1dd5f44428fe91f8631dc56995b925c58f57 1.02kB / 1.02kB done
+#5 sha256:8b0e712a3e3e3085318de103148ff9effb7cee3af3fdc8af37214d9226506606 556B / 556B done
+#5 sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341 0B / 53.87MB 0.1s
+#5 sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341 3.15MB / 53.87MB 0.2s
+#5 sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341 20.97MB / 53.87MB 0.4s
+#5 sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341 38.80MB / 53.87MB 0.6s
+#5 sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341 49.28MB / 53.87MB 0.7s
+#5 sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341 53.87MB / 53.87MB 0.8s done
+#5 extracting sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341
+#5 extracting sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341 5.8s
+#5 extracting sha256:989d4a8a2accd45b05933473a235ea401b52185c3db1c1bf8d953380af6a7341 6.2s done
+#5 DONE 7.2s
+
+#6 [stage-0  2/28] RUN   dnf update -y &&   dnf install -y   shadow-utils   findutils   which   iptables   iptables-legacy   procps-ng   util-linux   diffutils   time   jq   strace   tree   binutils   e2fsprogs   && alternatives --set iptables /usr/sbin/iptables-nft   && (alternatives --set ip6tables /usr/sbin/ip6tables-nft 2>/dev/null; ln -sf iptables-nft /usr/sbin/ip6tables)     && dnf install -y curl-minimal tar gzip   && curl -LsSf https://astral.sh/uv/0.11.32/install.sh | sh   && chown -R root:root /opt/uv     && dnf clean all   && rm -rf /tmp/* /var/tmp/*
+#6 1.934 Amazon Linux 2023 repository                     29 MB/s |  44 MB     00:01    
+#6 12.49 Last metadata expiration check: 0:00:11 ago on Wed Dec 16 10:20:22 2026.
+#6 13.44 Dependencies resolved.
+#6 13.47 Nothing to do.
+#6 13.47 Complete!
+#6 13.80 Last metadata expiration check: 0:00:13 ago on Wed Dec 16 10:20:22 2026.
+#6 13.89 Dependencies resolved.
+#6 13.92 ================================================================================
+#6 13.92  Package                    Arch   Version                    Repository   Size
+#6 13.92 ================================================================================
+#6 13.92 Installing:
+#6 13.92  binutils                   x86_64 2.41-50.amzn2023.0.3       amazonlinux 5.3 M
+#6 13.92  diffutils                  x86_64 3.8-1.amzn2023.0.2         amazonlinux 370 k
+#6 13.92  e2fsprogs                  x86_64 1.46.5-2.amzn2023.0.2      amazonlinux 1.0 M
+#6 13.92  findutils                  x86_64 1:4.8.0-2.amzn2023.0.2     amazonlinux 539 k
+#6 13.92  iptables-legacy            x86_64 1.8.8-3.amzn2023.0.2       amazonlinux  53 k
+#6 13.92  iptables-nft               x86_64 1.8.8-3.amzn2023.0.2       amazonlinux 183 k
+#6 13.92  jq                         x86_64 1.7.1-50.amzn2023          amazonlinux 204 k
+#6 13.92  procps-ng                  x86_64 3.3.17-1.amzn2023.0.2      amazonlinux 331 k
+#6 13.92  shadow-utils               x86_64 2:4.9-12.amzn2023.0.4      amazonlinux 1.1 M
+#6 13.92  strace                     x86_64 6.8-1.amzn2023.0.1         amazonlinux 1.5 M
+#6 13.92  time                       x86_64 1.9-16.amzn2023.0.2        amazonlinux  48 k
+#6 13.92  tree                       x86_64 1.8.0-6.amzn2023.0.2       amazonlinux  56 k
+#6 13.92  util-linux                 x86_64 2.37.4-1.amzn2023.0.4      amazonlinux 2.2 M
+#6 13.92  which                      x86_64 2.21-26.amzn2023.0.2       amazonlinux  42 k
+#6 13.92 Installing dependencies:
+#6 13.92  cracklib                   x86_64 2.9.6-27.amzn2023.0.2      amazonlinux  82 k
+#6 13.92  e2fsprogs-libs             x86_64 1.46.5-2.amzn2023.0.2      amazonlinux 225 k
+#6 13.92  elfutils-debuginfod-client x86_64 0.188-3.amzn2023.0.3       amazonlinux  34 k
+#6 13.92  fuse-libs                  x86_64 2.9.9-13.amzn2023.0.2      amazonlinux  98 k
+#6 13.92  gzip                       x86_64 1.12-1.amzn2023.0.1        amazonlinux 160 k
+#6 13.92  iptables-legacy-libs       x86_64 1.8.8-3.amzn2023.0.2       amazonlinux  40 k
+#6 13.92  iptables-libs              x86_64 1.8.8-3.amzn2023.0.2       amazonlinux 401 k
+#6 13.92  jansson                    x86_64 2.14-0.amzn2023            amazonlinux  46 k
+#6 13.92  libdb                      x86_64 5.3.28-49.amzn2023.0.2     amazonlinux 756 k
+#6 13.92  libeconf                   x86_64 0.4.0-1.amzn2023.0.3       amazonlinux  28 k
+#6 13.92  libfdisk                   x86_64 2.37.4-1.amzn2023.0.4      amazonlinux 153 k
+#6 13.92  libibverbs                 x86_64 48.0-1.amzn2023.0.1        amazonlinux 433 k
+#6 13.92  libmnl                     x86_64 1.0.4-13.amzn2023.0.2      amazonlinux  29 k
+#6 13.92  libnetfilter_conntrack     x86_64 1.0.8-2.amzn2023.0.2       amazonlinux  58 k
+#6 13.92  libnfnetlink               x86_64 1.0.1-19.amzn2023.0.2      amazonlinux  30 k
+#6 13.92  libnftnl                   x86_64 1.2.2-2.amzn2023.0.2       amazonlinux  84 k
+#6 13.92  libnl3                     x86_64 3.5.0-6.amzn2023.0.2       amazonlinux 330 k
+#6 13.92  libpcap                    x86_64 14:1.10.1-1.amzn2023.0.2   amazonlinux 173 k
+#6 13.92  libpwquality               x86_64 1.4.4-6.amzn2023.0.2       amazonlinux 106 k
+#6 13.92  libsemanage                x86_64 3.4-5.amzn2023.0.2         amazonlinux 121 k
+#6 13.92  libss                      x86_64 1.46.5-2.amzn2023.0.2      amazonlinux  33 k
+#6 13.92  libutempter                x86_64 1.2.1-4.amzn2023.0.2       amazonlinux  26 k
+#6 13.92  oniguruma                  x86_64 6.9.7.1-1.amzn2023.0.2     amazonlinux 216 k
+#6 13.92  pam                        x86_64 1.5.1-8.amzn2023.0.6       amazonlinux 547 k
+#6 13.92  systemd-libs               x86_64 252.23-6.amzn2023          amazonlinux 614 k
+#6 13.92  util-linux-core            x86_64 2.37.4-1.amzn2023.0.4      amazonlinux 432 k
+#6 13.92 
+#6 13.92 Transaction Summary
+#6 13.92 ================================================================================
+#6 13.92 Install  40 Packages
+#6 13.92 
+#6 13.92 Total download size: 18 M
+#6 13.92 Installed size: 66 M
+#6 13.92 Downloading Packages:
+#6 14.61 (1/40): cracklib-2.9.6-27.amzn2023.0.2.x86_64.r 882 kB/s |  82 kB     00:00    
+#6 14.64 (2/40): diffutils-3.8-1.amzn2023.0.2.x86_64.rpm 3.0 MB/s | 370 kB     00:00    
+#6 14.72 (3/40): binutils-2.41-50.amzn2023.0.3.x86_64.rp  26 MB/s | 5.3 MB     00:00    
+#6 14.73 (4/40): e2fsprogs-1.46.5-2.amzn2023.0.2.x86_64. 8.2 MB/s | 1.0 MB     00:00    
+#6 14.73 (5/40): e2fsprogs-libs-1.46.5-2.amzn2023.0.2.x8 2.3 MB/s | 225 kB     00:00    
+#6 14.73 (6/40): elfutils-debuginfod-client-0.188-3.amzn 2.6 MB/s |  34 kB     00:00    
+#6 14.75 (7/40): findutils-4.8.0-2.amzn2023.0.2.x86_64.r  28 MB/s | 539 kB     00:00    
+#6 14.76 (8/40): gzip-1.12-1.amzn2023.0.1.x86_64.rpm     6.9 MB/s | 160 kB     00:00    
+#6 14.78 (9/40): fuse-libs-2.9.9-13.amzn2023.0.2.x86_64. 1.9 MB/s |  98 kB     00:00    
+#6 14.83 (10/40): iptables-libs-1.8.8-3.amzn2023.0.2.x86 7.8 MB/s | 401 kB     00:00    
+#6 14.87 (11/40): iptables-nft-1.8.8-3.amzn2023.0.2.x86_ 4.6 MB/s | 183 kB     00:00    
+#6 14.88 (12/40): jansson-2.14-0.amzn2023.x86_64.rpm     4.2 MB/s |  46 kB     00:00    
+#6 14.94 (13/40): jq-1.7.1-50.amzn2023.x86_64.rpm        3.8 MB/s | 204 kB     00:00    
+#6 14.98 (14/40): libdb-5.3.28-49.amzn2023.0.2.x86_64.rp  17 MB/s | 756 kB     00:00    
+#6 14.99 (15/40): libeconf-0.4.0-1.amzn2023.0.3.x86_64.r 2.3 MB/s |  28 kB     00:00    
+#6 15.01 (16/40): libfdisk-2.37.4-1.amzn2023.0.4.x86_64.  10 MB/s | 153 kB     00:00    
+#6 15.05 (17/40): libibverbs-48.0-1.amzn2023.0.1.x86_64. 9.6 MB/s | 433 kB     00:00    
+#6 15.07 (18/40): libmnl-1.0.4-13.amzn2023.0.2.x86_64.rp 2.1 MB/s |  29 kB     00:00    
+#6 15.08 (19/40): libnetfilter_conntrack-1.0.8-2.amzn202 4.7 MB/s |  58 kB     00:00    
+#6 15.09 (20/40): libnfnetlink-1.0.1-19.amzn2023.0.2.x86 2.8 MB/s |  30 kB     00:00    
+#6 15.11 (21/40): libnftnl-1.2.2-2.amzn2023.0.2.x86_64.r 6.2 MB/s |  84 kB     00:00    
+#6 15.13 (22/40): libnl3-3.5.0-6.amzn2023.0.2.x86_64.rpm  18 MB/s | 330 kB     00:00    
+#6 15.16 (23/40): libpcap-1.10.1-1.amzn2023.0.2.x86_64.r 4.5 MB/s | 173 kB     00:00    
+#6 15.18 (24/40): libpwquality-1.4.4-6.amzn2023.0.2.x86_ 6.0 MB/s | 106 kB     00:00    
+#6 15.20 (25/40): libsemanage-3.4-5.amzn2023.0.2.x86_64. 7.8 MB/s | 121 kB     00:00    
+#6 15.23 (26/40): libss-1.46.5-2.amzn2023.0.2.x86_64.rpm 1.1 MB/s |  33 kB     00:00    
+#6 15.24 (27/40): libutempter-1.2.1-4.amzn2023.0.2.x86_6 2.3 MB/s |  26 kB     00:00    
+#6 15.26 (28/40): oniguruma-6.9.7.1-1.amzn2023.0.2.x86_6  13 MB/s | 216 kB     00:00    
+#6 15.27 (29/40): iptables-legacy-1.8.8-3.amzn2023.0.2.x 103 kB/s |  53 kB     00:00    
+#6 15.29 (30/40): pam-1.5.1-8.amzn2023.0.6.x86_64.rpm     19 MB/s | 547 kB     00:00    
+#6 15.29 (31/40): procps-ng-3.3.17-1.amzn2023.0.2.x86_64  12 MB/s | 331 kB     00:00    
+#6 15.34 (32/40): shadow-utils-4.9-12.amzn2023.0.4.x86_6  23 MB/s | 1.1 MB     00:00    
+#6 15.37 (33/40): strace-6.8-1.amzn2023.0.1.x86_64.rpm    20 MB/s | 1.5 MB     00:00    
+#6 15.38 (34/40): systemd-libs-252.23-6.amzn2023.x86_64.  15 MB/s | 614 kB     00:00    
+#6 15.40 (35/40): time-1.9-16.amzn2023.0.2.x86_64.rpm    1.4 MB/s |  48 kB     00:00    
+#6 15.41 (36/40): tree-1.8.0-6.amzn2023.0.2.x86_64.rpm   1.6 MB/s |  56 kB     00:00    
+#6 15.46 (37/40): iptables-legacy-libs-1.8.8-3.amzn2023.  56 kB/s |  40 kB     00:00    
+#6 15.48 (38/40): util-linux-2.37.4-1.amzn2023.0.4.x86_6  29 MB/s | 2.2 MB     00:00    
+#6 15.48 (39/40): util-linux-core-2.37.4-1.amzn2023.0.4. 6.4 MB/s | 432 kB     00:00    
+#6 15.48 (40/40): which-2.21-26.amzn2023.0.2.x86_64.rpm  2.4 MB/s |  42 kB     00:00    
+#6 15.48 --------------------------------------------------------------------------------
+#6 15.48 Total                                            11 MB/s |  18 MB     00:01     
+#6 16.23 Running transaction check
+#6 16.28 Transaction check succeeded.
+#6 16.28 Running transaction test
+#6 16.46 Transaction test succeeded.
+#6 16.46 Running transaction
+#6 16.76   Preparing        :                                                        1/1 
+#6 16.78   Installing       : systemd-libs-252.23-6.amzn2023.x86_64                 1/40 
+#6 16.79   Installing       : libmnl-1.0.4-13.amzn2023.0.2.x86_64                   2/40 
+#6 16.80   Installing       : libnftnl-1.2.2-2.amzn2023.0.2.x86_64                  3/40 
+#6 16.81   Installing       : util-linux-core-2.37.4-1.amzn2023.0.4.x86_64          4/40 
+#6 16.82   Running scriptlet: util-linux-core-2.37.4-1.amzn2023.0.4.x86_64          4/40 
+#6 16.84   Installing       : oniguruma-6.9.7.1-1.amzn2023.0.2.x86_64               5/40 
+#6 16.84   Installing       : libss-1.46.5-2.amzn2023.0.2.x86_64                    6/40 
+#6 16.85   Installing       : libsemanage-3.4-5.amzn2023.0.2.x86_64                 7/40 
+#6 16.90   Installing       : shadow-utils-2:4.9-12.amzn2023.0.4.x86_64             8/40 
+#6 16.91   Running scriptlet: libutempter-1.2.1-4.amzn2023.0.2.x86_64               9/40 
+#6 16.94   Installing       : libutempter-1.2.1-4.amzn2023.0.2.x86_64               9/40 
+#6 16.95   Installing       : libnl3-3.5.0-6.amzn2023.0.2.x86_64                   10/40 
+#6 16.97   Installing       : libibverbs-48.0-1.amzn2023.0.1.x86_64                11/40 
+#6 16.97   Installing       : libpcap-14:1.10.1-1.amzn2023.0.2.x86_64              12/40 
+#6 16.98   Installing       : iptables-legacy-libs-1.8.8-3.amzn2023.0.2.x86_64     13/40 
+#6 16.98   Installing       : libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64            14/40 
+#6 16.99   Installing       : libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64   15/40 
+#6 17.02   Installing       : iptables-libs-1.8.8-3.amzn2023.0.2.x86_64            16/40 
+#6 17.03   Installing       : libfdisk-2.37.4-1.amzn2023.0.4.x86_64                17/40 
+#6 17.03   Installing       : libeconf-0.4.0-1.amzn2023.0.3.x86_64                 18/40 
+#6 17.04   Installing       : libdb-5.3.28-49.amzn2023.0.2.x86_64                  19/40 
+#6 17.05   Installing       : jansson-2.14-0.amzn2023.x86_64                       20/40 
+#6 17.06   Installing       : gzip-1.12-1.amzn2023.0.1.x86_64                      21/40 
+#6 17.07   Installing       : cracklib-2.9.6-27.amzn2023.0.2.x86_64                22/40 
+#6 17.11   Installing       : pam-1.5.1-8.amzn2023.0.6.x86_64                      23/40 
+#6 17.13   Installing       : libpwquality-1.4.4-6.amzn2023.0.2.x86_64             24/40 
+#6 17.14   Installing       : fuse-libs-2.9.9-13.amzn2023.0.2.x86_64               25/40 
+#6 17.14   Installing       : elfutils-debuginfod-client-0.188-3.amzn2023.0.3.x8   26/40 
+#6 17.15   Installing       : e2fsprogs-libs-1.46.5-2.amzn2023.0.2.x86_64          27/40 
+#6 17.18   Installing       : e2fsprogs-1.46.5-2.amzn2023.0.2.x86_64               28/40 
+#6 17.30   Installing       : binutils-2.41-50.amzn2023.0.3.x86_64                 29/40 
+#6 17.31   Running scriptlet: binutils-2.41-50.amzn2023.0.3.x86_64                 29/40 
+#6 17.40   Installing       : util-linux-2.37.4-1.amzn2023.0.4.x86_64              30/40 
+#6 17.40 warning: /etc/adjtime created as /etc/adjtime.rpmnew
+#6 17.40 
+#6 17.41   Running scriptlet: util-linux-2.37.4-1.amzn2023.0.4.x86_64              30/40 
+#6 17.43   Installing       : iptables-legacy-1.8.8-3.amzn2023.0.2.x86_64          31/40 
+#6 17.43   Running scriptlet: iptables-legacy-1.8.8-3.amzn2023.0.2.x86_64          31/40 
+#6 17.45   Installing       : iptables-nft-1.8.8-3.amzn2023.0.2.x86_64             32/40 
+#6 17.45   Running scriptlet: iptables-nft-1.8.8-3.amzn2023.0.2.x86_64             32/40 
+#6 17.50   Installing       : jq-1.7.1-50.amzn2023.x86_64                          33/40 
+#6 17.52   Installing       : procps-ng-3.3.17-1.amzn2023.0.2.x86_64               34/40 
+#6 17.52   Installing       : which-2.21-26.amzn2023.0.2.x86_64                    35/40 
+#6 17.53   Installing       : tree-1.8.0-6.amzn2023.0.2.x86_64                     36/40 
+#6 17.53   Installing       : time-1.9-16.amzn2023.0.2.x86_64                      37/40 
+#6 17.55   Installing       : strace-6.8-1.amzn2023.0.1.x86_64                     38/40 
+#6 17.56   Installing       : findutils-1:4.8.0-2.amzn2023.0.2.x86_64              39/40 
+#6 17.58   Installing       : diffutils-3.8-1.amzn2023.0.2.x86_64                  40/40 
+#6 17.58   Running scriptlet: pam-1.5.1-8.amzn2023.0.6.x86_64                      40/40 
+#6 17.60   Running scriptlet: diffutils-3.8-1.amzn2023.0.2.x86_64                  40/40 
+#6 17.80   Verifying        : binutils-2.41-50.amzn2023.0.3.x86_64                  1/40 
+#6 17.80   Verifying        : cracklib-2.9.6-27.amzn2023.0.2.x86_64                 2/40 
+#6 17.80   Verifying        : diffutils-3.8-1.amzn2023.0.2.x86_64                   3/40 
+#6 17.80   Verifying        : e2fsprogs-1.46.5-2.amzn2023.0.2.x86_64                4/40 
+#6 17.80   Verifying        : e2fsprogs-libs-1.46.5-2.amzn2023.0.2.x86_64           5/40 
+#6 17.80   Verifying        : elfutils-debuginfod-client-0.188-3.amzn2023.0.3.x8    6/40 
+#6 17.80   Verifying        : findutils-1:4.8.0-2.amzn2023.0.2.x86_64               7/40 
+#6 17.80   Verifying        : fuse-libs-2.9.9-13.amzn2023.0.2.x86_64                8/40 
+#6 17.80   Verifying        : gzip-1.12-1.amzn2023.0.1.x86_64                       9/40 
+#6 17.80   Verifying        : iptables-legacy-1.8.8-3.amzn2023.0.2.x86_64          10/40 
+#6 17.80   Verifying        : iptables-legacy-libs-1.8.8-3.amzn2023.0.2.x86_64     11/40 
+#6 17.80   Verifying        : iptables-libs-1.8.8-3.amzn2023.0.2.x86_64            12/40 
+#6 17.80   Verifying        : iptables-nft-1.8.8-3.amzn2023.0.2.x86_64             13/40 
+#6 17.80   Verifying        : jansson-2.14-0.amzn2023.x86_64                       14/40 
+#6 17.80   Verifying        : jq-1.7.1-50.amzn2023.x86_64                          15/40 
+#6 17.80   Verifying        : libdb-5.3.28-49.amzn2023.0.2.x86_64                  16/40 
+#6 17.80   Verifying        : libeconf-0.4.0-1.amzn2023.0.3.x86_64                 17/40 
+#6 17.80   Verifying        : libfdisk-2.37.4-1.amzn2023.0.4.x86_64                18/40 
+#6 17.80   Verifying        : libibverbs-48.0-1.amzn2023.0.1.x86_64                19/40 
+#6 17.80   Verifying        : libmnl-1.0.4-13.amzn2023.0.2.x86_64                  20/40 
+#6 17.80   Verifying        : libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64   21/40 
+#6 17.80   Verifying        : libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64            22/40 
+#6 17.80   Verifying        : libnftnl-1.2.2-2.amzn2023.0.2.x86_64                 23/40 
+#6 17.80   Verifying        : libnl3-3.5.0-6.amzn2023.0.2.x86_64                   24/40 
+#6 17.80   Verifying        : libpcap-14:1.10.1-1.amzn2023.0.2.x86_64              25/40 
+#6 17.80   Verifying        : libpwquality-1.4.4-6.amzn2023.0.2.x86_64             26/40 
+#6 17.80   Verifying        : libsemanage-3.4-5.amzn2023.0.2.x86_64                27/40 
+#6 17.80   Verifying        : libss-1.46.5-2.amzn2023.0.2.x86_64                   28/40 
+#6 17.80   Verifying        : libutempter-1.2.1-4.amzn2023.0.2.x86_64              29/40 
+#6 17.80   Verifying        : oniguruma-6.9.7.1-1.amzn2023.0.2.x86_64              30/40 
+#6 17.80   Verifying        : pam-1.5.1-8.amzn2023.0.6.x86_64                      31/40 
+#6 17.80   Verifying        : procps-ng-3.3.17-1.amzn2023.0.2.x86_64               32/40 
+#6 17.80   Verifying        : shadow-utils-2:4.9-12.amzn2023.0.4.x86_64            33/40 
+#6 17.80   Verifying        : strace-6.8-1.amzn2023.0.1.x86_64                     34/40 
+#6 17.80   Verifying        : systemd-libs-252.23-6.amzn2023.x86_64                35/40 
+#6 17.80   Verifying        : time-1.9-16.amzn2023.0.2.x86_64                      36/40 
+#6 17.80   Verifying        : tree-1.8.0-6.amzn2023.0.2.x86_64                     37/40 
+#6 17.80   Verifying        : util-linux-2.37.4-1.amzn2023.0.4.x86_64              38/40 
+#6 17.80   Verifying        : util-linux-core-2.37.4-1.amzn2023.0.4.x86_64         39/40 
+#6 17.80   Verifying        : which-2.21-26.amzn2023.0.2.x86_64                    40/40 
+#6 17.88 
+#6 17.91 Installed:
+#6 17.91   binutils-2.41-50.amzn2023.0.3.x86_64                                          
+#6 17.91   cracklib-2.9.6-27.amzn2023.0.2.x86_64                                         
+#6 17.91   diffutils-3.8-1.amzn2023.0.2.x86_64                                           
+#6 17.91   e2fsprogs-1.46.5-2.amzn2023.0.2.x86_64                                        
+#6 17.91   e2fsprogs-libs-1.46.5-2.amzn2023.0.2.x86_64                                   
+#6 17.91   elfutils-debuginfod-client-0.188-3.amzn2023.0.3.x86_64                        
+#6 17.91   findutils-1:4.8.0-2.amzn2023.0.2.x86_64                                       
+#6 17.91   fuse-libs-2.9.9-13.amzn2023.0.2.x86_64                                        
+#6 17.91   gzip-1.12-1.amzn2023.0.1.x86_64                                               
+#6 17.91   iptables-legacy-1.8.8-3.amzn2023.0.2.x86_64                                   
+#6 17.91   iptables-legacy-libs-1.8.8-3.amzn2023.0.2.x86_64                              
+#6 17.91   iptables-libs-1.8.8-3.amzn2023.0.2.x86_64                                     
+#6 17.91   iptables-nft-1.8.8-3.amzn2023.0.2.x86_64                                      
+#6 17.91   jansson-2.14-0.amzn2023.x86_64                                                
+#6 17.91   jq-1.7.1-50.amzn2023.x86_64                                                   
+#6 17.91   libdb-5.3.28-49.amzn2023.0.2.x86_64                                           
+#6 17.91   libeconf-0.4.0-1.amzn2023.0.3.x86_64                                          
+#6 17.91   libfdisk-2.37.4-1.amzn2023.0.4.x86_64                                         
+#6 17.91   libibverbs-48.0-1.amzn2023.0.1.x86_64                                         
+#6 17.91   libmnl-1.0.4-13.amzn2023.0.2.x86_64                                           
+#6 17.91   libnetfilter_conntrack-1.0.8-2.amzn2023.0.2.x86_64                            
+#6 17.91   libnfnetlink-1.0.1-19.amzn2023.0.2.x86_64                                     
+#6 17.91   libnftnl-1.2.2-2.amzn2023.0.2.x86_64                                          
+#6 17.91   libnl3-3.5.0-6.amzn2023.0.2.x86_64                                            
+#6 17.91   libpcap-14:1.10.1-1.amzn2023.0.2.x86_64                                       
+#6 17.91   libpwquality-1.4.4-6.amzn2023.0.2.x86_64                                      
+#6 17.91   libsemanage-3.4-5.amzn2023.0.2.x86_64                                         
+#6 17.91   libss-1.46.5-2.amzn2023.0.2.x86_64                                            
+#6 17.91   libutempter-1.2.1-4.amzn2023.0.2.x86_64                                       
+#6 17.91   oniguruma-6.9.7.1-1.amzn2023.0.2.x86_64                                       
+#6 17.91   pam-1.5.1-8.amzn2023.0.6.x86_64                                               
+#6 17.91   procps-ng-3.3.17-1.amzn2023.0.2.x86_64                                        
+#6 17.91   shadow-utils-2:4.9-12.amzn2023.0.4.x86_64                                     
+#6 17.91   strace-6.8-1.amzn2023.0.1.x86_64                                              
+#6 17.91   systemd-libs-252.23-6.amzn2023.x86_64                                         
+#6 17.91   time-1.9-16.amzn2023.0.2.x86_64                                               
+#6 17.91   tree-1.8.0-6.amzn2023.0.2.x86_64                                              
+#6 17.91   util-linux-2.37.4-1.amzn2023.0.4.x86_64                                       
+#6 17.91   util-linux-core-2.37.4-1.amzn2023.0.4.x86_64                                  
+#6 17.91   which-2.21-26.amzn2023.0.2.x86_64                                             
+#6 17.91 
+#6 17.91 Complete!
+#6 18.27 Last metadata expiration check: 0:00:17 ago on Wed Dec 16 10:20:22 2026.
+#6 18.30 Package curl-minimal-8.11.1-4.amzn2023.0.1.x86_64 is already installed.
+#6 18.31 Package gzip-1.12-1.amzn2023.0.1.x86_64 is already installed.
+#6 18.35 Dependencies resolved.
+#6 18.38 ================================================================================
+#6 18.38  Package    Architecture  Version                      Repository          Size
+#6 18.38 ================================================================================
+#6 18.38 Installing:
+#6 18.38  tar        x86_64        2:1.34-1.amzn2023.0.4        amazonlinux        879 k
+#6 18.38 
+#6 18.38 Transaction Summary
+#6 18.38 ================================================================================
+#6 18.38 Install  1 Package
+#6 18.38 
+#6 18.38 Total download size: 879 k
+#6 18.38 Installed size: 3.0 M
+#6 18.38 Downloading Packages:
+#6 19.08 tar-1.34-1.amzn2023.0.4.x86_64.rpm              6.0 MB/s | 879 kB     00:00    
+#6 19.08 --------------------------------------------------------------------------------
+#6 19.08 Total                                           1.2 MB/s | 879 kB     00:00     
+#6 19.11 Running transaction check
+#6 19.12 Transaction check succeeded.
+#6 19.12 Running transaction test
+#6 19.15 Transaction test succeeded.
+#6 19.16 Running transaction
+#6 19.17   Preparing        :                                                        1/1 
+#6 19.21   Installing       : tar-2:1.34-1.amzn2023.0.4.x86_64                       1/1 
+#6 19.21   Running scriptlet: tar-2:1.34-1.amzn2023.0.4.x86_64                       1/1 
+#6 19.26   Verifying        : tar-2:1.34-1.amzn2023.0.4.x86_64                       1/1 
+#6 19.29 
+#6 19.31 Installed:
+#6 19.31   tar-2:1.34-1.amzn2023.0.4.x86_64                                              
+#6 19.31 
+#6 19.31 Complete!
+#6 19.73 downloading uv 0.11.32 x86_64-unknown-linux-gnu
+#6 21.61 installing to /opt/uv
+#6 21.63   uv
+#6 21.63   uvx
+#6 21.64 everything's installed!
+#6 21.70 
+#6 21.70 To add /opt/uv to your PATH, either restart your shell or run:
+#6 21.70 
+#6 21.70     source /opt/uv/env (sh, bash, zsh)
+#6 21.70     source /opt/uv/env.fish (fish)
+#6 21.90 9 files removed
+#6 DONE 22.0s
+
+#7 [stage-0  3/28] COPY scripts/clear_execstack.py /tmp/clear_execstack.py
+#7 DONE 0.0s
+
+#8 [stage-0  4/28] RUN uv python install --no-bin 3.12.11   && chmod 0644 /opt/uv/python/.lock   && uv run --python=3.12.11 /tmp/clear_execstack.py   /opt/uv/python/cpython-3.12.11-*/bin/python3   && chmod 0555 $(readlink -f /opt/uv/python/cpython-3.12.11-*/bin/python3)   && rm -rf /root/.cache/uv /tmp/uv-*.lock /tmp/clear_execstack.py
+#8 0.469 Downloading cpython-3.12.11-linux-x86_64-gnu (download) (31.1MiB)
+#8 1.765  Downloaded cpython-3.12.11-linux-x86_64-gnu (download)
+#8 1.778 Installed Python 3.12.11 in 1.48s
+#8 1.778  + cpython-3.12.11-linux-x86_64-gnu
+#8 2.234 /opt/uv/python/cpython-3.12.11-linux-x86_64-gnu/bin/python3.12: turned a PT_NOTE into a PT_GNU_STACK asking for a writable stack
+#8 DONE 2.4s
+
+#9 [stage-0  5/28] RUN groupadd -g 1000 student &&   sed -i 's/^CREATE_MAIL_SPOOL=.*/CREATE_MAIL_SPOOL=no/' /etc/default/useradd &&   useradd -M -d /workdir -u 1000 -g 1000 student &&   gpasswd -d student root 2>/dev/null || true &&   sed -i '/^student:/d' /etc/subuid /etc/subgid
+#9 0.318 Removing user student from group root
+#9 DONE 0.3s
+
+#10 [stage-0  6/28] RUN mkdir -p /workdir && chmod 1777 /workdir
+#10 DONE 0.3s
+
+#11 [stage-0  7/28] COPY venvs/ /tmp/venvs/
+#11 DONE 0.0s
+
+#12 [stage-0  8/28] COPY scripts/clear_execstack.py /tmp/clear_execstack.py
+#12 DONE 0.0s
+
+#13 [stage-0  9/28] RUN --mount=type=secret,id=uv_env   if [ -f /run/secrets/uv_env ]; then set -a; . /run/secrets/uv_env; set +a; fi &&   uv run --python=3.12.11 /tmp/venvs/build_venvs.py /tmp/venvs/     && uv run --python=3.12.11 /tmp/clear_execstack.py   /opt/uv/python/cpython-*/bin/python3   && chmod 0555 $(readlink -f /opt/uv/python/cpython-*/bin/python3)     && rm -f /tmp/clear_execstack.py   && rm -rf /tmp/venvs/ /root/.cache/uv /tmp/uv-*.lock /root/.local/share/uv/credentials
+#13 0.702 Building venv 'student' at /workdir/.venv
+#13 0.814 Using CPython 3.12.11
+#13 0.814 Creating virtual environment at: /workdir/.venv
+#13 0.817 Checked in 0.03ms
+#13 0.824 Built venv 'student' (access=student:rw)
+#13 0.824 Built 1 venvs.
+#13 0.949 /opt/uv/python/cpython-3.12.11-linux-x86_64-gnu/bin/python3.12: already asks for a non-executable stack
+#13 1.001 /opt/uv/python/cpython-3.12.11-linux-x86_64-gnu/bin/python3.12: already asks for a non-executable stack
+#13 DONE 1.1s
+
+#14 [stage-0 10/28] WORKDIR /workdir
+#14 DONE 0.0s
+
+#15 [stage-0 11/28] COPY --chown=student student_data/ /workdir/data/
+#15 DONE 0.0s
+
+#16 [stage-0 12/28] WORKDIR /root
+#16 DONE 0.0s
+
+#17 [stage-0 13/28] RUN mkdir /root_data && chmod 0700 /root_data &&   mkdir /intermediate_data && chmod 700 /intermediate_data
+#17 DONE 0.4s
+
+#18 [stage-0 14/28] COPY --chown=root root_data/ /root_data/
+#18 DONE 0.0s
+
+#19 [stage-0 15/28] COPY --chown=root intermediate_data/ /intermediate_data/
+#19 DONE 0.0s
+
+#20 [stage-0 16/28] COPY --chown=root --chmod=444 shared_data/ /workdir/shared/
+#20 DONE 0.0s
+
+#21 [stage-0 17/28] RUN chmod 1755 /workdir/shared &&   find /workdir/shared -mindepth 1 -type d -exec chmod 555 {} ;
+#21 DONE 0.4s
+
+#22 [stage-0 18/28] COPY .karotte/ /root/.karotte/
+#22 DONE 0.0s
+
+#23 [stage-0 19/28] COPY pyproject.toml uv.lock .manifest.json /root/
+#23 DONE 0.0s
+
+#24 [stage-0 20/28] RUN --mount=type=secret,id=uv_env   if [ -f /run/secrets/uv_env ]; then set -a; . /run/secrets/uv_env; set +a; fi &&   uv sync --python=3.12.11 --no-install-package environment &&   /root/.venv/bin/karotte agents install --manifest /root/.manifest.json &&   chmod 0644 /root/.venv/.lock &&   rm -rf /root/.cache/uv /tmp/uv-*.lock /root/.local/share/uv/credentials
+#24 0.439 Using CPython 3.12.11
+#24 0.439 Creating virtual environment at: .venv
+#24 0.460 Resolved 123 packages in 2ms
+#24 0.661 Downloading tiktoken (1.1MiB)
+#24 0.662 Downloading aiohttp (1.8MiB)
+#24 0.662 Downloading pygments (1.2MiB)
+#24 0.662 Downloading beartype (1.5MiB)
+#24 0.663 Downloading pydantic-core (2.2MiB)
+#24 0.664 Downloading cryptography (4.7MiB)
+#24 0.664 Downloading tokenizers (3.2MiB)
+#24 0.665 Downloading hf-xet (4.1MiB)
+#24 0.666 Downloading litellm (52.1MiB)
+#24 0.666 Downloading botocore (16.7MiB)
+#24 0.667 Downloading openai (2.4MiB)
+#24 1.981  Downloaded pygments
+#24 1.992  Downloaded tiktoken
+#24 2.239  Downloaded beartype
+#24 2.385  Downloaded aiohttp
+#24 2.533  Downloaded pydantic-core
+#24 2.895  Downloaded openai
+#24 3.044  Downloaded tokenizers
+#24 3.553  Downloaded hf-xet
+#24 3.696  Downloaded cryptography
+#24 11.59  Downloaded botocore
+#24 24.64  Downloaded litellm
+#24 24.64 Prepared 109 packages in 24.18s
+#24 25.85 Installed 109 packages in 1.20s
+#24 25.85  + aiofile==3.12.3
+#24 25.85  + aiohappyeyeballs==2.7.1
+#24 25.85  + aiohttp==3.14.5
+#24 25.85  + aiosignal==1.4.0
+#24 25.85  + annotated-doc==0.0.7
+#24 25.85  + annotated-types==0.8.0
+#24 25.85  + anyio==4.16.0
+#24 25.85  + attrs==26.1.0
+#24 25.85  + beartype==0.23.1
+#24 25.85  + boto3==1.44.18
+#24 25.85  + botocore==1.44.18
+#24 25.85  + cachetools==8.0.5
+#24 25.85  + caio==0.12.10
+#24 25.85  + certifi==2026.11.20
+#24 25.85  + cffi==2.1.1
+#24 25.85  + charset-normalizer==3.5.3
+#24 25.85  + click==8.5.1
+#24 25.85  + cryptography==51.0.1
+#24 25.85  + cyclopts==5.7.2
+#24 25.85  + dnspython==2.9.2
+#24 25.85  + docstring-parser==0.18.0
+#24 25.85  + email-validator==2.4.0
+#24 25.85  + exceptiongroup==1.3.2
+#24 25.85  + fastmcp==4.2.6
+#24 25.85  + fastmcp-slim==4.2.6
+#24 25.85  + fastuuid==0.14.0
+#24 25.85  + filelock==4.3.2
+#24 25.85  + frozenlist==1.8.0
+#24 25.85  + fsspec==2026.9.0
+#24 25.85  + griffelib==2.4.1
+#24 25.85  + h11==0.16.0
+#24 25.85  + h2==4.4.1
+#24 25.85  + hf-xet==1.8.0
+#24 25.85  + hpack==4.2.0
+#24 25.85  + httpcore==1.0.9
+#24 25.85  + httpcore2==2.18.0
+#24 25.85  + httpx==0.29.0
+#24 25.85  + httpx2==2.18.0
+#24 25.85  + huggingface-hub==2.6.0
+#24 25.85  + hyperframe==6.1.0
+#24 25.85  + idna==3.21
+#24 25.85  + importlib-metadata==8.9.0
+#24 25.85  + jinja2==3.1.6
+#24 25.85  + jiter==0.19.0
+#24 25.85  + jmespath==1.1.0
+#24 25.85  + joserfc==1.8.0
+#24 25.85  + jsonref==1.1.0
+#24 25.85  + jsonschema==4.26.0
+#24 25.85  + jsonschema-path==0.5.0
+#24 25.85  + jsonschema-specifications==2025.9.1
+#24 25.85  + karotte==3.0.166
+#24 25.85  + linkify-it-py==2.2.0
+#24 25.85  + litellm==1.112.1
+#24 25.85  + loguru==0.8.0
+#24 25.85  + markdown-it-py==4.3.0
+#24 25.85  + markupsafe==3.0.4
+#24 25.85  + mcp==2.3.0
+#24 25.85  + mcp-types==2.3.0
+#24 25.85  + mdit-py-plugins==0.7.0
+#24 25.85  + mdurl==0.1.2
+#24 25.85  + multidict==7.2.1
+#24 25.85  + openai==3.63.0
+#24 25.85  + openapi-pydantic==0.6.0
+#24 25.85  + opentelemetry-api==1.45.3
+#24 25.85  + packaging==26.4
+#24 25.85  + pathable==0.6.0
+#24 25.85  + platformdirs==4.14.9
+#24 25.85  + propcache==0.5.4
+#24 25.85  + psutil==7.2.2
+#24 25.85  + py-key-value-aio==0.5.0
+#24 25.85  + pycparser==3.12
+#24 25.85  + pydantic==2.14.4
+#24 25.85  + pydantic-core==2.50.5
+#24 25.85  + pydantic-settings==2.16.4
+#24 25.85  + pygments==2.21.0
+#24 25.85  + pyjwt==2.15.1
+#24 25.85  + pyperclip==1.11.0
+#24 25.85  + python-dateutil==2.9.0.post0
+#24 25.85  + python-dotenv==1.2.4
+#24 25.85  + python-multipart==0.0.34
+#24 25.85  + pyyaml==6.0.4
+#24 25.85  + referencing==0.37.0
+#24 25.85  + regex==2026.12.2
+#24 25.85  + requests==2.34.2
+#24 25.85  + rich==15.0.0
+#24 25.85  + rich-rst==2.2.0
+#24 25.85  + rpds-py==2026.9.1
+#24 25.85  + s3transfer==0.19.3
+#24 25.85  + shellingham==1.5.4
+#24 25.85  + six==1.17.0
+#24 25.85  + sniffio==1.3.1
+#24 25.85  + sse-starlette==3.7.1
+#24 25.85  + starlette==1.10.0
+#24 25.85  + tenacity==9.2.1
+#24 25.85  + textual==8.2.8
+#24 25.85  + tiktoken==0.14.0
+#24 25.85  + tokenizers==0.23.3
+#24 25.85  + tqdm==4.70.1
+#24 25.85  + truststore==0.10.5
+#24 25.85  + typer==0.29.3
+#24 25.85  + typing-extensions==4.16.0
+#24 25.85  + typing-inspection==0.4.5
+#24 25.85  + uncalled-for==0.6.4
+#24 25.85  + urllib3==2.8.0
+#24 25.85  + uvicorn==0.55.0
+#24 25.85  + watchfiles==1.3.0
+#24 25.85  + websockets==17.4
+#24 25.85  + yarl==1.25.1
+#24 25.85  + zipp==4.1.2
+#24 38.01 2026-12-16 10:21:26.485 +00:00 | INFO     | karotte.cli.agents:install:166 - Installing agent claude-code v2.1.332
+#24 38.01 2026-12-16 10:21:26.485 +00:00 | INFO     | karotte.cli.agents:install:168 - $ set -e; arch="$(uname -m)"; case "$arch" in amd64) arch=x86_64 ;; arm64) arch=aarch64 ;; esac; case "$arch" in x86_64) arch=x64; url="https://downloads.claude.ai/claude-code-releases/2.1.332/linux-$arch/claude"; sha=a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026 ;; aarch64) arch=arm64; url="https://downloads.claude.ai/claude-code-releases/2.1.332/linux-$arch/claude"; sha=50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0 ;; *) echo "claude-code: unsupported arch $arch" >&2; exit 1 ;; esac; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT; curl -fsSL "$url" -o "$tmp/download"; echo "$sha  $tmp/download" | sha256sum -c -; mv "$tmp/download" "$tmp/bin"; chmod 755 "$tmp/bin"; mkdir -p "$(dirname /opt/agents/bin/claude)"; mv "$tmp/bin" /opt/agents/bin/claude
+#24 47.31 /tmp/tmp.NEzz09MEsa/download: OK
+#24 47.34 2026-12-16 10:21:35.807 +00:00 | INFO     | karotte.cli.agents:install:174 - Removing group/other write from /opt/agents
+#24 DONE 49.9s
+
+#25 [stage-0 21/28] COPY src/ /root/src/
+#25 DONE 0.0s
+
+#26 [stage-0 22/28] RUN --mount=type=secret,id=uv_env   if [ -f /run/secrets/uv_env ]; then set -a; . /run/secrets/uv_env; set +a; fi &&   uv pip install .   && rm -rf /root/.cache/uv /tmp/uv-*.lock /root/.local/share/uv/credentials
+#26 1.647 Resolved 110 packages in 1.30s
+#26 1.650    Building environment @ file:///root
+#26 1.652 warning: `build_system.requires = ["uv_build>=0.6.5"]` is missing an upper bound on the `uv_build` version such as `<0.12`. Without bounding the `uv_build` version, the source distribution will break when a future, breaking version of `uv_build` is released.
+#26 1.661       Built environment @ file:///root
+#26 1.692 Prepared 1 package in 43ms
+#26 1.697 Installed 1 package in 4ms
+#26 1.697  + environment==0.1.0 (from file:///root)
+#26 DONE 1.8s
+
+#27 [stage-0 23/28] RUN echo -e "\033[34mStudent uses $(python --version)\033[0m"
+#27 0.403 [34mStudent uses Python 3.12.11[0m
+#27 DONE 0.4s
+
+#28 [stage-0 24/28] RUN chmod 0700 /root /root_data /intermediate_data
+#28 DONE 0.3s
+
+#29 [stage-0 25/28] COPY scripts/distrust_roots.sh /tmp/distrust_roots.sh
+#29 DONE 0.0s
+
+#30 [stage-0 26/28] RUN bash /tmp/distrust_roots.sh && rm -f /tmp/distrust_roots.sh
+#30 DONE 2.3s
+
+#31 [stage-0 27/28] RUN . /root/.venv/bin/activate && karotte check
+#31 1.163 Available tasks: 1
+#31 1.515 Available MCP tools:
+#31 1.515   - bash
+#31 1.515   - replace_in_file
+#31 1.515   - view_image_file
+#31 1.515   - view_lines_in_file
+#31 1.515 Loader path check passed.
+#31 1.523 Credential check passed.
+#31 1.539 Protected store permission check passed.
+#31 2.223 Environment permission checks passed.
+#31 2.223 Check passed.
+#31 DONE 2.6s
+
+#32 [stage-0 28/28] WORKDIR /workdir
+#32 DONE 0.0s
+
+#33 exporting to image
+#33 exporting layers
+#33 exporting layers 10.9s done
+#33 writing image sha256:681131d29e1f73ebc9eccbf91368c47f4fd9d79bb7dc470c9f05c81c4f5934c2 done
+#33 naming to docker.io/library/karotte done
+#33 DONE 11.0s
+Environment container image built successfully.
+karotte:latest 1.19GB

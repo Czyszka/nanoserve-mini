@@ -1,0 +1,9 @@
+{'task_started': 1, 'task_pre_hook_completed': 1, 'step_started': 2, 'message_added': 10, 'token_usage': 5, 'tool_call_started': 3, 'tool_call_completed': 3, 'scoring': 2, 'step_completed': 2, 'task_completed': 1}
+{"timestamp": "2026-12-16T10:29:16.512137Z", "type": "token_usage", "input_tokens": 21995, "output_tokens": 69, "cache_read_tokens": 0, "cache_write_tokens": 0, "estimated": false, "service_tier": null, "source": "agent"}
+{"timestamp": "2026-12-16T10:29:17.554331Z", "type": "token_usage", "input_tokens": 22080, "output_tokens": 93, "cache_read_tokens": 0, "cache_write_tokens": 0, "estimated": false, "service_tier": null, "source": "agent"}
+{"timestamp": "2026-12-16T10:29:17.724037Z", "type": "scoring", "scoring": {"score": 1.0, "metadata": {}, "continue_task": true}, "resource_metrics": null}
+{"timestamp": "2026-12-16T10:29:19.188398Z", "type": "token_usage", "input_tokens": 22232, "output_tokens": 69, "cache_read_tokens": 0, "cache_write_tokens": 0, "estimated": false, "service_tier": null, "source": "agent"}
+{"timestamp": "2026-12-16T10:29:20.113899Z", "type": "token_usage", "input_tokens": 22312, "output_tokens": 72, "cache_read_tokens": 0, "cache_write_tokens": 0, "estimated": false, "service_tier": null, "source": "agent"}
+{"timestamp": "2026-12-16T10:29:20.840725Z", "type": "token_usage", "input_tokens": 22393, "output_tokens": 59, "cache_read_tokens": 0, "cache_write_tokens": 0, "estimated": false, "service_tier": null, "source": "agent"}
+{"timestamp": "2026-12-16T10:29:22.175477Z", "type": "scoring", "scoring": {"score": 1.0, "metadata": {"stdout": "", "stderr": ""}, "continue_task": true}, "resource_metrics": null}
+{"timestamp": "2026-12-16T10:29:22.180566Z", "type": "task_completed", "status": "passed"}

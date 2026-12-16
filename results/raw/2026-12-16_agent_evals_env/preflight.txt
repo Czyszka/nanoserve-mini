@@ -1,0 +1,8 @@
+Docker version 28.5.0, build 887030f
+github.com/docker/buildx v0.29.1 a32761aeb3debd39be1eca514af3693af0db334b
+uv 0.11.8 (x86_64-unknown-linux-gnu)
+Python 3.12.3
+crw-rw----+ 1 root kvm 10, 232 lis  5 08:21 /dev/kvm
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md127p1    1,8T  1,6T   71G  96% /
+/dev/md127p1    1,8T  1,6T   71G  96% /

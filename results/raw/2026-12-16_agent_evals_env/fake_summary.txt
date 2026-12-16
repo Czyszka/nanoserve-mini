@@ -1,0 +1,4 @@
+{'task_started': 1, 'task_pre_hook_completed': 1, 'message_added': 7, 'step_started': 2, 'scoring': 2, 'step_completed': 2, 'tool_call_started': 1, 'tool_call_completed': 1, 'task_completed': 1}
+{"timestamp": "2026-12-16T10:22:26.732233Z", "type": "scoring", "scoring": {"score": 1.0, "metadata": {}, "continue_task": true}, "resource_metrics": null}
+{"timestamp": "2026-12-16T10:22:28.185034Z", "type": "scoring", "scoring": {"score": 1.0, "metadata": {"stdout": "", "stderr": ""}, "continue_task": true}, "resource_metrics": null}
+{"timestamp": "2026-12-16T10:22:28.191109Z", "type": "task_completed", "status": "passed"}

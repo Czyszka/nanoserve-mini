@@ -1,0 +1,2 @@
+deepseek-v4.1-flash 1048576
+inkling-2-small 1048576
