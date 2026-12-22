@@ -8,10 +8,16 @@
 # dependencies = []
 # ///
 
+import sys
+from pathlib import Path
+
 
 def main():
-    # Add data download/generation/preprocessing logic here.
-    pass
+    scripts_dir = Path(__file__).resolve().parent / "scripts"
+    sys.path.insert(0, str(scripts_dir))
+    from prepare_serilog_data import main as prepare_serilog_data
+
+    prepare_serilog_data()
 
 
 if __name__ == "__main__":
