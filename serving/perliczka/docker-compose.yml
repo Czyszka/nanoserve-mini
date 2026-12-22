@@ -316,10 +316,10 @@ services:
     networks:
       - perliczka_net
 
-  # Qwen4-35B-A3B-FP8 (profil `qwen4`, wyspa 4-7, zamiennie z Inklingiem).
+  # Qwen4-35B-A3B-FP8 (profil `qwen4`, zamiennie z Inklingiem; TP1 x DP4 na 4xH200).
   # Obraz `vllm-openai:qwen4` (0.1.dev26393) wspiera Qwen4Moe; lokalne
   # latest/nightly znaja tylko Qwen4Exp. Recepta vLLM z B300 zaadaptowana:
-  # TP4, bez nvfp4 kv-cache (Hopper); MTP/spekulacja do sprawdzenia pozniej.
+  # DP4 x TP1 (4 silniki na GPU 4-7) dla rownoleglych zadan; bez nvfp4 kv-cache; MTP do sprawdzenia pozniej.
   # Start (Inkling musi byc zatrzymany):
   #   docker compose stop vllm-inkling
   #   docker compose --profile qwen4 up -d vllm-qwen4
@@ -359,7 +359,8 @@ services:
       --served-model-name=qwen4-35b-a3b
       --host=0.0.0.0 --port=8112
       --trust-remote-code
-      --tensor-parallel-size 4
+      --tensor-parallel-size ${QWEN4_TP:-1}
+      --data-parallel-size ${QWEN4_DP:-4}
       --gpu-memory-utilization ${QWEN4_GPU_MEM_UTIL:-0.85}
       --max-model-len ${QWEN4_MAX_MODEL_LEN:-1048576}
       --enable-prefix-caching

@@ -16,7 +16,9 @@ import os
 import shutil
 import subprocess
 import sys
+import threading
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -63,6 +65,7 @@ def build_command(
     api_key: str,
     transcript_path: Path,
     agent_env: list[str],
+    websocket_port: int | None = None,
 ) -> list[str]:
     command = [
         shutil.which("uv") or "uv",
@@ -84,6 +87,8 @@ def build_command(
         runtime,
         "--no-ui",
     ]
+    if websocket_port is not None:
+        command.extend(["--websocket-port", str(websocket_port)])
     for item in agent_env:
         command.extend(["--agent-env", item])
     command.extend(["--transcript-file", str(transcript_path)])
@@ -253,6 +258,7 @@ def run_one(
     proxy: str,
     api_key: str,
     out_dir: Path,
+    websocket_port: int | None = None,
 ) -> dict[str, Any]:
     transcripts_dir = out_dir / "transcripts" / model
     logs_dir = out_dir / "logs" / model
@@ -274,6 +280,7 @@ def run_one(
         api_key=api_key,
         transcript_path=transcript,
         agent_env=agent_env,
+        websocket_port=websocket_port,
     )
     row: dict[str, Any] = {
         "run_key": key,
@@ -321,6 +328,18 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--auto-compact-window", default="900000")
     parser.add_argument("--max-output-tokens", default="16384")
     parser.add_argument("--timeout-seconds", type=int, default=3600)
+    parser.add_argument(
+        "--parallel",
+        type=int,
+        default=1,
+        help="Number of concurrent karotte run processes.",
+    )
+    parser.add_argument(
+        "--websocket-port-base",
+        type=int,
+        default=18000,
+        help="With --parallel > 1 each run gets base+run_index as --websocket-port.",
+    )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-resume", action="store_true")
     args = parser.parse_args(argv)
@@ -376,12 +395,14 @@ def main(argv: list[str] | None = None) -> None:
     rows = [] if args.no_resume else load_existing_rows(out_dir)
     done = {row["run_key"] for row in rows}
     total = len(planned)
-    for index, (model, task, repeat) in enumerate(planned, start=1):
+    workers = max(1, args.parallel)
+    write_lock = threading.Lock()
+
+    def execute(item: tuple[int, str, str, int]) -> None:
+        index, model, task, repeat = item
         key = f"{model}:{task}:r{repeat}"
-        if key in done:
-            print(f"[{index}/{total}] skip {key}")
-            continue
-        print(f"[{index}/{total}] run {key}", flush=True)
+        websocket_port = args.websocket_port_base + index if workers > 1 else None
+        print(f"[{index}/{total}] start {key}", flush=True)
         row = run_one(
             key=key,
             task=task,
@@ -391,16 +412,33 @@ def main(argv: list[str] | None = None) -> None:
             proxy=proxy,
             api_key=api_key,
             out_dir=out_dir,
+            websocket_port=websocket_port,
         )
-        rows.append(row)
-        with (out_dir / "runs.jsonl").open("a") as f:
-            f.write(json.dumps(row, sort_keys=True) + "\n")
-        write_summary(rows, out_dir)
-        print(
-            f"[{index}/{total}] done {key} score={row.get('score')} "
-            f"err={row.get('error')} elapsed={row.get('elapsed_s')}s",
-            flush=True,
-        )
+        with write_lock:
+            rows.append(row)
+            with (out_dir / "runs.jsonl").open("a") as f:
+                f.write(json.dumps(row, sort_keys=True) + "\n")
+            write_summary(rows, out_dir)
+            print(
+                f"[{index}/{total}] done {key} score={row.get('score')} "
+                f"err={row.get('error')} elapsed={row.get('elapsed_s')}s",
+                flush=True,
+            )
+
+    pending = []
+    for index, (model, task, repeat) in enumerate(planned, start=1):
+        key = f"{model}:{task}:r{repeat}"
+        if key in done:
+            print(f"[{index}/{total}] skip {key}")
+            continue
+        pending.append((index, model, task, repeat))
+
+    if workers == 1:
+        for item in pending:
+            execute(item)
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            list(pool.map(execute, pending))
     write_summary(rows, out_dir)
     print(f"summary: {out_dir / 'summary.md'}")
 
