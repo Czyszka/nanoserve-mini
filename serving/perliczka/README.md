@@ -24,7 +24,6 @@ decyzja: `QWEN3.8-FLASH-NEXT.md`.
 ```bash
 cd serving/perliczka           # katalog z docker-compose.yml
 cp .env.example .env          # uzupełnij HF_TOKEN i LITELLM_MASTER_KEY
-mkdir -p /home/ubuntusrv2/.vllm/kv_cache
 docker compose up -d          # DeepSeek + LiteLLM
 docker compose --profile inkling up -d   # Inkling na wyspie 4-7
 docker compose ps             # start może trwać ~10-60 min (healthcheck start_period)

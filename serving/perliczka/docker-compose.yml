@@ -1,6 +1,6 @@
 # Perliczka: dwa modele na dwoch wyspach NVLink (4+4) za LiteLLM Proxy.
 #
-#   GPU 0-3  DeepSeek-V4.1-Flash-1017   vLLM  :8104   (TP4 + DSpark + KV offload CPU+dysk)
+#   GPU 0-3  DeepSeek-V4.1-Flash-1017   vLLM  :8104   (TP4 + DSpark + KV offload CPU)
 #   GPU 4-7  GLM-5.3-Flash              vLLM  :8106   (TP4 + DFlash2; profil `glm`)
 #            LiteLLM Proxy              :8100 -> 4000 (routing po nazwie modelu, /v1/messages dla Claude Code)
 #            Grafana :3101, Prometheus :9190, dcgm-exporter (bez portu na hoscie)
@@ -40,12 +40,8 @@ services:
       # Wyspa NVLink 0-3.
       CUDA_VISIBLE_DEVICES: "${DSV41_CUDA_VISIBLE_DEVICES:-0,1,2,3}"
       VLLM_ENGINE_READY_TIMEOUT_S: "3600"
-      # Bez stalego seeda nazwy blokow KV na dysku zmieniaja sie po restarcie
-      # i warstwa dyskowa nigdy nie trafia.
-      PYTHONHASHSEED: "0"
     volumes:
       - ${MODELS_DIR:-/SASRAID/models/vllm_models}:/root/.cache/huggingface
-      - ${DSV41_KV_CACHE_DIR:-/home/ubuntusrv2/.vllm/kv_cache}:/mnt/kv_cache
     deploy:
       resources:
         reservations:
@@ -57,14 +53,15 @@ services:
     # text_config.max_position_embeddings; YaRN x16 wzgledem 65,536), wiec
     # wiecej nie ma sensu. Na 4xH200 przy util 0.85 vLLM raportuje 7,909,908
     # tokenow KV w GPU (30,87 GiB na GPU), czyli pelny 1M zostawia ~7,5x
-    # wspolbieznosci; reszte doklada tier CPU (32 GiB) + katalog fs w
-    # --kv-transfer-config. Prefill dlugich promptow idzie porcjami (chunked
+    # wspolbieznosci; reszte doklada tier CPU (32 GiB) w
+    # --kv-transfer-config (bez warstwy fs — nieograniczony wzrost na dysku).
+    # Prefill dlugich promptow idzie porcjami (chunked
     # prefill, max_num_batched_tokens=8192).
     # UWAGA: klient (Claude Code) dla nierozpoznanej nazwy modelu zaklada 200k
     # i tam kompaktuje - po stronie klienta trzeba ustawic
     # CLAUDE_CODE_MAX_CONTEXT_TOKENS, inaczej ten limit nie jest uzywany.
     command: >-
-      --model deepseek-ai/DeepSeek-V4.1-Flash-1017
+      --model ${DSV41_MODEL:-deepseek-ai/DeepSeek-V4.1-Flash-1017}
       --served-model-name=deepseek-v4.1-flash
       --host=0.0.0.0 --port=8104
       --tokenizer-mode deepseek_v41
@@ -78,7 +75,7 @@ services:
       --reasoning-parser deepseek_v41
       --speculative-config '{"method":"dspark","num_speculative_tokens":5,"draft_sample_method":"probabilistic","rejection_sample_method":"block","enable_adaptive_verification":true}'
       --limit-mm-per-prompt '{"image": 64}'
-      --kv-transfer-config '{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":34359738368,"blocks_per_chunk":4,"eviction_policy":"lru","secondary_tiers":[{"type":"fs","root_dir":"/mnt/kv_cache","n_read_threads":32,"n_write_threads":16}]}}'
+      --kv-transfer-config '{"kv_connector":"OffloadingConnector","kv_role":"kv_both","kv_connector_extra_config":{"spec_name":"TieringOffloadingSpec","cpu_bytes_to_use":34359738368,"blocks_per_chunk":4,"eviction_policy":"lru"}}'
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8104/health || exit 1"]
       interval: 30s
@@ -452,7 +449,8 @@ services:
   dcgm-exporter:
     profiles: ["observability"]
     # Ten sam tag co w serving/compose (zweryfikowany 2026-08-11, DCGM 4.5.2 / exporter 4.8.1).
-    # Pola PROF wymagaja CAP_SYS_ADMIN (cap_add, NIE privileged).
+    # Pola PROF: samo CAP_SYS_ADMIN dziala tylko ~1 h, potem GPM zwraca
+    # NVML_ERROR_NO_PERMISSION (NVIDIA/DCGM#214); privileged to znane obejscie.
     # UWAGA: tylko JEDEN dcgm-exporter na maszynie - pola profilingowe GPU trzyma
     # jeden klient naraz; exporter z serving/compose musi byc zatrzymany.
     # Bez `latest`: NVIDIA nie publikuje ruchomego tagu w nvcr.io.
@@ -460,8 +458,7 @@ services:
     container_name: dcgm-exporter-perliczka
     hostname: dcgm-exporter-perliczka
     restart: unless-stopped
-    cap_add:
-      - SYS_ADMIN
+    privileged: true
     volumes:
       - ./monitoring/dcgm/dcgm-counters.csv:/etc/dcgm-exporter/nanoserve-counters.csv:ro
     # -c 5000 = interwal zbierania 5 s, spojny z scrape_interval Prometheusa
