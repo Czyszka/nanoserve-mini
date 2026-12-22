@@ -1,0 +1,199 @@
+{
+  "models": {
+    "deepseek-v4.1-flash": {
+      "avg_elapsed_s": 112.0,
+      "errors": 0,
+      "input_tokens": 10661777,
+      "mean_score": 0.75,
+      "output_tokens": 164598,
+      "runs": 12,
+      "scored_runs": 12,
+      "solved": 9,
+      "tasks": {
+        "serilog-1890": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-1897": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1903": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-1906": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1908": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1926": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1927": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1955": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-2055": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-2083": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-2103": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-2116": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        }
+      },
+      "tool_calls": 267
+    },
+    "qwen4-35b-a3b": {
+      "avg_elapsed_s": 513.2,
+      "errors": 0,
+      "input_tokens": 48375223,
+      "mean_score": 0.5,
+      "output_tokens": 654530,
+      "runs": 12,
+      "scored_runs": 12,
+      "solved": 6,
+      "tasks": {
+        "serilog-1890": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-1897": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1903": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-1906": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-1908": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-1926": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1927": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1955": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-2055": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-2083": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-2103": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-2116": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        }
+      },
+      "tool_calls": 696
+    }
+  },
+  "total_runs": 24
+}

@@ -117,12 +117,16 @@ status, not a task list. Update when work moves.
   `results/raw/2026-12-22_serilog_karotte/`): 12 zadań `serilog-*`, sędzia
   gold 12/12 = 1.0 / pusty 12/12 = 0.0, offline (`--network none`), 1 przebieg
   `claude-code` + DeepSeek przez proxy = 1.0 (4/4, ~32 s). Notatka upstream:
-  `docs/project/upstream-propozycje.md` (`ca0629d`). **Następny krok:**
-  zamrożenie zestawu odłożonego (24 gold-validated) i decyzja o pozostałych
-  ~126 zadaniach / Avalonii; potem krok 0/2 (Qwen4 na H200). **Otwarte:**
-  patch harnessu jako utrzymywany artefakt / upstream do `prose`; compose
-  perliczki zsynchronizowany z hostem (`a50444f`; dsv41-1214, dcgm
-  privileged, bez fs KV).
+  `docs/project/upstream-propozycje.md` (`ca0629d`). **Krok 0/2 — Qwen4 w
+  harnessie C# (2026-12-22):** Qwen4-35B-A3B-FP8 w vLLM
+  (`vllm/vllm-openai:qwen4`) na GPU 4–7 jako DP4×TP1, routowany w LiteLLM
+  jako `qwen4-35b-a3b`; Inkling zatrzymany. Baseline 12 serilog ×1:
+  DeepSeek **9/12 (75%)**, Qwen4 **6/12 (50%)**, Qwen4 ~4× więcej tokenów
+  i ~5× dłuższy czas (`results/raw/2026-12-22_qwen4_csharp_eval/`).
+  **Następny krok:** decyzja o powtórzeniach (5×) i rozszerzeniu na 6 repo
+  (bez Avalonii), strojenie harnessu pod Qwen4. **Otwarte:** patch harnessu
+  jako utrzymywany artefakt / upstream do `prose`; compose perliczki
+  zsynchronizowany z hostem (`a50444f`, Qwen4 `e4ff89d`/`9686d67`).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy
   2026-08-11 (exporter w compose + CSV liczników + scrape job + dashboardy

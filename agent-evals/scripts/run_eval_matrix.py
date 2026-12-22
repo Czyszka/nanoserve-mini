@@ -264,7 +264,12 @@ def run_one(
     logs_dir = out_dir / "logs" / model
     transcripts_dir.mkdir(parents=True, exist_ok=True)
     logs_dir.mkdir(parents=True, exist_ok=True)
-    transcript = transcripts_dir / f"{task}_r{repeat}.json"
+    # Each run gets its own directory mounted to /out in the container: scoring
+    # sweeps uid-1000 files and would otherwise delete transcripts of other runs
+    # that share the parent directory.
+    run_dir = transcripts_dir / f"{task}_r{repeat}"
+    run_dir.mkdir(parents=True, exist_ok=True)
+    transcript = run_dir / "transcript.json"
     log_path = logs_dir / f"{task}_r{repeat}.log"
     agent_env = [
         f"CLAUDE_CODE_MAX_CONTEXT_TOKENS={args.context_tokens}",
@@ -373,7 +378,13 @@ def main(argv: list[str] | None = None) -> None:
     if args.dry_run:
         print(f"dry-run: {len(planned)} runs -> {out_dir}")
         for model, task, repeat in planned:
-            transcript = out_dir / "transcripts" / model / f"{task}_r{repeat}.json"
+            transcript = (
+                out_dir
+                / "transcripts"
+                / model
+                / f"{task}_r{repeat}"
+                / "transcript.json"
+            )
             agent_env = [
                 f"CLAUDE_CODE_MAX_CONTEXT_TOKENS={args.context_tokens}",
                 f"CLAUDE_CODE_AUTO_COMPACT_WINDOW={args.auto_compact_window}",
