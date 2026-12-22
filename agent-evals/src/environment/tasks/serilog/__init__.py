@@ -9,15 +9,18 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tarfile
 from pathlib import Path, PurePosixPath
 from textwrap import dedent
 from typing import Any, final
 
 from karotte import Step, Task
+from karotte.judges import ExecutableJudge
 
 from environment import STUDENT_UID
 from environment.paths import ROOT_DATA_DIR, STUDENT_WORKDIR
+from environment.submissions import collect_submission
 from environment.suite import register_suite, stash_task_configs
 from environment.system_prompts import get_system_prompt
 from environment.tasks.serilog.task_configs.task_config import (
@@ -56,7 +59,7 @@ def extract_snapshot(tarball: Path, dest: Path, *, expected_commit: str) -> None
         tar.extractall(dest, members=members, filter="data")
 
 
-def _git_env() -> dict[str, str]:
+def git_env() -> dict[str, str]:
     return {
         **os.environ,
         "GIT_CONFIG_NOSYSTEM": "1",
@@ -72,7 +75,7 @@ def _git_env() -> dict[str, str]:
 
 def init_base_commit(repo_dir: Path) -> str:
     """Create a single-commit git repo from the extracted snapshot."""
-    env = _git_env()
+    env = git_env()
     git = ["git", "-C", str(repo_dir)]
     subprocess.run([*git, "init", "-q", "-b", "main"], check=True, env=env)
     subprocess.run([*git, "add", "-A", "-f"], check=True, env=env)
@@ -154,12 +157,27 @@ class SerilogStep(Step):
             files; the grader replaces them with its own test patch.
             """)
 
+    saved_submissions: tuple[Path, ...] = ()
+
+    @property
+    def submission_paths(self) -> tuple[Path, ...]:
+        return (STUDENT_WORKDIR / REPO_DIRNAME,)
+
     @property
     def judge(self):
-        raise NotImplementedError("serilog judge is implemented in Cz. 3")
+        assert self.saved_submissions, "pre_scoring_hook has not run"
+        return ExecutableJudge(
+            [
+                sys.executable,
+                "-m",
+                "environment.tasks.serilog.scoring_script",
+                str(self.saved_submissions[0]),
+                "score_output.json",
+            ]
+        )
 
     def pre_scoring_hook(self) -> None:
-        raise NotImplementedError("serilog scoring is implemented in Cz. 3")
+        self.saved_submissions = collect_submission(self.config, self.submission_paths)
 
 
 register_suite(

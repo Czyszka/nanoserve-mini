@@ -1,13 +1,14 @@
 # Pilot §2c — przeniesienie `serilog/serilog` (12 zadań) do Karotte
 
-**Status:** draft (2026-12-22) — Cz. 0–2 wykonane (wyniki w
+**Status:** draft (2026-12-22) — Cz. 0–3 wykonane (wyniki w
 `results/raw/2026-12-22_serilog_karotte/notes.md`; manifest
 `agent-evals/serilog_manifest.json`, skrypt
 `agent-evals/scripts/prepare_serilog_data.py`, dane generowane do
 gitignored `agent-evals/root_data/serilog/`; suita `serilog` w
 `agent-evals/src/environment/tasks/serilog/` — 12 zadań, `pre_hook` z
-czystym snapshotem). Decyzja: jeden obraz z SDK 7.0.102 + 8.100. Następny
-krok: Cz. 3 — sędzia (obecnie `NotImplementedError`).
+czystym snapshotem; sędzia `scoring_script.py` + testy). Decyzja: jeden
+obraz z SDK 7.0.102 + 8.0.100. Następny krok: Cz. 4 — obraz offline
+(git + SDK + cache NuGet).
 **Kontekst:** #52, plan nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md`
 §2c (Karotte jako runner) i §2e (gold 24/24). To warunek wejścia w krok 1
 (zamrożony zestaw odłożony).
