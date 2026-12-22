@@ -204,32 +204,9 @@ def compute_score(
     }
 
 
-def run_dotnet_tests(repo: Path, expected_tests: list[str]) -> tuple[int | None, str]:
-    results_dir = repo / "test_results"
-    if results_dir.exists():
-        shutil.rmtree(results_dir)
-    filter_expr = " | ".join(f"FullyQualifiedName~{test}" for test in expected_tests)
-    env = {
-        **os.environ,
-        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
-        "DOTNET_NOLOGO": "1",
-        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
-    }
-    command = [
-        "dotnet",
-        "test",
-        "Serilog.sln",
-        "--no-restore",
-        "--verbosity",
-        "detailed",
-        "--results-directory",
-        str(results_dir),
-        "--logger",
-        "trx",
-        "--filter",
-        filter_expr,
-        "-p:NuGetAudit=false",
-    ]
+def _run_dotnet(
+    command: list[str], repo: Path, env: dict[str, str]
+) -> tuple[int | None, str]:
     try:
         result = subprocess.run(
             command,
@@ -241,11 +218,61 @@ def run_dotnet_tests(repo: Path, expected_tests: list[str]) -> tuple[int | None,
         )
     except subprocess.TimeoutExpired as exc:
         stdout = exc.stdout if isinstance(exc.stdout, str) else ""
-        return None, stdout
+        return None, stdout[-2000:]
     except OSError as exc:
         return None, f"{type(exc).__name__}: {exc}"
-    tail = (result.stdout + "\n" + result.stderr)[-2000:]
-    return result.returncode, tail
+    return result.returncode, (result.stdout + "\n" + result.stderr)[-2000:]
+
+
+def run_dotnet_tests(repo: Path, expected_tests: list[str]) -> tuple[int | None, str]:
+    results_dir = repo / "test_results"
+    if results_dir.exists():
+        shutil.rmtree(results_dir)
+    nuget_config = repo / "NuGet.Config"
+    nuget_config.write_text(
+        '<?xml version="1.0" encoding="utf-8"?>\n'
+        "<configuration><packageSources><clear /></packageSources></configuration>\n"
+    )
+    filter_expr = " | ".join(f"FullyQualifiedName~{test}" for test in expected_tests)
+    env = {
+        **os.environ,
+        "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+        "DOTNET_NOLOGO": "1",
+        "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+    }
+    returncode, tail = _run_dotnet(
+        [
+            "dotnet",
+            "restore",
+            "Serilog.sln",
+            "--configfile",
+            str(nuget_config),
+            "-p:NuGetAudit=false",
+        ],
+        repo,
+        env,
+    )
+    if returncode != 0:
+        return returncode, tail
+    return _run_dotnet(
+        [
+            "dotnet",
+            "test",
+            "Serilog.sln",
+            "--no-restore",
+            "--verbosity",
+            "detailed",
+            "--results-directory",
+            str(results_dir),
+            "--logger",
+            "trx",
+            "--filter",
+            filter_expr,
+            "-p:NuGetAudit=false",
+        ],
+        repo,
+        env,
+    )
 
 
 def main(argv: list[str] | None = None) -> None:

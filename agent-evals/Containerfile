@@ -12,7 +12,12 @@ ENV KAROTTE_CONTAINERIZED=1 \
   PYTHON_VERSION=3.12.11 \
   KAROTTE_DEMOTE_ID=1000 \
   STUDENT_WORKDIR=/workdir \
-  ROOT_WORKDIR=/root
+  ROOT_WORKDIR=/root \
+  DOTNET_ROOT=/usr/share/dotnet \
+  NUGET_PACKAGES=/opt/nuget/packages \
+  DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+  DOTNET_NOLOGO=1 \
+  DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1
 
 # Prevents the CWD from being prepended to sys.path when running python. Without this, if the judge's python process
 # happens to have its CWD set to a dir that the student can write to, the student will be able to create modules in
@@ -51,6 +56,10 @@ RUN \
   binutils \
   # Provides `mkfs.ext4` for loop-mounted student disk quotas
   e2fsprogs \
+  # Provides git for task setup and grading
+  git \
+  # .NET globalization dependency
+  libicu \
   \
 # Restore iptables alternative to nf_tables (iptables-legacy switches it)
 && alternatives --set iptables /usr/sbin/iptables-nft \
@@ -79,6 +88,20 @@ RUN uv python install --no-bin ${PYTHON_VERSION} \
   && rm -rf ${UV_CACHE_DIR} /tmp/uv-*.lock /tmp/clear_execstack.py
 
 # INSTALL EXTRA SYSTEM DEPENDENCIES HERE
+
+# Pinned .NET SDKs required by the serilog snapshots (global.json: 7.0.102 / 8.0.100).
+RUN mkdir -p /usr/share/dotnet /opt/nuget/packages \
+  && curl -fsSL -o /tmp/dotnet-sdk-7.0.102.tar.gz https://builds.dotnet.microsoft.com/dotnet/Sdk/7.0.102/dotnet-sdk-7.0.102-linux-x64.tar.gz \
+  && echo "7667aae20a9e50d31d1fc004cdc5cb033d2682d3aa793dde28fa2869de5ac9114e8215a87447eb734e87073cfe9496c1c9b940133567f12b3a7dea31a813967f  /tmp/dotnet-sdk-7.0.102.tar.gz" | sha512sum -c - \
+  && curl -fsSL -o /tmp/dotnet-sdk-8.0.100.tar.gz https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.100/dotnet-sdk-8.0.100-linux-x64.tar.gz \
+  && echo "13905ea20191e70baeba50b0e9bbe5f752a7c34587878ee104744f9fb453bfe439994d38969722bdae7f60ee047d75dda8636f3ab62659450e9cd4024f38b2a5  /tmp/dotnet-sdk-8.0.100.tar.gz" | sha512sum -c - \
+  && tar -xzf /tmp/dotnet-sdk-7.0.102.tar.gz -C /usr/share/dotnet \
+  && tar -xzf /tmp/dotnet-sdk-8.0.100.tar.gz -C /usr/share/dotnet \
+  && chown -R root:root /usr/share/dotnet \
+  && chmod -R go-w /usr/share/dotnet \
+  && ln -sf /usr/share/dotnet/dotnet /usr/bin/dotnet \
+  && rm -f /tmp/dotnet-sdk-*.tar.gz \
+  && dotnet --list-sdks
 
 # Set up a user for the student.
 # -M: don't create home directry (we create STUDENT_WORKDIR later as root)
@@ -134,6 +157,29 @@ RUN mkdir /root_data && chmod 0700 /root_data && \
 
 # Copy root data
 COPY --chown=root root_data/ /root_data/
+
+# Build the offline NuGet package cache for all pinned serilog snapshots.
+# This is the only build step that talks to nuget.org; the final image has
+# sources cleared in NuGet.Config and runs tests with --no-restore.
+RUN set -eu; \
+  export NUGET_PACKAGES=/opt/nuget/packages DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1; \
+  for snap in /root_data/serilog/snapshots/*.tar.gz; do \
+    work=$(mktemp -d); \
+    tar -xzf "$snap" -C "$work" --strip-components=1; \
+    (cd "$work" && dotnet restore Serilog.sln -p:NuGetAudit=false --verbosity minimal); \
+    rm -rf "$work"; \
+  done; \
+  chown -R root:root /opt/nuget; \
+  chmod -R a+rX /opt/nuget; \
+  rm -rf /tmp/* /root/.nuget /root/.dotnet /root/.local/share/NuGet
+
+# Offline-only NuGet: clear package sources after the build-time cache restore,
+# for the student workdir (found by NuGet walking up from /workdir/serilog) and root.
+RUN printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<configuration><packageSources><clear /></packageSources></configuration>' > ${STUDENT_WORKDIR}/NuGet.Config \
+  && chmod 0444 ${STUDENT_WORKDIR}/NuGet.Config \
+  && mkdir -p /root/.nuget/NuGet \
+  && printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<configuration><packageSources><clear /></packageSources></configuration>' > /root/.nuget/NuGet/NuGet.Config \
+  && chmod 0444 /root/.nuget/NuGet/NuGet.Config
 
 # Copy intermediate data
 COPY --chown=root intermediate_data/ /intermediate_data/
