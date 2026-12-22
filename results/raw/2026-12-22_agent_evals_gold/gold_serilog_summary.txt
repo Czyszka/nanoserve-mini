@@ -1,0 +1,4 @@
+resolved_ids [12]: serilog__serilog-1890 serilog__serilog-1897 serilog__serilog-1903 serilog__serilog-1906 serilog__serilog-1908 serilog__serilog-1926 serilog__serilog-1927 serilog__serilog-1955 serilog__serilog-2055 serilog__serilog-2083 serilog__serilog-2103 serilog__serilog-2116
+unresolved_ids [0]: 
+error_ids [0]: 
+empty_patch_ids [0]: 

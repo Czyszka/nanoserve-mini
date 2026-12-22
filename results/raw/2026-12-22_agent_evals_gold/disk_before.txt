@@ -1,0 +1,12 @@
+DockerRootDir=/var/lib/docker
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md127p1    1,8T  715G  955G  43% /
+/dev/sda         11T  4,1T  6,3T  40% /SASRAID
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          32        13        130.8GB   73.06GB (55%)
+Containers      17        9         744.7MB   363.7MB (48%)
+Local Volumes   3         3         11.14GB   0B (0%)
+Build Cache     38        0         712.9kB   712.9kB
+sweb.env.cs.x86_64.c536a3d41a47765d98fa1a:latest 3.12GB
+sweb.base.cs.x86_64:latest 2.35GB
+karotte:latest 1.19GB

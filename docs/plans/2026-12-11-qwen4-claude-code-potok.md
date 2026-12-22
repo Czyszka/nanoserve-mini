@@ -165,6 +165,26 @@ Otwarte po sesji (blokują krok 1):
 2. Stałe połączenie piaskownicy z LiteLLM zamiast kontenera pomocniczego.
 3. Miejsce na dysku dla obrazów i wag; prawo zapisu do katalogu modeli.
 
+## 2e. Wyniki sesji 2026-12-22 (walidacja gold SWE-Sharp-Bench)
+
+Źródło: `results/raw/2026-12-22_agent_evals_gold/`.
+
+| Obszar | Wynik |
+|---|---|
+| A — gold `serilog` ×12 | **12/12 resolved**, 0 unresolved/error/empty, 7 min 22 s |
+| B — gold 6 innych repo ×12 | **12/12 resolved** (Polly, Spectre.Console, RestSharp, Autofac, MessagePack-CSharp, Moq), 0 unresolved/error/empty, ~10 min |
+| C — dysk | `/` 951 GB wolne (44 %); przybyło 6 obrazów `sweb.env` (~3 GB każdy); razem 7 env + base + karotte, Docker 135,2 GB |
+| D — sieć | `agent-evals-proxy` nie istnieje; `sudo -n ufw` odmawia (hasło); LiteLLM tylko w `perliczka_net` (172.22.0.4:4000), port 8100 na 0.0.0.0; docker0 172.17.0.1/16 |
+| E — Qwen4 | wagi pobrane 2026-12-17 kontenerem (55 plików, 33 shardy safetensors, 0 `.incomplete`, ~57 GiB) do `/SASRAID/models/vllm_models/hub/models--Qwen--Qwen4-35B-A3B-FP8` |
+
+Obserwacje:
+
+- Patch harnessu działa na wszystkich 24 sprawdzonych zadaniach; zestaw
+  odłożony może startować od tych 24 (serilog + 6 repo). Do podjęcia decyzja
+  o pozostałych ~126 zadaniach i Avalonii (41 ciężkich budów).
+- Otwarte: stałe połączenie piaskownicy z LiteLLM, patch harnessu do repo
+  jako utrzymywany artefakt, wpis zestawu odłożonego do planu.
+
 ## 3. Etapy
 
 - **Etap I (kroki 0–3, ~1–2 tyg.):** pierwsza liczba i odpowiedź, ile daje sama

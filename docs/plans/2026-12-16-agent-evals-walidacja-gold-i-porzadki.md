@@ -1,8 +1,24 @@
 # Sesja serwerowa — walidacja poprawek wzorcowych SWE-Sharp-Bench + porządki środowiska (#52)
 
-**Status:** draft → aktywny w dniu sesji
+**Status:** zamknięty (2026-12-22)
 **Maszyna:** ubuntusrv2 (8×H200 NVL). Wszystko lokalnie; internet tylko do
 pobrań (pakiety NuGet przy budowie obrazów zadań, wagi Qwen4).
+**Aktualizacja 2026-12-17:** ścieżki `REPO`/`PERL`/`HARNESS` poprawione na
+realne na serwerze (repo w `~/working/nanoserve-mini`, perliczka w
+`~/perliczka_proj/serving`, praca w worktree `worktree-agent-evals-env`).
+Cz. 5 (E, Qwen4) wykonane przed sesją: wagi pobrane przez kontener do
+`/SASRAID/models/vllm_models/hub/models--Qwen--Qwen4-35B-A3B-FP8`
+(55 plików, 33 shardy safetensors, 0 `.incomplete`); artefakty
+`qwen4_repo.txt` i `qwen4_download_tail.txt` już w `$OUT`.
+
+**Kolejność realizacji 2026-12-17 (propozycja sesji):**
+1. Cz. 1 — dysk i obrazy (`disk_before.txt`).
+2. Cz. 2 — gold na 12 zadaniach `serilog`.
+3. Cz. 3 — gold na 12 zadaniach z 6 innych repozytoriów.
+4. Cz. 4 — dane o sieci piaskownicy (kontener pomocniczy już nie istnieje —
+   opisać stan/odtworzyć jak w poprzedniej sesji).
+5. Cz. 6 — `NOTES.md` z A–E, **stop i podsumowanie przed commitem**, potem
+   commit i push gałęzi worktree.
 **Slot (założenie):** ~90 min, z czego większość to czekanie na budowy.
 **Zero restartów silników i zero restartu dockera** — stack perliczki jest
 NIETYKALNY (restart dockera = restart vLLM = ~60 min ładowania modeli).
@@ -62,12 +78,20 @@ Popraw trzy pierwsze linie pliku pod swój serwer, potem go utwórz:
 
 ```bash
 cat > ~/agent_evals_env.sh <<'EOF'
-REPO=$HOME/nanoserve-mini                      # checkout (albo worktree) tego repo
-PERL=$HOME/nanoserve-mini/serving/perliczka    # katalog z PRAWDZIWYM .env perliczki (nie worktree)
-HARNESS=$HOME/work/prose/misc/SWE-Sharp-Bench/harness
+REPO=/home/ubuntusrv2/working/nanoserve-mini/.claude/worktrees/agent-evals-env
+PERL=/home/ubuntusrv2/perliczka_proj/serving   # katalog z PRAWDZIWYM .env perliczki (nie worktree)
+HARNESS=/home/ubuntusrv2/work/prose/misc/SWE-Sharp-Bench/harness
 OUT=$REPO/results/raw/$(date +%F)_agent_evals_gold
 NOTES=$OUT/NOTES.md
 note() { echo "- $(date +%H:%M) $*" | tee -a "$NOTES"; }
+gsum() { python3 - "$1" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+for key in ("resolved_ids", "unresolved_ids", "error_ids", "empty_patch_ids"):
+    ids = sorted(r.get(key, []))
+    print(f"{key} [{len(ids)}]: {' '.join(ids)}")
+PY
+}
 EOF
 ```
 

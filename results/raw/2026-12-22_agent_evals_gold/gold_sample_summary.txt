@@ -1,0 +1,4 @@
+resolved_ids [12]: autofac__autofac-1428 autofac__autofac-1451 devlooped__moq-1079 devlooped__moq-1081 messagepack-csharp__messagepack-csharp-2056 messagepack-csharp__messagepack-csharp-2057 polly-2068 polly-2164 restsharp__restsharp-2021 restsharp__restsharp-2241 spectreconsole__spectre-console-1531 spectreconsole__spectre-console-1552
+unresolved_ids [0]: 
+error_ids [0]: 
+empty_patch_ids [0]: 

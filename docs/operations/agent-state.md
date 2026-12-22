@@ -103,17 +103,18 @@ status, not a task list. Update when work moves.
 - **#52 — potok Qwen4 w Claude Code:** plan nadrzędny
   `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (ewaluacja → harness →
   destylacja LoRA → pakiet offline 2×A6000; runner Karotte, zadania z
-  prawdziwych zgłoszeń). **Sesja 2026-12-16 wykonana** (`dd01a29`,
-  `results/raw/2026-12-16_agent_evals_env/`, wyniki w §2d planu): obraz
-  Karotte zbudowany, `builtin` i `claude-code` przechodzą zadanie próbne na
-  DeepSeek i Inkling. Harness SWE-Sharp-Bench wymagał poprawki (`449a4e9`,
-  patch w `results/raw/2026-12-16_agent_evals_env/`); po niej poprawka
-  wzorcowa `serilog__serilog-2116` jest zaliczana. **Następny krok: sesja
-  serwerowa** `docs/plans/2026-12-16-agent-evals-walidacja-gold-i-porzadki.md`
-  (draft: walidacja 12 zadań serilog + 12 z innych repozytoriów, dysk, sieć
-  piaskownicy, wagi Qwen4 w tle). **Otwarte:** proxy z piaskownicy idzie przez
-  nietrwały kontener pomocniczy; `/` zajęty w 96 %; wagi Qwen4 niepobrane. Compose
-  perliczki poprawiony pod realne ustawienia Inkling (1M, util 0,95).
+  prawdziwych zgłoszeń). **Sesje 2026-12-16 i 2026-12-22 wykonane**
+  (`results/raw/2026-12-16_agent_evals_env/`, `results/raw/2026-12-22_agent_evals_gold/`,
+  wyniki w §2d–2e planu): Karotte zbudowany, `builtin` i `claude-code`
+  przechodzą zadanie próbne; po poprawce harnessu (`449a4e9`) gold
+  SWE-Sharp-Bench zaliczony **24/24** (12 serilog + 12 z 6 repo); wagi Qwen4
+  pobrane 2026-12-17 (55 plików, ~57 GiB). **Następny krok:** zamrożenie
+  zestawu odłożonego z zaliczonych zadań, stałe połączenie piaskownicy
+  z LiteLLM, patch harnessu do repo, potem plan przeniesienia
+  `serilog/serilog` do Karotte. **Otwarte:** proxy z piaskownicy przez
+  nietrwały kontener (już nie istnieje); decyzja o pozostałych ~126 zadaniach
+  i Avalonii; `sudo -n ufw` niedostępne. Compose perliczki poprawiony pod
+  realne ustawienia Inkling (1M, util 0,95).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy
   2026-08-11 (exporter w compose + CSV liczników + scrape job + dashboardy

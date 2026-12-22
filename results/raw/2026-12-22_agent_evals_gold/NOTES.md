@@ -1,0 +1,11 @@
+# agent-evals: walidacja gold + porządki 2026-12-22
+- 10:28 start sesji (worktree-agent-evals-env)
+- 10:28 E: Qwen4 pobrany 2026-12-17 (55 plików, 33 shardy, 0 incomplete, ~57 GiB; katalog root-owned objęty przez kontener); artefakty qwen4_*.txt w OUT
+- 10:29 Cz.1: / 955G wolne (43%), DockerRootDir=/var/lib/docker, obrazy sweb.base 2.35G + sweb.env 3.12G, karotte 1.19G — bramka dyskowa OK (disk_before.txt)
+- 10:30 Cz.2 start: gold-serilog ×12 (max_workers 3)
+- 10:32 Cz.4: kontener agent-evals-proxy nie istnieje (usunięty po poprzedniej sesji); sudo -n ufw odmawia (hasło), pominięte; litellm-perliczka tylko w perliczka_net (172.22.0.4:4000), port 8100 na 0.0.0.0; docker0 172.17.0.1/16 — dane w proxy_container.txt i network_probe.txt
+- 10:38 A: serilog resolved=12/12 (0 unresolved, 0 error, 0 empty; 7m22s) — gold_serilog.log, gold_serilog_summary.txt, gold.gold-serilog.json
+- 10:38 Cz.3 start: gold-sample ×12 (6 repo, max_workers 3)
+- 10:48 B: sample resolved=12/12 (0 unresolved, 0 error, 0 empty; 6 repo: Polly, Spectre.Console, RestSharp, Autofac, MessagePack-CSharp, Moq; ~10m) — gold_sample.log, gold_sample_summary.txt, gold.gold-sample.json
+- 10:48 C: dysk po: / 951G wolne (44%, przed 955G), /SASRAID 6.3T; 7 obrazów sweb.env (6 nowych po ~3GB) + sweb.base 2.35G + karotte 1.19G; Docker images 135.2GB — disk_after.txt
+- 10:49 STOP przed commitem (zgodnie z planem): brak niezaliczonych → fail/ nie tworzone; artefakty gotowe, czeka na przegląd

@@ -1,0 +1,17 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md127p1    1,8T  719G  951G  44% /
+/dev/sda         11T  4,1T  6,3T  40% /SASRAID
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          38        13        135.2GB   77.51GB (57%)
+Containers      17        9         744.7MB   363.7MB (48%)
+Local Volumes   3         3         11.14GB   0B (0%)
+Build Cache     38        0         712.9kB   712.9kB
+sweb.env.cs.x86_64.b99b2d0fc555d240649c8f:latest 3.06GB
+sweb.env.cs.x86_64.defa4e31e89e7c1d562752:latest 3.04GB
+sweb.env.cs.x86_64.ff7616f5c0b94456bfc7ec:latest 3.15GB
+sweb.env.cs.x86_64.08564615993f1357f8ad96:latest 3.12GB
+sweb.env.cs.x86_64.e83b8d84eb394706bec77c:latest 3.12GB
+sweb.env.cs.x86_64.148af2b09cdfdc537701cb:latest 3.07GB
+sweb.env.cs.x86_64.c536a3d41a47765d98fa1a:latest 3.12GB
+sweb.base.cs.x86_64:latest 2.35GB
+karotte:latest 1.19GB
