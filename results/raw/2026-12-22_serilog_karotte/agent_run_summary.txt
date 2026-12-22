@@ -1,0 +1,8 @@
+Cz.6 pilota serilog -> Karotte: przebieg z agentem (2026-12-22)
+task: serilog-2116
+agent: claude-code, model: hosted_vllm/deepseek-v4.1-flash, proxy: http://172.17.0.2:8100
+result: score=1.0 (expected=4, passed=4, failed=0, missing=0), status=passed
+events: messages=23, tool_calls=13, token_usage_events=9
+tokens: input_sum=324112, output_sum=2367, cache_read_sum=0
+transcript: agent-evals/out/serilog_2116_cc_dsv41.json (zostaje na serwerze, poza repo)
+event_time_range: 2026-12-22T11:35:31.383561Z .. 2026-12-22T11:36:03.548763Z

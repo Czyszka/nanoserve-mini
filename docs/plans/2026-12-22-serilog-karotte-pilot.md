@@ -1,12 +1,12 @@
 # Pilot §2c — przeniesienie `serilog/serilog` (12 zadań) do Karotte
 
-**Status:** draft (2026-12-22) — Cz. 0–5 wykonane (wyniki w
+**Status:** zamknięty (2026-12-22) — Cz. 0–7 wykonane (wyniki w
 `results/raw/2026-12-22_serilog_karotte/`: `notes.md`, `validation.md`,
-`validation_gold.json`, `validation_empty.json`, `build.log`; manifest +
-skrypt danych + suita `serilog` + sędzia w `agent-evals/`). Bramki A–C
-przeszły: 12 zadań, gold 12/12 = 1.0, pusty 12/12 = 0.0, offline
-(`--network none`). Pozostało: Cz. 6 (opcja: 1 przebieg z agentem) i Cz. 7
-(dokumentacja w planie nadrzędnym/agent-state + commit).
+`validation_gold.json`, `validation_empty.json`, `agent_run_summary.txt`,
+`build.log`; manifest + skrypt danych + suita `serilog` + sędzia w
+`agent-evals/`). Bramki A–D: 12 zadań, gold 12/12 = 1.0, pusty 12/12 = 0.0,
+offline (`--network none`), 1 przebieg agenta = 1.0. Podsumowanie w §2f
+planu nadrzędnego.
 **Kontekst:** #52, plan nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md`
 §2c (Karotte jako runner) i §2e (gold 24/24). To warunek wejścia w krok 1
 (zamrożony zestaw odłożony).

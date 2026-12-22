@@ -105,21 +105,24 @@ status, not a task list. Update when work moves.
   destylacja LoRA → pakiet offline 2×A6000; runner Karotte, zadania z
   prawdziwych zgłoszeń). **Sesje 2026-12-16 i 2026-12-22 wykonane**
   (`results/raw/2026-12-16_agent_evals_env/`, `results/raw/2026-12-22_agent_evals_gold/`,
-  wyniki w §2d–2e planu): Karotte zbudowany, `builtin` i `claude-code`
+  wyniki w §2d–2f planu): Karotte zbudowany, `builtin` i `claude-code`
   przechodzą zadanie próbne; po poprawce harnessu (`449a4e9`) gold
   SWE-Sharp-Bench zaliczony **24/24** (12 serilog + 12 z 6 repo); wagi Qwen4
   pobrane 2026-12-17 (55 plików, ~57 GiB). **Stały proxy piaskownicy:**
   kontener `agent-evals-proxy` (skrypt `serving/perliczka/agent-evals-proxy.py`,
   README, `163a30e`): słucha tylko na adresie z default bridge (bez `0.0.0.0`
   i bez publikacji portu), ruch kontener→kontener przez `perliczka_net`,
-  bez reguł ufw; test end-to-end Karotte passed 2/2. Notatka upstream:
-  `docs/project/upstream-propozycje.md` (`ca0629d`). **Następny krok:** plan
-  i pilot przeniesienia `serilog/serilog` (12 zadań) do Karotte (§2c).
-  **Otwarte:** zamrożenie zestawu odłożonego (24 gold-validated), decyzja
-  o pozostałych ~126 zadaniach i Avalonii; patch harnessu jako utrzymywany
-  artefakt / upstream do `prose`; niezacommitowana edycja compose w worktree
-  i `~/perliczka_proj/serving` (dsv41 bez fs KV, dcgm privileged). Compose
-  perliczki w repo pod realne ustawienia Inkling (1M, util 0,95).
+  bez reguł ufw; test end-to-end Karotte passed 2/2. **Pilot §2c — Karotte
+  z `serilog/serilog` (2026-12-22) wykonany** (§2f,
+  `results/raw/2026-12-22_serilog_karotte/`): 12 zadań `serilog-*`, sędzia
+  gold 12/12 = 1.0 / pusty 12/12 = 0.0, offline (`--network none`), 1 przebieg
+  `claude-code` + DeepSeek przez proxy = 1.0 (4/4, ~32 s). Notatka upstream:
+  `docs/project/upstream-propozycje.md` (`ca0629d`). **Następny krok:**
+  zamrożenie zestawu odłożonego (24 gold-validated) i decyzja o pozostałych
+  ~126 zadaniach / Avalonii; potem krok 0/2 (Qwen4 na H200). **Otwarte:**
+  patch harnessu jako utrzymywany artefakt / upstream do `prose`; compose
+  perliczki zsynchronizowany z hostem (`a50444f`; dsv41-1214, dcgm
+  privileged, bez fs KV).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy
   2026-08-11 (exporter w compose + CSV liczników + scrape job + dashboardy

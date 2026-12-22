@@ -185,6 +185,34 @@ Obserwacje:
 - Otwarte: stałe połączenie piaskownicy z LiteLLM, patch harnessu do repo
   jako utrzymywany artefakt, wpis zestawu odłożonego do planu.
 
+## 2f. Wyniki pilota serilog → Karotte (2026-12-22)
+
+Źródła: `results/raw/2026-12-22_serilog_karotte/` (`validation.md`,
+`validation_gold.json`, `validation_empty.json`, `agent_run_summary.txt`,
+`build.log`, `notes.md`); kod: `agent-evals/serilog_manifest.json`,
+`agent-evals/scripts/prepare_serilog_data.py`,
+`agent-evals/src/environment/tasks/serilog/`, `agent-evals/Containerfile`.
+Plan: `docs/plans/2026-12-22-serilog-karotte-pilot.md` (zamknięty).
+
+| Bramka | Wynik |
+|---|---|
+| A — rejestracja | 12 zadań `serilog-1890…2116` w `karotte tasks list`; `pre_hook` tworzy `/workdir/serilog` z jednym commitem bazowym (bez historii/remote) |
+| B — sędzia bez modelu | gold 12/12 → **1.0**; pusty patch 12/12 → **0.0** |
+| C — offline | odtworzenie i testy w `docker run --network none`; `NuGet.Config <clear/>`, cache NuGet 1,4 GB w `/opt/nuget/packages`; tutaj też: obraz `karotte:latest` 3,81 GB, SDK 7.0.102 + 8.0.100, git, dane w `/root_data/serilog` (2 MB) |
+| D (Cz. 6, opcja) | `serilog-2116` + `claude-code` + `hosted_vllm/deepseek-v4.1-flash` przez `agent-evals-proxy`: score **1.0** (4/4), 13 wywołań narzędzi, 9 zdarzeń `token_usage` (in 324 112, out 2 367), ~32 s |
+
+Obserwacje:
+
+- Dane kontrolowane: manifest z pinami 12 zadań/10 `base_commit` (SDK
+  7.0.102 / 8.0.100), snapshoty `git archive` z sha256, allowlist pól
+  (`problem_statement` dla ucznia; `base_commit`/`test_patch`/F2P/P2P tylko
+  root); `patch` (gold) i `hints_text` nie trafiają do obrazu.
+- `dotnet_returncode=1` także przy gold — szum z multi-target `net6.0`
+  (brak runtime 6.0); sędzia ocenia komplet oczekiwanych testów z TRX.
+- Pilot §2c spełniony (gold = 1, pusty = 0) w ~1 dzień; **następny krok:**
+  zamrożenie zestawu odłożonego i decyzja o pozostałych ~126 zadaniach /
+  Avalonii; potem krok 0/2 (Qwen4 na H200, ewaluacja bazowa).
+
 ## 3. Etapy
 
 - **Etap I (kroki 0–3, ~1–2 tyg.):** pierwsza liczba i odpowiedź, ile daje sama
@@ -218,6 +246,7 @@ publiczne tablice wyników.
 - Potwierdzić na karcie modelu: rozmiary wag, minimalna wersja vLLM, LoRA.
 - Sprawdzić Qwen4 na realnej karcie RTX A6000 (H200 nie odtworzy ograniczeń
   Ampere).
-- Pilot Karotte wg §2c (jedno repozytorium, walidacja patchem wzorcowym),
-  potem pierwsze przebiegi Claude Code + `deepseek-v4.1-flash`.
+- ~~Pilot Karotte wg §2c~~ — zrobiony 2026-12-22 (§2f): serilog 12 zadań,
+  gold 1 / pusty 0, offline, 1 przebieg Claude Code + DeepSeek (1.0);
+  następne: zestaw odłożony i pierwsze przebiegi ewaluacyjne.
 - Runtime Karotte na serwerze: docker czy Firecracker.
