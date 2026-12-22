@@ -1,0 +1,74 @@
+[
+    {
+        "task_id": "serilog-1890",
+        "instance_id": "serilog__serilog-1890",
+        "base_commit": "883e20895c83a3a3a1eeac9356d9056c06371bf5",
+        "sdk": "7.0.102"
+    },
+    {
+        "task_id": "serilog-1897",
+        "instance_id": "serilog__serilog-1897",
+        "base_commit": "883e20895c83a3a3a1eeac9356d9056c06371bf5",
+        "sdk": "7.0.102"
+    },
+    {
+        "task_id": "serilog-1903",
+        "instance_id": "serilog__serilog-1903",
+        "base_commit": "33de1c86d93e655298e6863f7720f5b6afc49833",
+        "sdk": "7.0.102"
+    },
+    {
+        "task_id": "serilog-1906",
+        "instance_id": "serilog__serilog-1906",
+        "base_commit": "2994fabb55549d4a681f573c5a8196b6b15d882d",
+        "sdk": "7.0.102"
+    },
+    {
+        "task_id": "serilog-1908",
+        "instance_id": "serilog__serilog-1908",
+        "base_commit": "2994fabb55549d4a681f573c5a8196b6b15d882d",
+        "sdk": "7.0.102"
+    },
+    {
+        "task_id": "serilog-1926",
+        "instance_id": "serilog__serilog-1926",
+        "base_commit": "2424cae597d19b12ea0b5e0b033a74810dc8bbbe",
+        "sdk": "7.0.102"
+    },
+    {
+        "task_id": "serilog-1927",
+        "instance_id": "serilog__serilog-1927",
+        "base_commit": "7c395b66be91a772dccb5ad553d60bf8a116db33",
+        "sdk": "7.0.102"
+    },
+    {
+        "task_id": "serilog-1955",
+        "instance_id": "serilog__serilog-1955",
+        "base_commit": "63bff1e93f8141b1ffa9f1632d05f90c72c42f65",
+        "sdk": "7.0.102"
+    },
+    {
+        "task_id": "serilog-2055",
+        "instance_id": "serilog__serilog-2055",
+        "base_commit": "a7eb5a75640319a0791d2e3afc3497fbe7edcf7a",
+        "sdk": "8.0.100"
+    },
+    {
+        "task_id": "serilog-2083",
+        "instance_id": "serilog__serilog-2083",
+        "base_commit": "fdf4a4872b4effd02dcd7d788e45b6b8ffdfa2fc",
+        "sdk": "8.0.100"
+    },
+    {
+        "task_id": "serilog-2103",
+        "instance_id": "serilog__serilog-2103",
+        "base_commit": "3f6d855a9a3b3cfab8f756b739d8120f9f398e04",
+        "sdk": "8.0.100"
+    },
+    {
+        "task_id": "serilog-2116",
+        "instance_id": "serilog__serilog-2116",
+        "base_commit": "68881e15fde7f977ff472fff61f042ad47c5b098",
+        "sdk": "8.0.100"
+    }
+]
