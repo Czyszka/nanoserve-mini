@@ -1,0 +1,7 @@
+Cz.2 kroku 0: smoke Qwen4 w Karotte (2026-12-22)
+task: serilog-2116; agent: claude-code; model: hosted_vllm/qwen4-35b-a3b; proxy: http://172.17.0.2:8100
+result: score=1.0 (expected=4, passed=4, failed=0, missing=0), status=passed, patch_bytes=1209
+events: messages=125, tool_calls=64, token_usage_events=60
+tokens: input_sum=5492905, output_sum=45464, cache_read_sum=0
+transcript: agent-evals/out/serilog_2116_cc_qwen4.json (zostaje na serwerze, poza repo)
+event_time_range: 2026-12-22T12:35:33.777175Z .. 2026-12-22T12:41:27.819962Z
