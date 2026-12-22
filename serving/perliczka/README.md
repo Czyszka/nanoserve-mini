@@ -243,6 +243,35 @@ Komunikat „doesn't recognize the model … assumes 200k tokens” oznacza, że
 `CLAUDE_CODE_MAX_CONTEXT_TOKENS` — bez niego CC kompaktuje sesję przy 200k, choćby
 serwer miał większy `--max-model-len` (DeepSeek i Inkling działają teraz z 1M).
 
+## Agent-evals (Karotte): stały proxy do LiteLLM
+
+Karotte uruchamia piaskownice zadań na domyślnym `bridge`, z którego hostowy
+firewall blokuje port 8100. Bez reguł ufw rozwiązaniem jest kontener
+`agent-evals-proxy` (obraz lokalny `python:3.12-slim`) podłączony do `bridge`
+i `perliczka_net`: przekazuje TCP 8100 → `litellm-perliczka:4000`. Skrypt
+(`agent-evals-proxy.py`) słucha **tylko** na adresie z sieci bridge (nie
+`0.0.0.0`), a port nie jest publikowany na hoście (`docker port
+agent-evals-proxy` jest pusty).
+
+```bash
+docker create --name agent-evals-proxy --restart unless-stopped \
+  --network perliczka_net \
+  -v "$PWD/serving/perliczka/agent-evals-proxy.py:/proxy.py:ro" \
+  python:3.12-slim python3 -u /proxy.py
+docker network connect bridge agent-evals-proxy
+docker start agent-evals-proxy
+```
+
+Adres proxy dla `karotte run --proxy` (odczytywać po każdym odtworzeniu
+kontenera; na bridge to zwykle `172.17.0.2`):
+
+```bash
+PROXY="http://$(docker inspect -f '{{(index .NetworkSettings.Networks "bridge").IPAddress}}' agent-evals-proxy):8100"
+```
+
+Test z kontenera na bridge: `curl -s -o /dev/null -w '%{http_code}\n'
+http://172.17.0.2:8100/v1/models` → `401` (dociera, brak klucza).
+
 ## Zastrzeżenia (do sprawdzenia przy pierwszym starcie)
 
 - **GLM-5.3-Flash / DFlash2 (wycofany z proxy).** Drafter `incoai/GLM-5.3-Flash-DFlash2` ma licencję
