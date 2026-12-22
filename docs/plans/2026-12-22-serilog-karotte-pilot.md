@@ -1,8 +1,9 @@
 # Pilot §2c — przeniesienie `serilog/serilog` (12 zadań) do Karotte
 
 **Status:** draft (2026-12-22) — Cz. 0 wykonane (wyniki:
-`results/raw/2026-12-22_serilog_karotte/notes.md`); przed Cz. 1 do decyzji
-obsługa dwóch SDK (7.0.102 / 8.0.100) i budowa cache NuGet na 10 base_commit
+`results/raw/2026-12-22_serilog_karotte/notes.md`); Cz. 1 zaakceptowane
+(manifest + allowlist + pinned snapshoty). Do decyzji przed Cz. 2: jeden
+obraz z dwoma SDK (7.0.102 + 8.0.100) i budowa cache NuGet na 10 base_commit
 **Kontekst:** #52, plan nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md`
 §2c (Karotte jako runner) i §2e (gold 24/24). To warunek wejścia w krok 1
 (zamrożony zestaw odłożony).
@@ -77,13 +78,40 @@ testów/F2P/P2P (czy filtry `FullyQualifiedName~...` z harnessu działają
 1:1), czasy testów w gold. Zapis do
 `results/raw/<data>_serilog_karotte/notes.md`.
 
-Do rozstrzygnięcia w Cz. 0/1: **jak repo i pakiety trafiają do obrazu bez
-internetu w trakcie runu** — proponowane: kopia repo (bare/naga) i cache
-NuGet w `root_data/`/obrazie + `pre_hook` tworzy `/workdir/serilog` na
-wybranym `base_commit`; pakiety NuGet instalowane przy budowie obrazu
-(`dotnet restore` na wszystkich 12 commitach albo wspólny katalog).
+**Rozstrzygnięte 2026-12-22 (kontrola pobieranych danych):** repo przez
+pinned snapshoty + manifest z sha256 i allowlistą pól; cache NuGet tylko przy
+budowie obrazu; szczegóły w Cz. 1.
 
-### Cz. 1 — struktura zadania w `agent-evals` (~1–2 h)
+### Cz. 1 — kontrolowane dane i manifest (~1 h)
+
+Zasada: pobierać tylko to, co wynika z manifestu; pełne repo/mirror nigdy
+nie trafia do obrazu ani build contextu.
+
+- **Allowlist pól** (skrypt generujący dane z `swe-sharp-bench.json`):
+  - dla ucznia: `problem_statement`;
+  - dla sędziego (root-only): `base_commit`, `test_patch`, `FAIL_TO_PASS`,
+    `PASS_TO_PASS`;
+  - **wykluczone:** `patch` (gold), `hints_text`, metadane PR / historia;
+    skrypt ma listę dozwolonych pól i odmawia zapisu innych.
+- **Pinned snapshoty:** tylko 10 unikalnych `base_commit` z manifestu; źródło
+  `https://codeload.github.com/serilog/serilog/tar.gz/<sha>` (albo `git
+  archive <sha>` z lokalnego mirrora) — bez branchy/tagów/`latest`, bez API
+  w runtime. Manifest (w repo): `instance_id`, `repo`, `base_commit`, `sdk`,
+  `tar_sha256`; build odrzuca plik niezgodny z sha256.
+- Mirror `~/work/serilog.git` zostaje do analizy poza obrazem/build contextem.
+- **Student repo:** snapshot tarball → `/workdir/serilog` w `pre_hook`, potem
+  świeże `git init` + jeden commit bazowy (bez remote'ów i obcej historii) —
+  `git diff` sędziego działa, przyszłych commitów nie ma.
+- **NuGet:** cache budowany wyłącznie przy budowie obrazu (restore na 10
+  snapshotach); w finalnym obrazie `NuGet.Config` z `<clear/>` (brak źródeł
+  sieciowych), `-p:NuGetAudit=false`; opcjonalnie źródło przez lokalny
+  `nexus-nuget`.
+- **Testy kontrolne** (w `agent-evals/tests/`): student nie czyta
+  `root_data/`; `git rev-list --count HEAD == 1`, brak remote'ów; brak
+  plików z `test_patch`/`patch` w `/workdir` i w obrazie; test offline
+  sędziego bez sieci.
+
+### Cz. 2 — struktura zadania w `agent-evals` (~1–2 h)
 
 - Nowa suita `serilog` (`just create-task-suite` lub ręcznie 12 task configów)
   z polami: id instancji, `base_commit`, `problem_statement`, referencja do
@@ -97,7 +125,7 @@ wybranym `base_commit`; pakiety NuGet instalowane przy budowie obrazu
   `collect_submission`/`ExecutableJudge` działają w istniejącej szablonowej
   suicie.
 
-### Cz. 2 — sędzia (scoring_script) (~1–2 h)
+### Cz. 3 — sędzia (scoring_script) (~1–2 h)
 
 - Zebrać `git diff` z `/workdir/serilog` (względem `base_commit`) jako patch
   ucznia; zapisać w `student_data`/root.
@@ -110,7 +138,7 @@ wybranym `base_commit`; pakiety NuGet instalowane przy budowie obrazu
   sędziego. Testy sędziego w `agent-evals/tests/` (mock/unit), zgodnie z
   konwencją repo.
 
-### Cz. 3 — obraz i zależności offline (~1 h)
+### Cz. 4 — obraz i zależności offline (~1 h)
 
 - Extension `Containerfile` (albo konstrukcja z `language-toolchains`):
   dotnet SDK w wersji wymaganej przez serilog, `DOTNET_CLI_TELEMETRY_OPTOUT=1`,
@@ -119,7 +147,7 @@ wybranym `base_commit`; pakiety NuGet instalowane przy budowie obrazu
 - `karotte build --runtime docker`; sprawdzić rozmiar i czas budowy; wpis w
   `agent-evals/tests/` jeśli dotyczy.
 
-### Cz. 4 — walidacja bramek A–C (~1 h)
+### Cz. 5 — walidacja bramek A–C (~1 h)
 
 - `uv run karotte tasks list` (A), `uv run pytest -q`.
 - B: test sędziego na patchu gold (12/12 → 1) i pustym patchu (12/12 → 0);
@@ -128,13 +156,13 @@ wybranym `base_commit`; pakiety NuGet instalowane przy budowie obrazu
   przechodzą bez sieci na zewnątrz; ewentualnie `docker run --network none`
   dla samego testu sędziego; odnotować, czy `dotnet` nie próbuje NuGet/online.
 
-### Cz. 5 (opcja) — 1 zadanie z agentem (~30 min)
+### Cz. 6 (opcja) — 1 zadanie z agentem (~30 min)
 
 `karotte run` na jednym `serilog-*` z `claude-code` + `hosted_vllm/deepseek-v4.1-flash`
 i `--proxy` (stały helper), `--runtime docker`; zapis transkryptu, sprawdzić
 `token_usage`, wynik; log czasu. Nie blokuje bramek A–C.
 
-### Cz. 6 — dokumentacja i commit (~15 min)
+### Cz. 7 — dokumentacja i commit (~15 min)
 
 - Wyniki do `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (§2c/nowa
   sekcja) i `agent-state.md`; decyzja o czasie przenoszenia vs brama
