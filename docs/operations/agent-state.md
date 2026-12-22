@@ -108,13 +108,18 @@ status, not a task list. Update when work moves.
   wyniki w §2d–2e planu): Karotte zbudowany, `builtin` i `claude-code`
   przechodzą zadanie próbne; po poprawce harnessu (`449a4e9`) gold
   SWE-Sharp-Bench zaliczony **24/24** (12 serilog + 12 z 6 repo); wagi Qwen4
-  pobrane 2026-12-17 (55 plików, ~57 GiB). **Następny krok:** zamrożenie
-  zestawu odłożonego z zaliczonych zadań, stałe połączenie piaskownicy
-  z LiteLLM, patch harnessu do repo, potem plan przeniesienia
-  `serilog/serilog` do Karotte. **Otwarte:** proxy z piaskownicy przez
-  nietrwały kontener (już nie istnieje); decyzja o pozostałych ~126 zadaniach
-  i Avalonii; `sudo -n ufw` niedostępne. Compose perliczki poprawiony pod
-  realne ustawienia Inkling (1M, util 0,95).
+  pobrane 2026-12-17 (55 plików, ~57 GiB). **Stały proxy piaskownicy:**
+  kontener `agent-evals-proxy` (skrypt `serving/perliczka/agent-evals-proxy.py`,
+  README, `163a30e`): słucha tylko na adresie z default bridge (bez `0.0.0.0`
+  i bez publikacji portu), ruch kontener→kontener przez `perliczka_net`,
+  bez reguł ufw; test end-to-end Karotte passed 2/2. Notatka upstream:
+  `docs/project/upstream-propozycje.md` (`ca0629d`). **Następny krok:** plan
+  i pilot przeniesienia `serilog/serilog` (12 zadań) do Karotte (§2c).
+  **Otwarte:** zamrożenie zestawu odłożonego (24 gold-validated), decyzja
+  o pozostałych ~126 zadaniach i Avalonii; patch harnessu jako utrzymywany
+  artefakt / upstream do `prose`; niezacommitowana edycja compose w worktree
+  i `~/perliczka_proj/serving` (dsv41 bez fs KV, dcgm privileged). Compose
+  perliczki w repo pod realne ustawienia Inkling (1M, util 0,95).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy
   2026-08-11 (exporter w compose + CSV liczników + scrape job + dashboardy
