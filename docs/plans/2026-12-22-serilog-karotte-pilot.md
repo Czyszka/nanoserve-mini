@@ -1,6 +1,8 @@
 # Pilot §2c — przeniesienie `serilog/serilog` (12 zadań) do Karotte
 
-**Status:** draft (2026-12-22) — do przeglądu przed startem
+**Status:** draft (2026-12-22) — Cz. 0 wykonane (wyniki:
+`results/raw/2026-12-22_serilog_karotte/notes.md`); przed Cz. 1 do decyzji
+obsługa dwóch SDK (7.0.102 / 8.0.100) i budowa cache NuGet na 10 base_commit
 **Kontekst:** #52, plan nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md`
 §2c (Karotte jako runner) i §2e (gold 24/24). To warunek wejścia w krok 1
 (zamrożony zestaw odłożony).
