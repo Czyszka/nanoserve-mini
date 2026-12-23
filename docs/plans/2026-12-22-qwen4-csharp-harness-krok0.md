@@ -19,7 +19,10 @@ policy spectre); 9/12 porażek wspólnych z DeepSeekiem — nie błąd sędziego
 Filtr zadań (2026-12-23): `agent-evals/task_filter.json` wyklucza 7 zadań
 API-ambiguous (domyślnie w runnerze, `--include-excluded` przywraca);
 na 17 pozostałych Qwen4 i DeepSeek mają **12/17 (70,6%)** i te same 5 porażek.
-Następny krok: powtórzenia (5×) na filtrze lub walidacja pozostałych ~85 zadań.
+**Walidacja pozostałych zadań (2026-12-23):** 83 dodane (80/80 gold=1.0,
+80/80 empty=0.0), 3 wyłączone, 2 bez list testów → **104 zadania** w Karotte
+(12 serilog + 92 swe_sharp), obraz 41,6 GB. Następny krok: decyzja o
+włączeniu 80 nowych zadań do porównań i powtórzenia (5×).
 **Kontekst:** #52, główny cel = harness C# (SWE-Sharp-Bench) z Qwen4; plan
 nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (kroki 0–3);
 pilot `serilog` w Karotte zamknięty (§2f, plan

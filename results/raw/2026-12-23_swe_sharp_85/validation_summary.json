@@ -1,0 +1,595 @@
+{
+  "empty_zero": 80,
+  "gold_passed": 80,
+  "invalid_tasks": [
+    "efcore-28261",
+    "efcore-33106",
+    "polly-1472"
+  ],
+  "not_added_zero_tests": [
+    "dotnet__efcore-34832",
+    "dotnet__efcore-34052"
+  ],
+  "per_task": {
+    "autofac-1352": {
+      "empty": 0.0,
+      "expected_tests": 54,
+      "gold": 1.0,
+      "gold_elapsed_s": 31.9
+    },
+    "autofac-1362": {
+      "empty": 0.0,
+      "expected_tests": 3,
+      "gold": 1.0,
+      "gold_elapsed_s": 27.9
+    },
+    "autofac-1364": {
+      "empty": 0.0,
+      "expected_tests": 16,
+      "gold": 1.0,
+      "gold_elapsed_s": 16.7
+    },
+    "autofac-1424": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 28.7
+    },
+    "benchmarkdotnet-2254": {
+      "empty": 0.0,
+      "expected_tests": 34,
+      "gold": 1.0,
+      "gold_elapsed_s": 23.5
+    },
+    "benchmarkdotnet-2280": {
+      "empty": 0.0,
+      "expected_tests": 20,
+      "gold": 1.0,
+      "gold_elapsed_s": 23.0
+    },
+    "benchmarkdotnet-2304": {
+      "empty": 0.0,
+      "expected_tests": 4,
+      "gold": 1.0,
+      "gold_elapsed_s": 16.6
+    },
+    "benchmarkdotnet-2307": {
+      "empty": 0.0,
+      "expected_tests": 3,
+      "gold": 1.0,
+      "gold_elapsed_s": 18.9
+    },
+    "benchmarkdotnet-2368": {
+      "empty": 0.0,
+      "expected_tests": 6,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.4
+    },
+    "benchmarkdotnet-2395": {
+      "empty": 0.0,
+      "expected_tests": 26,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.1
+    },
+    "benchmarkdotnet-2453": {
+      "empty": 0.0,
+      "expected_tests": 9,
+      "gold": 1.0,
+      "gold_elapsed_s": 17.9
+    },
+    "benchmarkdotnet-2491": {
+      "empty": 0.0,
+      "expected_tests": 39,
+      "gold": 1.0,
+      "gold_elapsed_s": 24.8
+    },
+    "cleanarchitecture-530": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.2
+    },
+    "cleanarchitecture-546": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 15.6
+    },
+    "cleanarchitecture-918": {
+      "empty": 0.0,
+      "expected_tests": 7,
+      "gold": 1.0,
+      "gold_elapsed_s": 19.7
+    },
+    "csvhelper-2132": {
+      "empty": 0.0,
+      "expected_tests": 23,
+      "gold": 1.0,
+      "gold_elapsed_s": 9.0
+    },
+    "efcore-27128": {
+      "empty": 0.0,
+      "expected_tests": 4,
+      "gold": 1.0,
+      "gold_elapsed_s": 72.0
+    },
+    "efcore-27210": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 34.6
+    },
+    "efcore-27291": {
+      "empty": 0.0,
+      "expected_tests": 52,
+      "gold": 1.0,
+      "gold_elapsed_s": 17.0
+    },
+    "efcore-27428": {
+      "empty": 0.0,
+      "expected_tests": 9,
+      "gold": 1.0,
+      "gold_elapsed_s": 13.6
+    },
+    "efcore-28261": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 0.0,
+      "gold_elapsed_s": 34.7
+    },
+    "efcore-32613": {
+      "empty": 0.0,
+      "expected_tests": 68,
+      "gold": 1.0,
+      "gold_elapsed_s": 55.2
+    },
+    "efcore-33106": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 0.0,
+      "gold_elapsed_s": 40.9
+    },
+    "imagesharp-1234": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 47.9
+    },
+    "imagesharp-2066": {
+      "empty": 0.0,
+      "expected_tests": 7,
+      "gold": 1.0,
+      "gold_elapsed_s": 57.4
+    },
+    "imagesharp-2298": {
+      "empty": 0.0,
+      "expected_tests": 7,
+      "gold": 1.0,
+      "gold_elapsed_s": 33.8
+    },
+    "imagesharp-2322": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 30.9
+    },
+    "imagesharp-2488": {
+      "empty": 0.0,
+      "expected_tests": 4,
+      "gold": 1.0,
+      "gold_elapsed_s": 27.6
+    },
+    "imagesharp-2541": {
+      "empty": 0.0,
+      "expected_tests": 20,
+      "gold": 1.0,
+      "gold_elapsed_s": 26.7
+    },
+    "imagesharp-2543": {
+      "empty": 0.0,
+      "expected_tests": 20,
+      "gold": 1.0,
+      "gold_elapsed_s": 27.6
+    },
+    "imagesharp-2618": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 30.2
+    },
+    "jellyfin-12550": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 18.3
+    },
+    "jellyfin-12558": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 22.3
+    },
+    "jellyfin-12621": {
+      "empty": 0.0,
+      "expected_tests": 20,
+      "gold": 1.0,
+      "gold_elapsed_s": 13.7
+    },
+    "messagepack-1798": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 36.6
+    },
+    "messagepack-1824": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 20.0
+    },
+    "messagepack-1842": {
+      "empty": 0.0,
+      "expected_tests": 11,
+      "gold": 1.0,
+      "gold_elapsed_s": 35.4
+    },
+    "messagepack-1859": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.8
+    },
+    "messagepack-1898": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 20.3
+    },
+    "messagepack-1905": {
+      "empty": 0.0,
+      "expected_tests": 3,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.4
+    },
+    "messagepack-1907": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 23.6
+    },
+    "messagepack-1910": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.4
+    },
+    "messagepack-1962": {
+      "empty": 0.0,
+      "expected_tests": 4,
+      "gold": 1.0,
+      "gold_elapsed_s": 20.5
+    },
+    "messagepack-2002": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 26.5
+    },
+    "messagepack-2022": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 20.7
+    },
+    "messagepack-2023": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 20.6
+    },
+    "messagepack-2031": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 18.9
+    },
+    "messagepack-2036": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 18.9
+    },
+    "messagepack-2037": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 19.8
+    },
+    "messagepack-2045": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 19.0
+    },
+    "moq-1076": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 12.5
+    },
+    "moq-1077": {
+      "empty": 0.0,
+      "expected_tests": 7,
+      "gold": 1.0,
+      "gold_elapsed_s": 13.2
+    },
+    "ocelot-1769": {
+      "empty": 0.0,
+      "expected_tests": 3,
+      "gold": 1.0,
+      "gold_elapsed_s": 22.8
+    },
+    "ocelot-1789": {
+      "empty": 0.0,
+      "expected_tests": 15,
+      "gold": 1.0,
+      "gold_elapsed_s": 17.0
+    },
+    "ocelot-1790": {
+      "empty": 0.0,
+      "expected_tests": 15,
+      "gold": 1.0,
+      "gold_elapsed_s": 13.2
+    },
+    "ocelot-2170": {
+      "empty": 0.0,
+      "expected_tests": 38,
+      "gold": 1.0,
+      "gold_elapsed_s": 16.1
+    },
+    "polly-1316": {
+      "empty": 0.0,
+      "expected_tests": 4,
+      "gold": 1.0,
+      "gold_elapsed_s": 37.3
+    },
+    "polly-1321": {
+      "empty": 0.0,
+      "expected_tests": 2,
+      "gold": 1.0,
+      "gold_elapsed_s": 34.9
+    },
+    "polly-1326": {
+      "empty": 0.0,
+      "expected_tests": 6,
+      "gold": 1.0,
+      "gold_elapsed_s": 34.8
+    },
+    "polly-1361": {
+      "empty": 0.0,
+      "expected_tests": 16,
+      "gold": 1.0,
+      "gold_elapsed_s": 33.0
+    },
+    "polly-1436": {
+      "empty": 0.0,
+      "expected_tests": 15,
+      "gold": 1.0,
+      "gold_elapsed_s": 45.0
+    },
+    "polly-1472": {
+      "empty": 1.0,
+      "expected_tests": 8,
+      "gold": 0.0,
+      "gold_elapsed_s": 5.4
+    },
+    "polly-1528": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 34.1
+    },
+    "polly-1555": {
+      "empty": 0.0,
+      "expected_tests": 6,
+      "gold": 1.0,
+      "gold_elapsed_s": 32.2
+    },
+    "polly-1579": {
+      "empty": 0.0,
+      "expected_tests": 11,
+      "gold": 1.0,
+      "gold_elapsed_s": 36.4
+    },
+    "polly-1620": {
+      "empty": 0.0,
+      "expected_tests": 12,
+      "gold": 1.0,
+      "gold_elapsed_s": 33.5
+    },
+    "polly-1852": {
+      "empty": 0.0,
+      "expected_tests": 7,
+      "gold": 1.0,
+      "gold_elapsed_s": 39.5
+    },
+    "polly-1898": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 35.4
+    },
+    "restsharp-1676": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 12.8
+    },
+    "restsharp-1962": {
+      "empty": 0.0,
+      "expected_tests": 4,
+      "gold": 1.0,
+      "gold_elapsed_s": 10.7
+    },
+    "restsharp-2020": {
+      "empty": 0.0,
+      "expected_tests": 3,
+      "gold": 1.0,
+      "gold_elapsed_s": 14.0
+    },
+    "spectreconsole-1303": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.4
+    },
+    "spectreconsole-1304": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 17.6
+    },
+    "spectreconsole-1308": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 17.7
+    },
+    "spectreconsole-1338": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 17.8
+    },
+    "spectreconsole-1458": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.5
+    },
+    "spectreconsole-1503": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 20.7
+    },
+    "spectreconsole-1504": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 21.9
+    },
+    "spectreconsole-1513": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 20.0
+    },
+    "stackexchangeredis-2397": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 14.2
+    },
+    "stackexchangeredis-2480": {
+      "empty": 0.0,
+      "expected_tests": 6,
+      "gold": 1.0,
+      "gold_elapsed_s": 13.6
+    },
+    "stackexchangeredis-2654": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 13.0
+    },
+    "terminalgui-3195": {
+      "empty": 0.0,
+      "expected_tests": 1,
+      "gold": 1.0,
+      "gold_elapsed_s": 28.0
+    }
+  },
+  "valid_tasks": [
+    "autofac-1352",
+    "autofac-1362",
+    "autofac-1364",
+    "autofac-1424",
+    "benchmarkdotnet-2254",
+    "benchmarkdotnet-2280",
+    "benchmarkdotnet-2304",
+    "benchmarkdotnet-2307",
+    "benchmarkdotnet-2368",
+    "benchmarkdotnet-2395",
+    "benchmarkdotnet-2453",
+    "benchmarkdotnet-2491",
+    "cleanarchitecture-530",
+    "cleanarchitecture-546",
+    "cleanarchitecture-918",
+    "csvhelper-2132",
+    "efcore-27128",
+    "efcore-27210",
+    "efcore-27291",
+    "efcore-27428",
+    "efcore-32613",
+    "imagesharp-1234",
+    "imagesharp-2066",
+    "imagesharp-2298",
+    "imagesharp-2322",
+    "imagesharp-2488",
+    "imagesharp-2541",
+    "imagesharp-2543",
+    "imagesharp-2618",
+    "jellyfin-12550",
+    "jellyfin-12558",
+    "jellyfin-12621",
+    "messagepack-1798",
+    "messagepack-1824",
+    "messagepack-1842",
+    "messagepack-1859",
+    "messagepack-1898",
+    "messagepack-1905",
+    "messagepack-1907",
+    "messagepack-1910",
+    "messagepack-1962",
+    "messagepack-2002",
+    "messagepack-2022",
+    "messagepack-2023",
+    "messagepack-2031",
+    "messagepack-2036",
+    "messagepack-2037",
+    "messagepack-2045",
+    "moq-1076",
+    "moq-1077",
+    "ocelot-1769",
+    "ocelot-1789",
+    "ocelot-1790",
+    "ocelot-2170",
+    "polly-1316",
+    "polly-1321",
+    "polly-1326",
+    "polly-1361",
+    "polly-1436",
+    "polly-1528",
+    "polly-1555",
+    "polly-1579",
+    "polly-1620",
+    "polly-1852",
+    "polly-1898",
+    "restsharp-1676",
+    "restsharp-1962",
+    "restsharp-2020",
+    "spectreconsole-1303",
+    "spectreconsole-1304",
+    "spectreconsole-1308",
+    "spectreconsole-1338",
+    "spectreconsole-1458",
+    "spectreconsole-1503",
+    "spectreconsole-1504",
+    "spectreconsole-1513",
+    "stackexchangeredis-2397",
+    "stackexchangeredis-2480",
+    "stackexchangeredis-2654",
+    "terminalgui-3195"
+  ]
+}

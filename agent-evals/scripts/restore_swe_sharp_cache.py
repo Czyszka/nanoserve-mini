@@ -57,17 +57,18 @@ def main() -> None:
         "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
         "DOTNET_NOLOGO": "1",
     }
-    seen: set[str] = set()
+    seen: set[tuple[str, str, tuple[str, ...]]] = set()
     for task_path in sorted((data_dir / "tasks").glob("*.json")):
         record = json.loads(task_path.read_text())
         key = f"{record['slug']}-{record['base_commit']}"
-        if key in seen:
-            continue
-        seen.add(key)
-        snapshot = data_dir / "snapshots" / f"{key}.tar.gz"
         solution = record["solution"]
         test_args = list(record.get("test_args", []))
         restore_extra = [a for a in test_args if a.startswith(("-p:", "/p:"))]
+        combo = (key, solution, tuple(restore_extra))
+        if combo in seen:
+            continue
+        seen.add(combo)
+        snapshot = data_dir / "snapshots" / f"{key}.tar.gz"
         with tempfile.TemporaryDirectory(prefix="restore_") as tmp:
             repo = Path(tmp) / "repo"
             extract_snapshot(snapshot, repo)
@@ -80,10 +81,10 @@ def main() -> None:
                 "--verbosity",
                 "minimal",
             ]
-            print(f"restoring {key}: {' '.join(command)}", flush=True)
+            print(f"restoring {key} ({solution}): {' '.join(command)}", flush=True)
             subprocess.run(command, cwd=repo, env=env, check=True)
         shutil.rmtree(repo.parent, ignore_errors=True)
-    print(f"restored {len(seen)} snapshots", flush=True)
+    print(f"restored {len(seen)} snapshot/solution combinations", flush=True)
 
 
 if __name__ == "__main__":

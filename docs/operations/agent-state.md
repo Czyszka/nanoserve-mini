@@ -141,8 +141,14 @@ status, not a task list. Update when work moves.
   zadań API-ambiguous (domyślnie w runnerze, `--include-excluded` przywraca);
   na 17 pozostałych oba modele mają **12/17 (70,6%)** i te same 5 porażek
   (`results/raw/2026-12-23_qwen4_failure_diagnosis/NOTES.md`).
-  **Następny krok:** powtórzenia (5×) na filtrze lub walidacja pozostałych
-  ~85 zadań.
+  **Walidacja pozostałych zadań (2026-12-23):** dodano i zwalidowano offline
+  **83 zadania** (z 85; 2 bez list testów w datasecie); **80/80 gold =
+  1.0, 80/80 empty = 0.0**; wyłączone 3 niedziałające (`polly-1472` NU1010,
+  `efcore-28261/33106` Cosmos). Suite: **104 zadania** (12 serilog + 92
+  swe_sharp, 87 snapshotów), obraz 41,6 GB; `task_filter.json` (7 starych
+  ambiguous) → 97 domyślnych (`results/raw/2026-12-23_swe_sharp_85/`).
+  **Następny krok:** decyzja o włączeniu 80 nowych zadań do porównań i
+  ewentualne powtórzenia (5×).
   **Otwarte:** patch harnessu jako utrzymywany artefakt /
   upstream do `prose`; compose perliczki zsynchronizowany z hostem (`a50444f`,
   Qwen4 `e4ff89d`/`9686d67`).

@@ -46,5 +46,325 @@
     {
         "task_id": "spectreconsole-1552",
         "max_score": 1.0
+    },
+    {
+        "task_id": "autofac-1352",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "autofac-1362",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "autofac-1364",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "autofac-1424",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "benchmarkdotnet-2254",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "benchmarkdotnet-2280",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "benchmarkdotnet-2304",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "benchmarkdotnet-2307",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "benchmarkdotnet-2368",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "benchmarkdotnet-2395",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "benchmarkdotnet-2453",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "benchmarkdotnet-2491",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "cleanarchitecture-530",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "cleanarchitecture-546",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "cleanarchitecture-918",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "csvhelper-2132",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "efcore-27128",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "efcore-27210",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "efcore-27291",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "efcore-27428",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "efcore-32613",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "imagesharp-1234",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "imagesharp-2066",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "imagesharp-2298",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "imagesharp-2322",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "imagesharp-2488",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "imagesharp-2541",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "imagesharp-2543",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "imagesharp-2618",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "jellyfin-12550",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "jellyfin-12558",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "jellyfin-12621",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1798",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1824",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1842",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1859",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1898",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1905",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1907",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1910",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-1962",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2002",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2022",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2023",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2031",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2036",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2037",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2045",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "moq-1076",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "moq-1077",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "ocelot-1769",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "ocelot-1789",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "ocelot-1790",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "ocelot-2170",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1316",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1321",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1326",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1361",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1436",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1528",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1555",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1579",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1620",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1852",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-1898",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "restsharp-1676",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "restsharp-1962",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "restsharp-2020",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1303",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1304",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1308",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1338",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1458",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1503",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1504",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1513",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "stackexchangeredis-2397",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "stackexchangeredis-2480",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "stackexchangeredis-2654",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "terminalgui-3195",
+        "max_score": 1.0
     }
 ]

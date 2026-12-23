@@ -94,5 +94,645 @@
         "slug": "spectreconsole",
         "base_commit": "0e2ed511a5cfa303ba99c97ebb3f36c50cfa526f",
         "sdk": "8.0.204"
+    },
+    {
+        "task_id": "autofac-1352",
+        "instance_id": "autofac__autofac-1352",
+        "repo": "autofac/Autofac",
+        "slug": "autofac",
+        "base_commit": "3465490bfa192512e3db61a1d9a2441d7c10171f",
+        "sdk": "6.0.300"
+    },
+    {
+        "task_id": "autofac-1362",
+        "instance_id": "autofac__autofac-1362",
+        "repo": "autofac/Autofac",
+        "slug": "autofac",
+        "base_commit": "0c79d7bce06173e358c748a0a3f64f311a901f7f",
+        "sdk": "7.0.200"
+    },
+    {
+        "task_id": "autofac-1364",
+        "instance_id": "autofac__autofac-1364",
+        "repo": "autofac/Autofac",
+        "slug": "autofac",
+        "base_commit": "d166b2c2e575f6e0fddfab54f38c46f24f43839d",
+        "sdk": "7.0.200"
+    },
+    {
+        "task_id": "autofac-1424",
+        "instance_id": "autofac__autofac-1424",
+        "repo": "autofac/Autofac",
+        "slug": "autofac",
+        "base_commit": "488294e8eab11ff1381f70aa9018b18fe06dd6ac",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "benchmarkdotnet-2254",
+        "instance_id": "dotnet__benchmarkdotnet-2254",
+        "repo": "dotnet/BenchmarkDotNet",
+        "slug": "benchmarkdotnet",
+        "base_commit": "512413ceb24077154bdf6d6306138accffe64c7a",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "benchmarkdotnet-2280",
+        "instance_id": "dotnet__benchmarkdotnet-2280",
+        "repo": "dotnet/BenchmarkDotNet",
+        "slug": "benchmarkdotnet",
+        "base_commit": "0772ce21aa32914050ccf4339514e9bc05563ec0",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "benchmarkdotnet-2304",
+        "instance_id": "dotnet__benchmarkdotnet-2304",
+        "repo": "dotnet/BenchmarkDotNet",
+        "slug": "benchmarkdotnet",
+        "base_commit": "492e58eb6f1e66ecc7d5b97f0aed6d78a20bccaa",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "benchmarkdotnet-2307",
+        "instance_id": "dotnet__benchmarkdotnet-2307",
+        "repo": "dotnet/BenchmarkDotNet",
+        "slug": "benchmarkdotnet",
+        "base_commit": "f32a2e753251afa7efb67f57fdbda1b18d5869fb",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "benchmarkdotnet-2368",
+        "instance_id": "dotnet__benchmarkdotnet-2368",
+        "repo": "dotnet/BenchmarkDotNet",
+        "slug": "benchmarkdotnet",
+        "base_commit": "8a7caa7acd6a2b2f5e49b57f225ccbabd268029b",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "benchmarkdotnet-2395",
+        "instance_id": "dotnet__benchmarkdotnet-2395",
+        "repo": "dotnet/BenchmarkDotNet",
+        "slug": "benchmarkdotnet",
+        "base_commit": "2c999b9a2396a2c8138fa6e5ec093c6f35326b6a",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "benchmarkdotnet-2453",
+        "instance_id": "dotnet__benchmarkdotnet-2453",
+        "repo": "dotnet/BenchmarkDotNet",
+        "slug": "benchmarkdotnet",
+        "base_commit": "e170684208103ca5ba4212ad8dc7c2aad5cf02d4",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "benchmarkdotnet-2491",
+        "instance_id": "dotnet__benchmarkdotnet-2491",
+        "repo": "dotnet/BenchmarkDotNet",
+        "slug": "benchmarkdotnet",
+        "base_commit": "41b23b7dc8037cec7c05c0ca0bac0db1e767954b",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "cleanarchitecture-530",
+        "instance_id": "ardalis__cleanarchitecture-530",
+        "repo": "ardalis/CleanArchitecture",
+        "slug": "cleanarchitecture",
+        "base_commit": "f041a4e1eee6438a7249e4ff687969b5ce728c62",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "cleanarchitecture-546",
+        "instance_id": "ardalis__cleanarchitecture-546",
+        "repo": "ardalis/CleanArchitecture",
+        "slug": "cleanarchitecture",
+        "base_commit": "8073cf3eb58654d67baeab966e530ae69e4a9378",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "cleanarchitecture-918",
+        "instance_id": "ardalis__cleanarchitecture-918",
+        "repo": "ardalis/CleanArchitecture",
+        "slug": "cleanarchitecture",
+        "base_commit": "9b93751ebda2b4268847b150fb026bb0fba71b89",
+        "sdk": "9.0.100"
+    },
+    {
+        "task_id": "csvhelper-2132",
+        "instance_id": "joshclose__csvhelper-2132",
+        "repo": "JoshClose/CsvHelper",
+        "slug": "csvhelper",
+        "base_commit": "9848510ed0fc0980bda687882c5ea123b7d7d3ce",
+        "sdk": "6.0.300"
+    },
+    {
+        "task_id": "efcore-27128",
+        "instance_id": "dotnet__efcore-27128",
+        "repo": "dotnet/efcore",
+        "slug": "efcore",
+        "base_commit": "bbbd2c88778ec693bd0e857dd770093f32a2f8a4",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "efcore-27210",
+        "instance_id": "dotnet__efcore-27210",
+        "repo": "dotnet/efcore",
+        "slug": "efcore",
+        "base_commit": "cf46ae0ed95c5564676ea25f7083d710552bae55",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "efcore-27291",
+        "instance_id": "dotnet__efcore-27291",
+        "repo": "dotnet/efcore",
+        "slug": "efcore",
+        "base_commit": "8a8105d31879d435271848a595d5b7ec31ef6ce5",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "efcore-27428",
+        "instance_id": "dotnet__efcore-27428",
+        "repo": "dotnet/efcore",
+        "slug": "efcore",
+        "base_commit": "9d513828ea6d57fd7f9fa3cedeca131f79ae6989",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "efcore-32613",
+        "instance_id": "dotnet__efcore-32613",
+        "repo": "dotnet/efcore",
+        "slug": "efcore",
+        "base_commit": "b01ea2fa816afba9834229b3b12bfceacde2f15c",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "imagesharp-1234",
+        "instance_id": "sixlabors__imagesharp-1234",
+        "repo": "SixLabors/ImageSharp",
+        "slug": "imagesharp",
+        "base_commit": "7a538d454e535a52e2101554f11fd61f267d78c1",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "imagesharp-2066",
+        "instance_id": "sixlabors__imagesharp-2066",
+        "repo": "SixLabors/ImageSharp",
+        "slug": "imagesharp",
+        "base_commit": "2bedf205277887b1d411597244cf4b0ea0d864b5",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "imagesharp-2298",
+        "instance_id": "sixlabors__imagesharp-2298",
+        "repo": "SixLabors/ImageSharp",
+        "slug": "imagesharp",
+        "base_commit": "4a618a04e7287c0fbbe92fc8f6d8267e58478240",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "imagesharp-2322",
+        "instance_id": "sixlabors__imagesharp-2322",
+        "repo": "SixLabors/ImageSharp",
+        "slug": "imagesharp",
+        "base_commit": "df13097b46b2389d29e0af92802045a38ab7fe1c",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "imagesharp-2488",
+        "instance_id": "sixlabors__imagesharp-2488",
+        "repo": "SixLabors/ImageSharp",
+        "slug": "imagesharp",
+        "base_commit": "2738b3ab5793bddb96f3a5317d46afa0529220ce",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "imagesharp-2541",
+        "instance_id": "sixlabors__imagesharp-2541",
+        "repo": "SixLabors/ImageSharp",
+        "slug": "imagesharp",
+        "base_commit": "e905b0a330b4ff69ea2eb7adffa46aa676a11b7d",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "imagesharp-2543",
+        "instance_id": "sixlabors__imagesharp-2543",
+        "repo": "SixLabors/ImageSharp",
+        "slug": "imagesharp",
+        "base_commit": "8bd273f3932f44eb664b2a217fd92f7a8e84d392",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "imagesharp-2618",
+        "instance_id": "sixlabors__imagesharp-2618",
+        "repo": "SixLabors/ImageSharp",
+        "slug": "imagesharp",
+        "base_commit": "ad1b0e6dadba957fa924d500900a7213bee717d3",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "jellyfin-12550",
+        "instance_id": "jellyfin__jellyfin-12550",
+        "repo": "jellyfin/jellyfin",
+        "slug": "jellyfin",
+        "base_commit": "2fe13f54eaf87eefefd27f4ccb2ace1371f5e886",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "jellyfin-12558",
+        "instance_id": "jellyfin__jellyfin-12558",
+        "repo": "jellyfin/jellyfin",
+        "slug": "jellyfin",
+        "base_commit": "2fe13f54eaf87eefefd27f4ccb2ace1371f5e886",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "jellyfin-12621",
+        "instance_id": "jellyfin__jellyfin-12621",
+        "repo": "jellyfin/jellyfin",
+        "slug": "jellyfin",
+        "base_commit": "987dbe98c8ab55c5c8eb563820e54453c835cdde",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "messagepack-1798",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1798",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "b7be200180fb06ccee8327d24f10503206114c75",
+        "sdk": "8.0.204"
+    },
+    {
+        "task_id": "messagepack-1824",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1824",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "6e73bf0649af5cf0cc4448276895e33650a7f215",
+        "sdk": "8.0.204"
+    },
+    {
+        "task_id": "messagepack-1842",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1842",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "7280ce1aa61ca0c8309df6c10dfe96e6f6107b48",
+        "sdk": "8.0.300"
+    },
+    {
+        "task_id": "messagepack-1859",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1859",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "ceab2d78ccc76e11a361c7e2c4358d4aff52154d",
+        "sdk": "8.0.300"
+    },
+    {
+        "task_id": "messagepack-1898",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1898",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "dcb2801d561f0b7c896b7f93eccf86c77b39c7e8",
+        "sdk": "8.0.300"
+    },
+    {
+        "task_id": "messagepack-1905",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1905",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "6522b9ea066a0b5bb62e8f5a4d7796c1ddaca026",
+        "sdk": "8.0.300"
+    },
+    {
+        "task_id": "messagepack-1907",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1907",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "4788d1af88f2e8b3054fafd6e155a723bed53bba",
+        "sdk": "8.0.300"
+    },
+    {
+        "task_id": "messagepack-1910",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1910",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "2b3779b5d3a6032c372dc6fd1b7e85c6efe4bf27",
+        "sdk": "8.0.300"
+    },
+    {
+        "task_id": "messagepack-1962",
+        "instance_id": "messagepack-csharp__messagepack-csharp-1962",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "b0e770756434993da40e722102833e4029f9c623",
+        "sdk": "8.0.300"
+    },
+    {
+        "task_id": "messagepack-2002",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2002",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "85c44d648799d6ccaee10489136ec504754f9a10",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "messagepack-2022",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2022",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "f5e104eec56d53df064126de8dd5bd4e533e7ea8",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "messagepack-2023",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2023",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "e88df8a75dcfe186e31a9217192d93f667d720b8",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "messagepack-2031",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2031",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "4a804d22b6f608fcb04a0dc9a1b51fbd0a52c874",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "messagepack-2036",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2036",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "168179ef9aba18a16a12df932a9cb818cc545377",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "messagepack-2037",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2037",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "ab4a3bb5302a5467bba99d6de4b22fb8cee196a6",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "messagepack-2045",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2045",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "c54ab0abeeeb71415a924fa784d9b56db4efec3b",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "moq-1076",
+        "instance_id": "devlooped__moq-1076",
+        "repo": "devlooped/moq",
+        "slug": "moq",
+        "base_commit": "5b8fbc477a67fc36415e3114cb4a4a4492a91e4c",
+        "sdk": "6.0.300"
+    },
+    {
+        "task_id": "moq-1077",
+        "instance_id": "devlooped__moq-1077",
+        "repo": "devlooped/moq",
+        "slug": "moq",
+        "base_commit": "531974cb32f71af38a48559fc912ab42ec0b80c2",
+        "sdk": "6.0.300"
+    },
+    {
+        "task_id": "ocelot-1769",
+        "instance_id": "threemammals__ocelot-1769",
+        "repo": "ThreeMammals/Ocelot",
+        "slug": "ocelot",
+        "base_commit": "319e397d4078e6e3496cd925d715cbc3b8c589df",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "ocelot-1789",
+        "instance_id": "threemammals__ocelot-1789",
+        "repo": "ThreeMammals/Ocelot",
+        "slug": "ocelot",
+        "base_commit": "d3a623ee7ae6de00b939fd847cc7cef6d4c89276",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "ocelot-1790",
+        "instance_id": "threemammals__ocelot-1790",
+        "repo": "ThreeMammals/Ocelot",
+        "slug": "ocelot",
+        "base_commit": "d3a623ee7ae6de00b939fd847cc7cef6d4c89276",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "ocelot-2170",
+        "instance_id": "threemammals__ocelot-2170",
+        "repo": "ThreeMammals/Ocelot",
+        "slug": "ocelot",
+        "base_commit": "41fc9bd5b183f6e5e6a710f46400f32a58113347",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1316",
+        "instance_id": "polly-1316",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "488bc103fb6f8126aa528a52efd904f19c0d0183",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1321",
+        "instance_id": "polly-1321",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "6fcf0f68a116868f18d5be97e32d7a442d85f140",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1326",
+        "instance_id": "polly-1326",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "91e5384b8a77bf19d618587e4929bc687658f8ed",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1361",
+        "instance_id": "polly-1361",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "190f096a8b7094dd387fba93ec0826c187baa4d8",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1436",
+        "instance_id": "polly-1436",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "b38e6c43bd4647a6e34b4e636f62c674139a22f5",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1528",
+        "instance_id": "polly-1528",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "a0be5612f1144ed13278b14b7e7e0b72071ab617",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1555",
+        "instance_id": "polly-1555",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "3f1b4355bb76724e26644df09dd11729162756cd",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1579",
+        "instance_id": "polly-1579",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "6999e7c9ab0df7afe45a448d57e519f66b470d87",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1620",
+        "instance_id": "polly-1620",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "7144f68ab418a9a2e76b2dfda12956dc8cdf7923",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1852",
+        "instance_id": "polly-1852",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "9e42b0ce80154fa6412d475530a0633b3c9ae7af",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-1898",
+        "instance_id": "polly-1898",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "ce95e7427ad17bab8add9da93014c4c606238373",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "restsharp-1676",
+        "instance_id": "restsharp__restsharp-1676",
+        "repo": "restsharp/RestSharp",
+        "slug": "restsharp",
+        "base_commit": "49ce0280cf54e6dde45d3753846e547473f0c59a",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "restsharp-1962",
+        "instance_id": "restsharp__restsharp-1962",
+        "repo": "restsharp/RestSharp",
+        "slug": "restsharp",
+        "base_commit": "e636ab4579e2bedf47391da062166a9d64f9a7a2",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "restsharp-2020",
+        "instance_id": "restsharp__restsharp-2020",
+        "repo": "restsharp/RestSharp",
+        "slug": "restsharp",
+        "base_commit": "620a5576525ac9eab70bcc00337a15aa2750716c",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "spectreconsole-1303",
+        "instance_id": "spectreconsole__spectre-console-1303",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "037e109699f1e4465ffa112d1a5f19c9ad5d2233",
+        "sdk": "7.0.200"
+    },
+    {
+        "task_id": "spectreconsole-1304",
+        "instance_id": "spectreconsole__spectre-console-1304",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "037e109699f1e4465ffa112d1a5f19c9ad5d2233",
+        "sdk": "7.0.200"
+    },
+    {
+        "task_id": "spectreconsole-1308",
+        "instance_id": "spectreconsole__spectre-console-1308",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "2af3f7faeb0f5b89e48670af1b15619b3693388f",
+        "sdk": "7.0.200"
+    },
+    {
+        "task_id": "spectreconsole-1338",
+        "instance_id": "spectreconsole__spectre-console-1338",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "e2a674815dcbe9589cc87723dd6410f64aaff682",
+        "sdk": "7.0.200"
+    },
+    {
+        "task_id": "spectreconsole-1458",
+        "instance_id": "spectreconsole__spectre-console-1458",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "72704529c5ac45401eee0b61ddd6cbaba9baab22",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "spectreconsole-1503",
+        "instance_id": "spectreconsole__spectre-console-1503",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "43f9ae92adf36dd5cb96add90d74f867690c3ed3",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "spectreconsole-1504",
+        "instance_id": "spectreconsole__spectre-console-1504",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "1a3249cdaea9efa06c25d5e55e4bb53e2a65bedc",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "spectreconsole-1513",
+        "instance_id": "spectreconsole__spectre-console-1513",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "eb38f76a6a988acbda3c955a8f6b72083a622bfb",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "stackexchangeredis-2397",
+        "instance_id": "stackexchange__stackexchangeredis-2397",
+        "repo": "StackExchange/StackExchange.Redis",
+        "slug": "stackexchangeredis",
+        "base_commit": "1364ef83fedb2e09035cc77ae2ac9b1b9c0ebc90",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "stackexchangeredis-2480",
+        "instance_id": "stackexchange__stackexchangeredis-2480",
+        "repo": "StackExchange/StackExchange.Redis",
+        "slug": "stackexchangeredis",
+        "base_commit": "ae6419a164600b4b54dd7ce8a699efe8e98d8f1c",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "stackexchangeredis-2654",
+        "instance_id": "stackexchange__stackexchangeredis-2654",
+        "repo": "StackExchange/StackExchange.Redis",
+        "slug": "stackexchangeredis",
+        "base_commit": "e4cdd905480d21cd3d7ee1a65017d4aac5b6a7f5",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "terminalgui-3195",
+        "instance_id": "gui-cs__terminal-gui-3195",
+        "repo": "gui-cs/Terminal.Gui",
+        "slug": "terminalgui",
+        "base_commit": "c8e54bba099763a593a3dd3427b795ab5b22dd0f",
+        "sdk": "7.0.200"
     }
 ]

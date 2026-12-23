@@ -100,8 +100,10 @@ RUN set -eu; mkdir -p /usr/share/dotnet /opt/nuget/packages; \
     "Sdk 6.0.300 52d720e90cfb889a92d605d64e6d0e90b96209e1bd7eab00dab1d567017d7a5a4ff4adbc55aff4cffcea4b1bf92bb8d351859d00d8eb65059eec5e449886c938" \
     "Sdk 7.0.100 0a2e74486357a3ee16abb551ecd828836f90d8744d6e2b6b83556395c872090d9e5166f92a8d050331333d07d112c4b27e87100ba1af86cac8a37f1aee953078" \
     "Sdk 7.0.102 7667aae20a9e50d31d1fc004cdc5cb033d2682d3aa793dde28fa2869de5ac9114e8215a87447eb734e87073cfe9496c1c9b940133567f12b3a7dea31a813967f" \
+    "Sdk 7.0.200 bb88cc5099bcb090608f5e02e7fcdc4f6a82114881378efd469afb210e00909d8dcc4d07d188851ef2782ba755321096de175d83ca67af3c4dcb8d3c1d217756" \
     "Sdk 8.0.100 13905ea20191e70baeba50b0e9bbe5f752a7c34587878ee104744f9fb453bfe439994d38969722bdae7f60ee047d75dda8636f3ab62659450e9cd4024f38b2a5" \
     "Sdk 8.0.204 b45d3e3bc039d50764bfbe393b26cc929d93b22d69da74af6d35d4038ebcbc2f8410b047cdd0425c954d245e2594755c9f293c09f1ded3c97d33aebfaf878b5f" \
+    "Sdk 8.0.300 6ba966801ad3869275469b0f7ee7af0b88b659d018a37b241962335bd95ef6e55cb6741ab77d96a93c68174d30d0c270b48b3cda21b493270b0d6038ee3fe79e" \
     "Sdk 8.0.401 4d2180e82c963318863476cf61c035bd3d82165e7b70751ba231225b5575df24d30c0789d5748c3a379e1e6896b57e59286218cacd440ffb0075c9355094fd8c" \
     "Sdk 8.0.404 2f166f7f3bd508154d72d1783ffac6e0e3c92023ccc2c6de49d22b411fc8b9e6dd03e7576acc1bb5870a6951181129ba77f3bf94bb45fe9c70105b1b896b9bb9"; do \
       kind=$(printf '%s' "$spec" | cut -d' ' -f1); \
@@ -119,6 +121,22 @@ RUN set -eu; mkdir -p /usr/share/dotnet /opt/nuget/packages; \
   chmod -R go-w /usr/share/dotnet; \
   ln -sf /usr/share/dotnet/dotnet /usr/bin/dotnet; \
   dotnet --list-sdks; dotnet --list-runtimes
+
+# .NET 9 SDK lives in a separate root so it is used only by projects whose
+# global.json requests a 9.x SDK; the shared root stays at 8.x for the earlier
+# snapshots.
+RUN set -eu; mkdir -p /usr/share/dotnet9; \
+  file="dotnet-sdk-9.0.100-linux-x64.tar.gz"; \
+  url="https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.100/${file}"; \
+  curl -fsSL -o "/tmp/${file}" "$url"; \
+  printf '%s  %s\n' "7f69bda047de1f952286be330a5e858171ded952d1aa24169e62212f90a27149e63b636c88ad313a6e3ec860da31f8c547ff4ab6808103a070f7fb26ba99c1c7" "/tmp/${file}" | sha512sum -c -; \
+  tar -xzf "/tmp/${file}" -C /usr/share/dotnet9; \
+  rm -f "/tmp/${file}"; \
+  chown -R root:root /usr/share/dotnet9; \
+  chmod -R go-w /usr/share/dotnet9
+
+COPY scripts/dotnet-wrapper.sh /usr/local/bin/dotnet-wrapper.sh
+RUN install -m 0755 /usr/local/bin/dotnet-wrapper.sh /usr/local/bin/dotnet
 
 # Set up a user for the student.
 # -M: don't create home directry (we create STUDENT_WORKDIR later as root)

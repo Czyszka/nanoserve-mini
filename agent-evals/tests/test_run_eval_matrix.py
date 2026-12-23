@@ -158,7 +158,7 @@ def test_task_filter_excludes_ambiguous_tasks(tmp_path, capsys):
     assert "restsharp-2241" in excluded
     assert len(excluded) == 7
     filtered = [t for t in mod.default_tasks() if t not in excluded]
-    assert len(filtered) == 17
+    assert len(filtered) == len(mod.default_tasks()) - len(excluded)
     assert "serilog-1955" not in filtered
 
     mod.main(

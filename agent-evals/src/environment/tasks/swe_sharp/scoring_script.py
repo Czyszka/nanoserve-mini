@@ -137,7 +137,7 @@ def _apply_patch(repo: Path, patch_bytes: bytes) -> tuple[bool, str]:
     if not patch_bytes:
         return True, ""
     result = subprocess.run(
-        ["git", "-C", str(repo), "apply", "--whitespace=nowarn", "-"],
+        ["git", "-C", str(repo), "apply", "--ignore-whitespace", "--whitespace=nowarn", "-"],
         input=patch_bytes,
         capture_output=True,
         env=git_env(),
