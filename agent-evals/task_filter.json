@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "description": "Tasks excluded from the default evaluation matrix because their hidden test patch requires an exact API contract or unrelated behavior not specified in problem_statement. See results/raw/2026-12-23_qwen4_failure_diagnosis/NOTES.md for evidence.",
+  "excluded": {
+    "serilog-1890": "hidden test calls WriteTo.Logger(ILogger, bool attemptDispose), a positional overload shape not specified in the issue",
+    "serilog-1906": "hidden test changes PropertyValueConverter constructor to 7 arguments and requires Destructure.AsDictionary<T>()",
+    "serilog-1908": "hidden test requires MinimumLevelChanged event API while the issue proposes EnableNotifications/DisableNotifications methods",
+    "serilog-1955": "hidden test passes ActivityTraceId/ActivitySpanId types where the issue leaves the public API type unspecified",
+    "serilog-2055": "hidden test requires exact FailureAwareBatchScheduler type and IBatchedLogEventSink implementation shape from the gold feature",
+    "restsharp-2241": "hidden test adds RestRequest.AddHeader null/empty argument validation unrelated to the reported User-Agent issue",
+    "spectreconsole-1531": "hidden test requires hiding --version unless SetApplicationVersion is set, broader than the reported option conflict"
+  }
+}

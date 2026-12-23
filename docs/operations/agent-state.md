@@ -137,8 +137,12 @@ status, not a task list. Update when work moves.
   1908/1955/2055, walidacja restsharp, policy spectre) — te same testy padają
   u DeepSeeka (9/12 wspólnych); złoty sędzia OK
   (`results/raw/2026-12-23_qwen4_failure_diagnosis/NOTES.md`).
-  **Następny krok:** powtórzenia (5×) lub filtr zadań API-ambiguous /
-  walidacja pozostałych ~85 zadań.
+  **Filtr zadań (2026-12-23):** `agent-evals/task_filter.json` wyklucza 7
+  zadań API-ambiguous (domyślnie w runnerze, `--include-excluded` przywraca);
+  na 17 pozostałych oba modele mają **12/17 (70,6%)** i te same 5 porażek
+  (`results/raw/2026-12-23_qwen4_failure_diagnosis/NOTES.md`).
+  **Następny krok:** powtórzenia (5×) na filtrze lub walidacja pozostałych
+  ~85 zadań.
   **Otwarte:** patch harnessu jako utrzymywany artefakt /
   upstream do `prose`; compose perliczki zsynchronizowany z hostem (`a50444f`,
   Qwen4 `e4ff89d`/`9686d67`).

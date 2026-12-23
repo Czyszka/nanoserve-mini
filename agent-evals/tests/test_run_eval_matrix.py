@@ -150,3 +150,44 @@ def test_dry_run_prints_planned_runs(tmp_path, capsys):
     assert "hosted_vllm/m2" in out
     assert "<redacted>" in out
     assert "secret" not in out
+
+
+def test_task_filter_excludes_ambiguous_tasks(tmp_path, capsys):
+    excluded = mod.load_excluded_tasks()
+    assert "serilog-1955" in excluded
+    assert "restsharp-2241" in excluded
+    assert len(excluded) == 7
+    filtered = [t for t in mod.default_tasks() if t not in excluded]
+    assert len(filtered) == 17
+    assert "serilog-1955" not in filtered
+
+    mod.main(
+        [
+            "--models",
+            "m1",
+            "--tasks",
+            "serilog-1955,serilog-2116",
+            "--out-dir",
+            str(tmp_path),
+            "--dry-run",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert "filter: skipped 1 API-ambiguous task(s): serilog-1955" in out
+    assert "dry-run: 5 runs" in out
+
+    mod.main(
+        [
+            "--models",
+            "m1",
+            "--tasks",
+            "serilog-1955,serilog-2116",
+            "--out-dir",
+            str(tmp_path),
+            "--dry-run",
+            "--include-excluded",
+        ]
+    )
+    out = capsys.readouterr().out
+    assert "filter: skipped" not in out
+    assert "dry-run: 10 runs" in out

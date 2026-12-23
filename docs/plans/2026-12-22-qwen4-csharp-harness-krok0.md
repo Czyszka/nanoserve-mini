@@ -16,8 +16,10 @@ Diagnoza porażek (2026-12-23): 12 porażek Qwen4 to głównie hidden test patch
 z dokładnym kontraktem API spoza issue (compile-errory, walidacja restsharp,
 policy spectre); 9/12 porażek wspólnych z DeepSeekiem — nie błąd sędziego
 (`results/raw/2026-12-23_qwen4_failure_diagnosis/NOTES.md`).
-Następny krok: powtórzenia (5×) lub filtr zadań API-ambiguous / walidacja
-pozostałych ~85 zadań.
+Filtr zadań (2026-12-23): `agent-evals/task_filter.json` wyklucza 7 zadań
+API-ambiguous (domyślnie w runnerze, `--include-excluded` przywraca);
+na 17 pozostałych Qwen4 i DeepSeek mają **12/17 (70,6%)** i te same 5 porażek.
+Następny krok: powtórzenia (5×) na filtrze lub walidacja pozostałych ~85 zadań.
 **Kontekst:** #52, główny cel = harness C# (SWE-Sharp-Bench) z Qwen4; plan
 nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (kroki 0–3);
 pilot `serilog` w Karotte zamknięty (§2f, plan

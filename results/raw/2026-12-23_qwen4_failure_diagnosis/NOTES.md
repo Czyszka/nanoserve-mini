@@ -57,3 +57,24 @@ artefakty uczniów w `transcripts/qwen4-35b-a3b/*_artifacts/repo`.
 - Ewentualne dalsze kroki harnessu: (a) powtórzenia 5× dla stabilności,
   (b) filtr zadań, (c) walidacja pozostałych ~85 zadań bez Avalonii,
   (d) dopiero potem LoRA / zmiany modelu.
+
+## Filtr zadań API-ambiguous (2026-12-23)
+
+W `agent-evals/task_filter.json` wykluczono 7 zadań z 24 (domyślnie pomijane
+przez `run_eval_matrix.py`; `--include-excluded` przywraca):
+`serilog-1890`, `serilog-1906`, `serilog-1908`, `serilog-1955`,
+`serilog-2055`, `restsharp-2241`, `spectreconsole-1531`.
+Pozostały zestaw 17 zadań: 5 serilog + 12 z 6 repo.
+
+Baseline na filtrze (te same przebiegi, bez ponownego uruchamiania):
+
+| model | rozwiązane | niezaliczone (identyczne dla obu) |
+|---|---:|---|
+| deepseek-v4.1-flash | **12/17 (70,6%)** | autofac-1451, messagepack-2056, messagepack-2057, polly-2164, serilog-1903 |
+| qwen4-35b-a3b | **12/17 (70,6%)** | autofac-1451, messagepack-2056, messagepack-2057, polly-2164, serilog-1903 |
+
+Po filtrze oba modele mają identyczny wynik i te same 5 porażek — filtr
+usuwa zadania, na których wyniki dywersyfikowały się z powodu niejednoznacznych
+kontraktów API. To dobry zestaw do porównań harnessu/treningu; 5 wspólnych
+porażek to twarde przypadki (do osobnej analizy lub dalszego zawężenia, jeśli
+zestaw ma być „czysty”).

@@ -25,6 +25,18 @@ from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_MODELS = ["qwen4-35b-a3b", "deepseek-v4.1-flash", "inkling-2-small"]
+TASK_FILTER_PATH = PROJECT_ROOT / "task_filter.json"
+
+
+def load_excluded_tasks(path: Path | None = None) -> dict[str, str]:
+    path = path or TASK_FILTER_PATH
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text())
+    excluded = data.get("excluded", {})
+    if not isinstance(excluded, dict):
+        raise ValueError(f"{path}: 'excluded' must be an object")
+    return {str(task): str(reason) for task, reason in excluded.items()}
 
 
 def default_tasks() -> list[str]:
@@ -352,6 +364,11 @@ def main(argv: list[str] | None = None) -> None:
     )
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--no-resume", action="store_true")
+    parser.add_argument(
+        "--include-excluded",
+        action="store_true",
+        help="Run tasks listed in task_filter.json instead of skipping them.",
+    )
     args = parser.parse_args(argv)
 
     models = [m.strip() for m in args.models.split(",") if m.strip()]
@@ -359,6 +376,15 @@ def main(argv: list[str] | None = None) -> None:
         tasks = [t.strip() for t in args.tasks.split(",") if t.strip()]
     else:
         tasks = default_tasks()
+    if not args.include_excluded:
+        excluded = load_excluded_tasks()
+        skipped = [task for task in tasks if task in excluded]
+        if skipped:
+            print(
+                f"filter: skipped {len(skipped)} API-ambiguous task(s): "
+                + ", ".join(skipped)
+            )
+        tasks = [task for task in tasks if task not in excluded]
     out_dir = args.out_dir or (
         PROJECT_ROOT.parent
         / f"results/raw/{datetime.now(UTC).date()}_qwen4_csharp_eval"
