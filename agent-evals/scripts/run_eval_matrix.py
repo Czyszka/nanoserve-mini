@@ -28,11 +28,16 @@ DEFAULT_MODELS = ["qwen4-35b-a3b", "deepseek-v4.1-flash", "inkling-2-small"]
 
 
 def default_tasks() -> list[str]:
-    manifest = json.loads((PROJECT_ROOT / "serilog_manifest.json").read_text())
-    return [
+    serilog = json.loads((PROJECT_ROOT / "serilog_manifest.json").read_text())
+    tasks = [
         t["instance_id"].replace("serilog__serilog-", "serilog-")
-        for t in manifest["tasks"]
+        for t in serilog["tasks"]
     ]
+    swe_sharp_path = PROJECT_ROOT / "swe_sharp_manifest.json"
+    if swe_sharp_path.exists():
+        swe_sharp = json.loads(swe_sharp_path.read_text())
+        tasks.extend(t["task_id"] for t in swe_sharp["tasks"])
+    return tasks
 
 
 def resolve_proxy(explicit: str | None) -> str:
