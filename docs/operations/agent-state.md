@@ -120,16 +120,17 @@ status, not a task list. Update when work moves.
   `docs/project/upstream-propozycje.md` (`ca0629d`). **Krok 0/2 — Qwen4 w
   harnessie C# (2026-12-22):** Qwen4-35B-A3B-FP8 w vLLM
   (`vllm/vllm-openai:qwen4`) na GPU 4–7 jako DP4×TP1, routowany w LiteLLM
-  jako `qwen4-35b-a3b`; Inkling zatrzymany. Baseline 12 serilog ×1:
-  DeepSeek **9/12 (75%)**, Qwen4 **6/12 (50%)**, Qwen4 ~4× więcej tokenów
-  i ~5× dłuższy czas (`results/raw/2026-12-22_qwen4_csharp_eval/`).
+  jako `qwen4-35b-a3b`; Inkling zatrzymany. **Baseline 24 zadania C# ×1:**
+  DeepSeek **15/24 (62,5%)**, Qwen4 **12/24 (50%)**; na 12 nowych zadaniach
+  6 repo **remis 6/12** (te same zadania); Qwen4 ~4,7× input, ~3,9× output
+  i ~4,1× czas (`results/raw/2026-12-22_qwen4_csharp_eval/`).
   **Rozszerzenie C# na 6 repo (2026-12-23):** suita `swe_sharp` —
   autofac, moq, messagepack, polly, restsharp, spectreconsole (12 zadań,
   Avalonia wykluczona); walidacja offline gold **12/12 = 1.0**, pusty
   **12/12 = 0.0** (`results/raw/2026-12-22_swe_sharp_6repo/`); obraz 11,5 GB
   (7 SDK, runtime 3.1/6/7/8, cache 4,7 GB). `karotte tasks list` = 24 zadania.
-  **Następny krok:** baseline na 24 zadaniach / powtórzenia (5×), strojenie
-  harnessu pod Qwen4. **Otwarte:** patch harnessu jako utrzymywany artefakt /
+  **Następny krok:** powtórzenia (5×) i strojenie harnessu pod Qwen4.
+  **Otwarte:** patch harnessu jako utrzymywany artefakt /
   upstream do `prose`; compose perliczki zsynchronizowany z hostem (`a50444f`,
   Qwen4 `e4ff89d`/`9686d67`).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
