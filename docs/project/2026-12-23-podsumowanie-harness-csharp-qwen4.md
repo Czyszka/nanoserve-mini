@@ -223,3 +223,80 @@ docker run --rm --network none \
   'cd /root && .venv/bin/python /val/validate_judge.py \
     --dataset /tmp/dataset.json --mode gold|empty --instances <ids> --out /val/out.json'
 ```
+
+## 7. Spostrzeżenia z pracy nad zadaniami C# w Karotte
+
+Poniższe uwagi zebrano przy uruchamianiu 104 zadań i 48 przebiegów baseline;
+są to obserwacje techniczne z integracji, nie lista zarzutów.
+
+1. **Izolacja artefaktów per przebieg.** Przy równoległych przebiegach
+   dzielących katalog montowany do `/out` sprzątanie plików po stronie sędziego
+   (pliki uid 1000) usuwało transkrypty innych przebiegów. Pomogło nadanie
+   każdemu przebiegowi własnego katalogu `transcripts/<model>/<task>_r<N>/`
+   (`--transcript-file`). Warto, aby domyślny kontrakt przechowywania wyników
+   wprost wymuszał izolację per-run albo dokumentował to jako wymóg dla
+   orkiestratorów równoległych.
+
+2. **Zadania wieloprojektowe (solution vs pojedynczy projekt).** W repo C#
+   jeden `test_patch` często dotyka kilku projektów testowych (np. EF Core
+   33106 — 4 projekty, Jellyfin ma dwa różne projekty testowe na tym samym
+   snapshocie), a rekord zadania ma jedno `solution` + `test_args`. Dla dużych
+   solution uruchomienie całości jest wolne, więc wybieraliśmy projekt
+   zawierający oczekiwane testy; cache restore trzeba było zmienić z „raz na
+   snapshot” na wszystkie kombinacje `(snapshot, solution, flagi)`.
+   Elastyczne pole z listą projektów/komend testowych (lub custom test
+   command) uprościłoby takie przypadki i skróciło czas budowy/testu.
+
+3. **Dobór SDK / toolchaina.** Pole `sdk` w konfiguracji zadania jest
+   informacyjne, a `dotnet` pochodzi z obrazu. Gdy w jednym
+   `/usr/share/dotnet` jest wiele SDK, `global.json` z
+   `rollForward: latestMajor/latestFeature` wybiera najwyższą zainstalowaną
+   wersję; dodanie SDK 9 do wspólnego roota zmieniłoby wybór dla starszych
+   zadań (EF Core/Polly). Rozwiązaniem był osobny `/usr/share/dotnet9` i
+   wrapper wybierający go tylko dla `global.json` z wersją 9.x
+   (CleanArchitecture-918, `net9.0`). Warto rozważyć task-level wybór
+   toolchaina/roota SDK albo udokumentowaną politykę wielu SDK w obrazie.
+
+4. **Sieć runtime docker a lokalne endpointy modeli.** Kontener
+   `--runtime docker` startuje na domyślnym bridge i nie widzi hosta ani
+   sąsiedniego kontenera LiteLLM (`perliczka_net`) bez dodatkowej konfiguracji.
+   U nas działa stały sidecar `agent-evals-proxy` (`172.17.0.2:8100`, ruch
+   kontener→kontener, bez `0.0.0.0`, bez publikacji portu, bez reguł ufw).
+   Przydatna byłaby konfigurowalna sieć/`--add-host` (lub wsparcie
+   lokalnych endpointów OpenAI-compatible) oraz opcja `internal` network dla
+   twardego offline — przy zachowaniu obecnych zabezpieczeń studenta
+   (firewall uid + canary check).
+
+5. **Cache offline, rozmiar obrazu i czas przebudowy.** Obraz z 104 zadaniami
+   C# urósł z 11,5 GB do 41,6 GB (SDK, snapshoty, cache NuGet — głównie
+   EFCore/Jellyfin/ImageSharp/Ocelot). `COPY root_data` przed restore
+   powoduje, że każda zmiana manifestu/zadania unieważnia warstwę restore
+   wszystkich snapshotów i wydłuża rebuild. Pomogłyby: cache mounty BuildKit,
+   rozdzielenie restore per repo lub możliwość montowania snapshotów/cache
+   bez przebudowy obrazu. Przy okazji: `warm_extra_packages.py` musi
+   obsługiwać wiele wersji tej samej paczki (osobne batche, `NoWarn=NU1605`),
+   a pakiety DotnetPlatform (`Microsoft.NETCore.App.Ref`) wymagają
+   bezpośredniego seedowania (NU1213).
+
+6. **CRLF w repo vs patch z datasetu.** CsvHelper ma pliki CRLF, a `test_patch`
+   z datasetu jest znormalizowany do LF — zwykłe `git apply` zwracało
+   `patch does not apply`. Sędzia używa teraz
+   `git apply --ignore-whitespace`; normalizacja EOL w przygotowaniu danych
+   albo domyślne `--ignore-whitespace` w graderze uczyniłoby to niewrażliwym
+   na różnice końców linii.
+
+7. **Orkiestracja równoległa.** `karotte run` nie ma wbudowanej macierzy
+   model × zadanie × powtórzenie; zewnętrzny runner potrzebował własnej
+   numeracji portów WebSocket (`--websocket-port-base`), resume, `--dry-run`
+   i wspólnego zapisu JSONL. Przy 4 równoległych kontenerach wystąpił chwilowy
+   ENOSPC na `/tmp` (2× działało stabilnie). Automatyczne przydzielanie
+   portów, jawne per-run katalogi i limit równoległości/disk guard po stronie
+   narzędzia uprościłyby takie przebiegi.
+
+8. **Wzorzec kontrolowanych danych zadania.** Podział `student`
+   (`problem_statement`) vs `judge` (`base_commit`, `test_patch`,
+   `FAIL_TO_PASS`, `PASS_TO_PASS`), allowlista pól, pinned snapshoty z sha256
+   i `ProtectedStore` sprawdził się na 104 zadaniach z jednym generycznym
+   sędzią SWE-Sharp. Kompletny przykład repo-level (C#, `base_commit`,
+   testy ukryte, offline NuGet, walidacja gold/empty) byłby wartościowym
+   uzupełnieniem obecnego szablonu C# w Karotte.
