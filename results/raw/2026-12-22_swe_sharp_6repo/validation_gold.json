@@ -1,0 +1,242 @@
+{
+  "autofac-1428": {
+    "elapsed_s": 32.1,
+    "metadata": {
+      "base_commit": "b222d0f635442dde23e219f14b2132932b028e81",
+      "dotnet_output_tail": "  /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_67gylv1t/repo' has no remote. [/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj::TargetFramework=net6.0]\n\n\n       \"/tmp/serilog_score_67gylv1t/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj\" (Build target) (2:3) ->\n         /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_67gylv1t/repo' has no remote. [/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj::TargetFramework=net7.0]\n\n\n       \"/tmp/serilog_score_67gylv1t/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj\" (Build target) (2:4) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj::TargetFramework=net6.0]\n\n\n       \"/tmp/serilog_score_67gylv1t/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj\" (Build target) (2:3) ->\n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_67gylv1t/repo/src/Autofac/Autofac.csproj::TargetFramework=net7.0]\n\n    10 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:26.68\n\n",
+      "dotnet_returncode": 0,
+      "expected_tests": 27,
+      "failed_tests": [],
+      "instance_id": "autofac__autofac-1428",
+      "missing_tests": [],
+      "passed_tests": 27,
+      "patch_bytes": 3367,
+      "repo": "autofac/Autofac",
+      "sdk": "8.0.401",
+      "slug": "autofac",
+      "solution": "Autofac.sln",
+      "task_id": "autofac-1428"
+    },
+    "score": 1.0
+  },
+  "autofac-1451": {
+    "elapsed_s": 20.4,
+    "metadata": {
+      "base_commit": "07cac9047f4059de2d72834042c9649cbd228085",
+      "dotnet_output_tail": " warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj::TargetFramework=net7.0]\n\n\n       \"/tmp/serilog_score_r4zl5im1/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj\" (Build target) (2:4) ->\n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj::TargetFramework=net6.0]\n\n\n       \"/tmp/serilog_score_r4zl5im1/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj\" (Build target) (2:2) ->\n       (InitializeSourceControlInformationFromSourceControlManager target) -> \n         /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_r4zl5im1/repo' has no remote. [/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj::TargetFramework=net8.0]\n\n\n       \"/tmp/serilog_score_r4zl5im1/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj\" (Build target) (2:2) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_r4zl5im1/repo/src/Autofac/Autofac.csproj::TargetFramework=net8.0]\n\n    10 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:16.21\n\n",
+      "dotnet_returncode": 0,
+      "expected_tests": 2,
+      "failed_tests": [],
+      "instance_id": "autofac__autofac-1451",
+      "missing_tests": [],
+      "passed_tests": 2,
+      "patch_bytes": 4243,
+      "repo": "autofac/Autofac",
+      "sdk": "8.0.401",
+      "slug": "autofac",
+      "solution": "Autofac.sln",
+      "task_id": "autofac-1451"
+    },
+    "score": 1.0
+  },
+  "messagepack-2056": {
+    "elapsed_s": 32.9,
+    "metadata": {
+      "base_commit": "44f79c1f3e23ff16ecadc22e8c135c449a1890ae",
+      "dotnet_output_tail": "etCoreMvcFormatter.Tests.csproj\".\n       Done executing task \"CallTarget\".\n     8>Done building target \"VSTest\" in project \"MessagePack.AspNetCoreMvcFormatter.Tests.csproj\".\n     8>Done Building Project \"/tmp/serilog_score_9lse0kgn/repo/tests/MessagePack.AspNetCoreMvcFormatter.Tests/MessagePack.AspNetCoreMvcFormatter.Tests.csproj\" (VSTest target(s)).\n[xUnit.net 00:00:02.38]   Discovered:  MessagePack.Tests\n[xUnit.net 00:00:02.39]   Starting:    MessagePack.Tests\n[xUnit.net 00:00:02.40]   Finished:    MessagePack.Tests\nNo test matches the given testcase filter `FullyQualifiedName~GenerationTests.CustomFormatterForGenericWithConstraints` in /tmp/serilog_score_9lse0kgn/repo/bin/MessagePack.Tests/Debug/net8.0/MessagePack.Tests.dll\nResults File: /tmp/serilog_score_9lse0kgn/repo/test_results/_48f10f00dfab_2026-12-23_07_05_41.trx\n\n  12:7>Done executing task \"VSTestTask\".\n  12:7>Done building target \"_VSTestConsole\" in project \"MessagePack.Tests.csproj\".\n       Done executing task \"CallTarget\".\n       Task \"CallTarget\" skipped, due to false condition; ($(VsTestUseMSBuildOutput)) was evaluated as (False).\n  12:7>Done building target \"VSTest\" in project \"MessagePack.Tests.csproj\".\n  12:7>Done Building Project \"/tmp/serilog_score_9lse0kgn/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj\" (VSTest target(s)).\n    12>Done executing task \"MSBuild\".\n    12>Done building target \"DispatchToInnerBuildsWithVSTestTarget\" in project \"MessagePack.Tests.csproj\".\n       Done executing task \"CallTarget\".\n    12>Done building target \"VSTest\" in project \"MessagePack.Tests.csproj\".\n    12>Done Building Project \"/tmp/serilog_score_9lse0kgn/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj\" (VSTest target(s)).\n     1>Done executing task \"MSBuild\".\n     1>Done building target \"VSTest\" in project \"MessagePack.sln\".\n     1>Done Building Project \"/tmp/serilog_score_9lse0kgn/repo/MessagePack.sln\" (VSTest target(s)).\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:24.94\n\n",
+      "dotnet_returncode": 0,
+      "expected_tests": 1,
+      "failed_tests": [],
+      "instance_id": "messagepack-csharp__messagepack-csharp-2056",
+      "missing_tests": [],
+      "passed_tests": 1,
+      "patch_bytes": 4965,
+      "repo": "MessagePack-CSharp/MessagePack-CSharp",
+      "sdk": "8.0.404",
+      "slug": "messagepack",
+      "solution": "MessagePack.sln",
+      "task_id": "messagepack-2056"
+    },
+    "score": 1.0
+  },
+  "messagepack-2057": {
+    "elapsed_s": 15.9,
+    "metadata": {
+      "base_commit": "44f79c1f3e23ff16ecadc22e8c135c449a1890ae",
+      "dotnet_output_tail": ")) was evaluated as (False).\n    26>Done building target \"VSTest\" in project \"MessagePack.SourceGenerator.Tests.csproj\".\n    26>Done Building Project \"/tmp/serilog_score_z656v_jv/repo/tests/MessagePack.SourceGenerator.Tests/MessagePack.SourceGenerator.Tests.csproj\" (VSTest target(s)).\n[xUnit.net 00:00:01.74]   Discovered:  MessagePack.Tests\n[xUnit.net 00:00:01.75]   Starting:    MessagePack.Tests\n[xUnit.net 00:00:01.76]   Finished:    MessagePack.Tests\nNo test matches the given testcase filter `FullyQualifiedName~MsgPack00xAnalyzerTests.AddAttributeToType_Nullable | FullyQualifiedName~MsgPack00xAnalyzerTests.AddAttributeToType_Generic` in /tmp/serilog_score_z656v_jv/repo/bin/MessagePack.Tests/Debug/net8.0/MessagePack.Tests.dll\nResults File: /tmp/serilog_score_z656v_jv/repo/test_results/_48f10f00dfab_2026-12-23_07_05_58.trx\n\n  15:7>Done executing task \"VSTestTask\".\n  15:7>Done building target \"_VSTestConsole\" in project \"MessagePack.Tests.csproj\".\n       Done executing task \"CallTarget\".\n       Task \"CallTarget\" skipped, due to false condition; ($(VsTestUseMSBuildOutput)) was evaluated as (False).\n  15:7>Done building target \"VSTest\" in project \"MessagePack.Tests.csproj\".\n  15:7>Done Building Project \"/tmp/serilog_score_z656v_jv/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj\" (VSTest target(s)).\n    15>Done executing task \"MSBuild\".\n    15>Done building target \"DispatchToInnerBuildsWithVSTestTarget\" in project \"MessagePack.Tests.csproj\".\n       Done executing task \"CallTarget\".\n    15>Done building target \"VSTest\" in project \"MessagePack.Tests.csproj\".\n    15>Done Building Project \"/tmp/serilog_score_z656v_jv/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj\" (VSTest target(s)).\n     1>Done executing task \"MSBuild\".\n     1>Done building target \"VSTest\" in project \"MessagePack.sln\".\n     1>Done Building Project \"/tmp/serilog_score_z656v_jv/repo/MessagePack.sln\" (VSTest target(s)).\n\nBuild succeeded.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:10.70\n\n",
+      "dotnet_returncode": 0,
+      "expected_tests": 2,
+      "failed_tests": [],
+      "instance_id": "messagepack-csharp__messagepack-csharp-2057",
+      "missing_tests": [],
+      "passed_tests": 2,
+      "patch_bytes": 18168,
+      "repo": "MessagePack-CSharp/MessagePack-CSharp",
+      "sdk": "8.0.404",
+      "slug": "messagepack",
+      "solution": "MessagePack.sln",
+      "task_id": "messagepack-2057"
+    },
+    "score": 1.0
+  },
+  "moq-1079": {
+    "elapsed_s": 8.5,
+    "metadata": {
+      "base_commit": "53231362ec8e8d70af4fc63de2eacfa97cd9b6a3",
+      "dotnet_output_tail": "t Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\nSystem.IO.FileNotFoundException: Could not find 'mono' host. Make sure that 'mono' is installed on the machine and is available in PATH environment variable.\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Helpers.DotnetHostHelper.GetMonoPath() in /_/src/Microsoft.TestPlatform.CoreUtilities/Helpers/DotnetHostHelper.cs:line 93\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 1,
+      "failed_tests": [],
+      "instance_id": "devlooped__moq-1079",
+      "missing_tests": [],
+      "passed_tests": 1,
+      "patch_bytes": 5031,
+      "repo": "devlooped/moq",
+      "sdk": "6.0.300",
+      "slug": "moq",
+      "solution": "Moq.sln",
+      "task_id": "moq-1079"
+    },
+    "score": 1.0
+  },
+  "moq-1081": {
+    "elapsed_s": 13.9,
+    "metadata": {
+      "base_commit": "5077cec3ff2a493fe8713541dd925f751bffdb2e",
+      "dotnet_output_tail": "t Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\nSystem.IO.FileNotFoundException: Could not find 'mono' host. Make sure that 'mono' is installed on the machine and is available in PATH environment variable.\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Helpers.DotnetHostHelper.GetMonoPath() in /_/src/Microsoft.TestPlatform.CoreUtilities/Helpers/DotnetHostHelper.cs:line 93\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 2,
+      "failed_tests": [],
+      "instance_id": "devlooped__moq-1081",
+      "missing_tests": [],
+      "passed_tests": 2,
+      "patch_bytes": 2054,
+      "repo": "devlooped/moq",
+      "sdk": "6.0.300",
+      "slug": "moq",
+      "solution": "Moq.sln",
+      "task_id": "moq-1081"
+    },
+    "score": 1.0
+  },
+  "polly-2068": {
+    "elapsed_s": 64.8,
+    "metadata": {
+      "base_commit": "ef8459480e003e5eb97be8f05218cfdafde9e28a",
+      "dotnet_output_tail": "   /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error :  [/tmp/serilog_score__2xjtx88/repo/test/Polly.Core.Tests/Polly.Core.Tests.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error :    at Coverlet.MSbuild.Tasks.CoverageResultTask.Execute() in /_/src/coverlet.msbuild.tasks/CoverageResultTask.cs:line 251 [/tmp/serilog_score__2xjtx88/repo/test/Polly.Core.Tests/Polly.Core.Tests.csproj::TargetFramework=net8.0]\n\n\n       \"/tmp/serilog_score__2xjtx88/repo/Polly.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score__2xjtx88/repo/test/Polly.Specs/Polly.Specs.csproj\" (VSTest target) (13) ->\n         /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error : The minimum line coverage is below the specified 75 [/tmp/serilog_score__2xjtx88/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error : The minimum branch coverage is below the specified 60 [/tmp/serilog_score__2xjtx88/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error : The minimum method coverage is below the specified 70 [/tmp/serilog_score__2xjtx88/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error :  [/tmp/serilog_score__2xjtx88/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error :    at Coverlet.MSbuild.Tasks.CoverageResultTask.Execute() in /_/src/coverlet.msbuild.tasks/CoverageResultTask.cs:line 251 [/tmp/serilog_score__2xjtx88/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n\n    0 Warning(s)\n    5 Error(s)\n\nTime Elapsed 00:00:58.15\n\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 5,
+      "failed_tests": [],
+      "instance_id": "polly-2068",
+      "missing_tests": [],
+      "passed_tests": 5,
+      "patch_bytes": 10311,
+      "repo": "App-vNext/Polly",
+      "sdk": "8.0.404",
+      "slug": "polly",
+      "solution": "Polly.sln",
+      "task_id": "polly-2068"
+    },
+    "score": 1.0
+  },
+  "polly-2164": {
+    "elapsed_s": 41.4,
+    "metadata": {
+      "base_commit": "5d81f99ef5f523032c17b6b59b32d575ec9dfb06",
+      "dotnet_output_tail": "   /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error :  [/tmp/serilog_score_od6qh30h/repo/test/Polly.Core.Tests/Polly.Core.Tests.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error :    at Coverlet.MSbuild.Tasks.CoverageResultTask.Execute() in /_/src/coverlet.msbuild.tasks/CoverageResultTask.cs:line 251 [/tmp/serilog_score_od6qh30h/repo/test/Polly.Core.Tests/Polly.Core.Tests.csproj::TargetFramework=net8.0]\n\n\n       \"/tmp/serilog_score_od6qh30h/repo/Polly.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_od6qh30h/repo/test/Polly.Specs/Polly.Specs.csproj\" (VSTest target) (15) ->\n         /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error : The minimum line coverage is below the specified 75 [/tmp/serilog_score_od6qh30h/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error : The minimum branch coverage is below the specified 60 [/tmp/serilog_score_od6qh30h/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error : The minimum method coverage is below the specified 70 [/tmp/serilog_score_od6qh30h/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error :  [/tmp/serilog_score_od6qh30h/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error :    at Coverlet.MSbuild.Tasks.CoverageResultTask.Execute() in /_/src/coverlet.msbuild.tasks/CoverageResultTask.cs:line 251 [/tmp/serilog_score_od6qh30h/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n\n    0 Warning(s)\n    5 Error(s)\n\nTime Elapsed 00:00:37.53\n\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 4,
+      "failed_tests": [],
+      "instance_id": "polly-2164",
+      "missing_tests": [],
+      "passed_tests": 4,
+      "patch_bytes": 3331,
+      "repo": "App-vNext/Polly",
+      "sdk": "8.0.404",
+      "slug": "polly",
+      "solution": "Polly.sln",
+      "task_id": "polly-2164"
+    },
+    "score": 1.0
+  },
+  "restsharp-2021": {
+    "elapsed_s": 12.8,
+    "metadata": {
+      "base_commit": "620a5576525ac9eab70bcc00337a15aa2750716c",
+      "dotnet_output_tail": "_5tcrbs9b/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestClient.cs(220,45): error CS0246: The type or namespace name 'HttpClientHandler' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/Request/RestRequest.cs(28,19): error CS0246: The type or namespace name 'HttpResponseMessage' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestClient.cs(159,9): error CS0246: The type or namespace name 'HttpClient' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestClient.cs(187,9): error CS0246: The type or namespace name 'HttpClient' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestClient.cs(203,9): error CS0246: The type or namespace name 'HttpMessageHandler' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestClient.Async.cs(142,9): error CS0246: The type or namespace name 'HttpResponseMessage' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_5tcrbs9b/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n\n    87 Warning(s)\n    29 Error(s)\n\nTime Elapsed 00:00:09.60\n\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 4,
+      "failed_tests": [],
+      "instance_id": "restsharp__restsharp-2021",
+      "missing_tests": [],
+      "passed_tests": 4,
+      "patch_bytes": 2394,
+      "repo": "restsharp/RestSharp",
+      "sdk": "7.0.100",
+      "slug": "restsharp",
+      "solution": "RestSharp.sln",
+      "task_id": "restsharp-2021"
+    },
+    "score": 1.0
+  },
+  "restsharp-2241": {
+    "elapsed_s": 27.4,
+    "metadata": {
+      "base_commit": "dd52ff6cd18cce2a74475f97374d431280ac10cf",
+      "dotnet_output_tail": "t Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nSystem.IO.FileNotFoundException: Could not find 'mono' host. Make sure that 'mono' is installed on the machine and is available in PATH environment variable.\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Helpers.DotnetHostHelper.GetMonoPath() in /_/src/Microsoft.TestPlatform.CoreUtilities/Helpers/DotnetHostHelper.cs:line 93\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\nTest Run Aborted.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 9,
+      "failed_tests": [],
+      "instance_id": "restsharp__restsharp-2241",
+      "missing_tests": [],
+      "passed_tests": 9,
+      "patch_bytes": 30749,
+      "repo": "restsharp/RestSharp",
+      "sdk": "8.0.404",
+      "slug": "restsharp",
+      "solution": "RestSharp.sln",
+      "task_id": "restsharp-2241"
+    },
+    "score": 1.0
+  },
+  "spectreconsole-1531": {
+    "elapsed_s": 24.9,
+    "metadata": {
+      "base_commit": "c5e11626b521c47c45339d90ae7dcebc736a3224",
+      "dotnet_output_tail": "\" (VSTest target) (8) ->\n       \"/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj\" (Build target) (8:10) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj::TargetFramework=net6.0]\n\n\n       \"/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj\" (VSTest target) (8) ->\n       \"/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj\" (Build target) (8:9) ->\n       (InitializeSourceControlInformationFromSourceControlManager target) -> \n         /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_dnnmhh1f/repo' has no remote. [/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj::TargetFramework=net7.0]\n\n\n       \"/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj\" (VSTest target) (8) ->\n       \"/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj\" (Build target) (8:9) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_dnnmhh1f/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj::TargetFramework=net7.0]\n\n    36 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:19.25\n\n",
+      "dotnet_returncode": 0,
+      "expected_tests": 3,
+      "failed_tests": [],
+      "instance_id": "spectreconsole__spectre-console-1531",
+      "missing_tests": [],
+      "passed_tests": 3,
+      "patch_bytes": 13136,
+      "repo": "spectreconsole/spectre.console",
+      "sdk": "8.0.204",
+      "slug": "spectreconsole",
+      "solution": "src/Spectre.Console.sln",
+      "task_id": "spectreconsole-1531"
+    },
+    "score": 1.0
+  },
+  "spectreconsole-1552": {
+    "elapsed_s": 13.5,
+    "metadata": {
+      "base_commit": "0e2ed511a5cfa303ba99c97ebb3f36c50cfa526f",
+      "dotnet_output_tail": "core_35ud0qvh/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj\" (VSTest target) (7) ->\n       \"/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj\" (Build target) (7:2) ->\n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj::TargetFramework=net8.0]\n\n\n       \"/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj\" (VSTest target) (4) ->\n       \"/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj\" (Build target) (4:4) ->\n       (InitializeSourceControlInformationFromSourceControlManager target) -> \n         /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_35ud0qvh/repo' has no remote. [/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj::TargetFramework=netstandard2.0]\n\n\n       \"/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj\" (VSTest target) (4) ->\n       \"/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj\" (Build target) (4:4) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_35ud0qvh/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj::TargetFramework=netstandard2.0]\n\n    36 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:08.98\n\n",
+      "dotnet_returncode": 0,
+      "expected_tests": 2,
+      "failed_tests": [],
+      "instance_id": "spectreconsole__spectre-console-1552",
+      "missing_tests": [],
+      "passed_tests": 2,
+      "patch_bytes": 2236,
+      "repo": "spectreconsole/spectre.console",
+      "sdk": "8.0.204",
+      "slug": "spectreconsole",
+      "solution": "src/Spectre.Console.sln",
+      "task_id": "spectreconsole-1552"
+    },
+    "score": 1.0
+  }
+}

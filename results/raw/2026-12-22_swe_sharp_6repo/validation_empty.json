@@ -1,0 +1,278 @@
+{
+  "autofac-1428": {
+    "elapsed_s": 27.7,
+    "metadata": {
+      "base_commit": "b222d0f635442dde23e219f14b2132932b028e81",
+      "dotnet_output_tail": " \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_qtrlrgbr/repo/src/Autofac/Autofac.csproj::TargetFramework=net7.0]\n\n\n       \"/tmp/serilog_score_qtrlrgbr/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_qtrlrgbr/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_qtrlrgbr/repo/src/Autofac/Autofac.csproj\" (Build target) (2:2) ->\n       (InitializeSourceControlInformationFromSourceControlManager target) -> \n         /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_qtrlrgbr/repo' has no remote. [/tmp/serilog_score_qtrlrgbr/repo/src/Autofac/Autofac.csproj::TargetFramework=net8.0]\n\n\n       \"/tmp/serilog_score_qtrlrgbr/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_qtrlrgbr/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_qtrlrgbr/repo/src/Autofac/Autofac.csproj\" (Build target) (2:2) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_qtrlrgbr/repo/src/Autofac/Autofac.csproj::TargetFramework=net8.0]\n\n    10 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:23.88\n\n[xUnit.net 00:00:00.34]     Autofac.Specification.Test.Features.PropertyInjectionTests.WithPropertyDelegateAllowsNullValue [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.65]     Autofac.Specification.Test.Features.PropertyInjectionTests.WithPropertyDelegateAllowsNullValue [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.32]     Autofac.Specification.Test.Features.PropertyInjectionTests.WithPropertyDelegateAllowsNullValue [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 27,
+      "failed_tests": [
+        "Autofac.Specification.Test.Features.PropertyInjectionTests.WithPropertyDelegateAllowsNullValue"
+      ],
+      "instance_id": "autofac__autofac-1428",
+      "missing_tests": [],
+      "passed_tests": 26,
+      "patch_bytes": 0,
+      "repo": "autofac/Autofac",
+      "sdk": "8.0.401",
+      "slug": "autofac",
+      "solution": "Autofac.sln",
+      "task_id": "autofac-1428"
+    },
+    "score": 0.0
+  },
+  "autofac-1451": {
+    "elapsed_s": 18.7,
+    "metadata": {
+      "base_commit": "07cac9047f4059de2d72834042c9649cbd228085",
+      "dotnet_output_tail": "p/serilog_score_47l8dvi_/repo/src/Autofac/Autofac.csproj\" (Build target) (2:2) ->\n       (InitializeSourceControlInformationFromSourceControlManager target) -> \n         /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_47l8dvi_/repo' has no remote. [/tmp/serilog_score_47l8dvi_/repo/src/Autofac/Autofac.csproj::TargetFramework=net8.0]\n\n\n       \"/tmp/serilog_score_47l8dvi_/repo/Autofac.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_47l8dvi_/repo/src/Autofac/Autofac.csproj\" (VSTest target) (2) ->\n       \"/tmp/serilog_score_47l8dvi_/repo/src/Autofac/Autofac.csproj\" (Build target) (2:2) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_47l8dvi_/repo/src/Autofac/Autofac.csproj::TargetFramework=net8.0]\n\n    10 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:14.39\n\n[xUnit.net 00:00:00.21]     Autofac.Specification.Test.Features.StartableTests.AutoActivate_RegisterInstanceActivationWorksWhenDefaultServiceOverloaded [FAIL]\n[xUnit.net 00:00:00.22]     Autofac.Specification.Test.Features.StartableTests.AutoActivate_DoesNotHideDefaultSelfService [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.22]     Autofac.Specification.Test.Features.StartableTests.AutoActivate_RegisterInstanceActivationWorksWhenDefaultServiceOverloaded [FAIL]\n[xUnit.net 00:00:00.23]     Autofac.Specification.Test.Features.StartableTests.AutoActivate_DoesNotHideDefaultSelfService [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.51]     Autofac.Specification.Test.Features.StartableTests.AutoActivate_RegisterInstanceActivationWorksWhenDefaultServiceOverloaded [FAIL]\n[xUnit.net 00:00:00.52]     Autofac.Specification.Test.Features.StartableTests.AutoActivate_DoesNotHideDefaultSelfService [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 2,
+      "failed_tests": [
+        "Autofac.Specification.Test.Features.StartableTests.AutoActivate_DoesNotHideDefaultSelfService",
+        "Autofac.Specification.Test.Features.StartableTests.AutoActivate_RegisterInstanceActivationWorksWhenDefaultServiceOverloaded"
+      ],
+      "instance_id": "autofac__autofac-1451",
+      "missing_tests": [],
+      "passed_tests": 0,
+      "patch_bytes": 0,
+      "repo": "autofac/Autofac",
+      "sdk": "8.0.401",
+      "slug": "autofac",
+      "solution": "Autofac.sln",
+      "task_id": "autofac-1451"
+    },
+    "score": 0.0
+  },
+  "messagepack-2056": {
+    "elapsed_s": 27.5,
+    "metadata": {
+      "base_commit": "44f79c1f3e23ff16ecadc22e8c135c449a1890ae",
+      "dotnet_output_tail": "AspNetCoreMvcFormatter.Tests.csproj\".\n     7>Done Building Project \"/tmp/serilog_score_y7ztp0q_/repo/tests/MessagePack.AspNetCoreMvcFormatter.Tests/MessagePack.AspNetCoreMvcFormatter.Tests.csproj\" (VSTest target(s)).\n[xUnit.net 00:00:02.73]   Discovered:  MessagePack.Tests\n[xUnit.net 00:00:02.74]   Starting:    MessagePack.Tests\n[xUnit.net 00:00:02.76]   Finished:    MessagePack.Tests\nNo test matches the given testcase filter `FullyQualifiedName~GenerationTests.CustomFormatterForGenericWithConstraints` in /tmp/serilog_score_y7ztp0q_/repo/bin/MessagePack.Tests/Debug/net8.0/MessagePack.Tests.dll\nResults File: /tmp/serilog_score_y7ztp0q_/repo/test_results/_30ad5d36f1b4_2026-12-23_07_06_40.trx\n\n  14:7>Done executing task \"VSTestTask\".\n  14:7>Done building target \"_VSTestConsole\" in project \"MessagePack.Tests.csproj\".\n       Done executing task \"CallTarget\".\n       Task \"CallTarget\" skipped, due to false condition; ($(VsTestUseMSBuildOutput)) was evaluated as (False).\n  14:7>Done building target \"VSTest\" in project \"MessagePack.Tests.csproj\".\n  14:7>Done Building Project \"/tmp/serilog_score_y7ztp0q_/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj\" (VSTest target(s)).\n    14>Done executing task \"MSBuild\".\n    14>Done building target \"DispatchToInnerBuildsWithVSTestTarget\" in project \"MessagePack.Tests.csproj\".\n       Done executing task \"CallTarget\".\n    14>Done building target \"VSTest\" in project \"MessagePack.Tests.csproj\".\n    14>Done Building Project \"/tmp/serilog_score_y7ztp0q_/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj\" (VSTest target(s)).\n     1>Done executing task \"MSBuild\" -- FAILED.\n     1>Done building target \"VSTest\" in project \"MessagePack.sln\" -- FAILED.\n     1>Done Building Project \"/tmp/serilog_score_y7ztp0q_/repo/MessagePack.sln\" (VSTest target(s)) -- FAILED.\n\nBuild FAILED.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:20.86\n\n[xUnit.net 00:00:03.42]     GenerationTests.CustomFormatterForGenericWithConstraints [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 1,
+      "failed_tests": [
+        "GenerationTests.CustomFormatterForGenericWithConstraints"
+      ],
+      "instance_id": "messagepack-csharp__messagepack-csharp-2056",
+      "missing_tests": [],
+      "passed_tests": 0,
+      "patch_bytes": 0,
+      "repo": "MessagePack-CSharp/MessagePack-CSharp",
+      "sdk": "8.0.404",
+      "slug": "messagepack",
+      "solution": "MessagePack.sln",
+      "task_id": "messagepack-2056"
+    },
+    "score": 0.0
+  },
+  "messagepack-2057": {
+    "elapsed_s": 16.3,
+    "metadata": {
+      "base_commit": "44f79c1f3e23ff16ecadc22e8c135c449a1890ae",
+      "dotnet_output_tail": "sagePack.AspNetCoreMvcFormatter.Tests.csproj\" (VSTest target(s)).\n[xUnit.net 00:00:01.38]   Discovered:  MessagePack.Tests\n[xUnit.net 00:00:01.38]   Starting:    MessagePack.Tests\n[xUnit.net 00:00:01.39]   Finished:    MessagePack.Tests\nNo test matches the given testcase filter `FullyQualifiedName~MsgPack00xAnalyzerTests.AddAttributeToType_Nullable | FullyQualifiedName~MsgPack00xAnalyzerTests.AddAttributeToType_Generic` in /tmp/serilog_score_x_jui9jn/repo/bin/MessagePack.Tests/Debug/net8.0/MessagePack.Tests.dll\nResults File: /tmp/serilog_score_x_jui9jn/repo/test_results/_30ad5d36f1b4_2026-12-23_07_06_57[2].trx\n\n  10:7>Done executing task \"VSTestTask\".\n  10:7>Done building target \"_VSTestConsole\" in project \"MessagePack.Tests.csproj\".\n       Done executing task \"CallTarget\".\n       Task \"CallTarget\" skipped, due to false condition; ($(VsTestUseMSBuildOutput)) was evaluated as (False).\n  10:7>Done building target \"VSTest\" in project \"MessagePack.Tests.csproj\".\n  10:7>Done Building Project \"/tmp/serilog_score_x_jui9jn/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj\" (VSTest target(s)).\n    10>Done executing task \"MSBuild\".\n    10>Done building target \"DispatchToInnerBuildsWithVSTestTarget\" in project \"MessagePack.Tests.csproj\".\n       Done executing task \"CallTarget\".\n    10>Done building target \"VSTest\" in project \"MessagePack.Tests.csproj\".\n    10>Done Building Project \"/tmp/serilog_score_x_jui9jn/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj\" (VSTest target(s)).\n     1>Done executing task \"MSBuild\" -- FAILED.\n     1>Done building target \"VSTest\" in project \"MessagePack.sln\" -- FAILED.\n     1>Done Building Project \"/tmp/serilog_score_x_jui9jn/repo/MessagePack.sln\" (VSTest target(s)) -- FAILED.\n\nBuild FAILED.\n    0 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:11.80\n\n[xUnit.net 00:00:01.43]     MsgPack00xAnalyzerTests.AddAttributeToType_Generic [FAIL]\n[xUnit.net 00:00:01.56]     MsgPack00xAnalyzerTests.AddAttributeToType_Nullable [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 2,
+      "failed_tests": [
+        "MsgPack00xAnalyzerTests.AddAttributeToType_Nullable",
+        "MsgPack00xAnalyzerTests.AddAttributeToType_Generic"
+      ],
+      "instance_id": "messagepack-csharp__messagepack-csharp-2057",
+      "missing_tests": [],
+      "passed_tests": 0,
+      "patch_bytes": 0,
+      "repo": "MessagePack-CSharp/MessagePack-CSharp",
+      "sdk": "8.0.404",
+      "slug": "messagepack",
+      "solution": "MessagePack.sln",
+      "task_id": "messagepack-2057"
+    },
+    "score": 0.0
+  },
+  "moq-1079": {
+    "elapsed_s": 8.5,
+    "metadata": {
+      "base_commit": "53231362ec8e8d70af4fc63de2eacfa97cd9b6a3",
+      "dotnet_output_tail": ", TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\nSystem.IO.FileNotFoundException: Could not find 'mono' host. Make sure that 'mono' is installed on the machine and is available in PATH environment variable.\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Helpers.DotnetHostHelper.GetMonoPath() in /_/src/Microsoft.TestPlatform.CoreUtilities/Helpers/DotnetHostHelper.cs:line 93\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\n[xUnit.net 00:00:00.49]     Moq.Tests.StubExtensionsFixture.SetupProperty_retains_value_of_derived_read_write_property_that_overrides_only_getter [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 1,
+      "failed_tests": [
+        "Moq.Tests.StubExtensionsFixture.SetupProperty_retains_value_of_derived_read_write_property_that_overrides_only_getter"
+      ],
+      "instance_id": "devlooped__moq-1079",
+      "missing_tests": [],
+      "passed_tests": 0,
+      "patch_bytes": 0,
+      "repo": "devlooped/moq",
+      "sdk": "6.0.300",
+      "slug": "moq",
+      "solution": "Moq.sln",
+      "task_id": "moq-1079"
+    },
+    "score": 0.0
+  },
+  "moq-1081": {
+    "elapsed_s": 12.5,
+    "metadata": {
+      "base_commit": "5077cec3ff2a493fe8713541dd925f751bffdb2e",
+      "dotnet_output_tail": "able`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\nSystem.IO.FileNotFoundException: Could not find 'mono' host. Make sure that 'mono' is installed on the machine and is available in PATH environment variable.\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Helpers.DotnetHostHelper.GetMonoPath() in /_/src/Microsoft.TestPlatform.CoreUtilities/Helpers/DotnetHostHelper.cs:line 93\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\n[xUnit.net 00:00:00.94]     Moq.Tests.Regressions.IssueReportsFixture+Issue1054.String_constant [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 2,
+      "failed_tests": [
+        "Moq.Tests.Regressions.IssueReportsFixture+Issue1054.String_constant"
+      ],
+      "instance_id": "devlooped__moq-1081",
+      "missing_tests": [],
+      "passed_tests": 1,
+      "patch_bytes": 0,
+      "repo": "devlooped/moq",
+      "sdk": "6.0.300",
+      "slug": "moq",
+      "solution": "Moq.sln",
+      "task_id": "moq-1081"
+    },
+    "score": 0.0
+  },
+  "polly-2068": {
+    "elapsed_s": 41.2,
+    "metadata": {
+      "base_commit": "ef8459480e003e5eb97be8f05218cfdafde9e28a",
+      "dotnet_output_tail": "e_itd7gbh9/repo/test/Polly.Core.Tests/Polly.Core.Tests.csproj::TargetFramework=net8.0]\n         /tmp/serilog_score_itd7gbh9/repo/test/Polly.Core.Tests/ResiliencePipelineBuilderTests.cs(138,34): error CS1662: Cannot convert lambda expression to intended delegate type because some of the return types in the block are not implicitly convertible to the delegate return type [/tmp/serilog_score_itd7gbh9/repo/test/Polly.Core.Tests/Polly.Core.Tests.csproj::TargetFramework=net8.0]\n\n\n       \"/tmp/serilog_score_itd7gbh9/repo/Polly.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_itd7gbh9/repo/test/Polly.Specs/Polly.Specs.csproj\" (VSTest target) (15) ->\n       (GenerateCoverageResult target) -> \n         /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error : The minimum line coverage is below the specified 75 [/tmp/serilog_score_itd7gbh9/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error : The minimum branch coverage is below the specified 60 [/tmp/serilog_score_itd7gbh9/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error : The minimum method coverage is below the specified 70 [/tmp/serilog_score_itd7gbh9/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error :  [/tmp/serilog_score_itd7gbh9/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.1/build/coverlet.msbuild.targets(72,5): error :    at Coverlet.MSbuild.Tasks.CoverageResultTask.Execute() in /_/src/coverlet.msbuild.tasks/CoverageResultTask.cs:line 251 [/tmp/serilog_score_itd7gbh9/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n\n    0 Warning(s)\n    10 Error(s)\n\nTime Elapsed 00:00:36.17\n\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 5,
+      "failed_tests": [],
+      "instance_id": "polly-2068",
+      "missing_tests": [
+        "Polly.Core.Tests.GenericResiliencePipelineBuilderTests.AddStrategy_ExplicitInstance_Ok",
+        "Polly.Core.Tests.GenericResiliencePipelineBuilderTests.AddGenericStrategy_Ok",
+        "Polly.Core.Tests.GenericResiliencePipelineBuilderTests.Ctor_EnsureDefaults",
+        "Polly.Core.Tests.GenericResiliencePipelineBuilderTests.Properties_GetSet_Ok",
+        "Polly.Core.Tests.GenericResiliencePipelineBuilderTests.Build_Ok"
+      ],
+      "passed_tests": 0,
+      "patch_bytes": 0,
+      "repo": "App-vNext/Polly",
+      "sdk": "8.0.404",
+      "slug": "polly",
+      "solution": "Polly.sln",
+      "task_id": "polly-2068"
+    },
+    "score": 0.0
+  },
+  "polly-2164": {
+    "elapsed_s": 50.8,
+    "metadata": {
+      "base_commit": "5d81f99ef5f523032c17b6b59b32d575ec9dfb06",
+      "dotnet_output_tail": "/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error : The minimum line coverage is below the specified 75 [/tmp/serilog_score_onnzbjc7/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error : The minimum branch coverage is below the specified 60 [/tmp/serilog_score_onnzbjc7/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error : The minimum method coverage is below the specified 70 [/tmp/serilog_score_onnzbjc7/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error :  [/tmp/serilog_score_onnzbjc7/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n       /opt/nuget/packages/coverlet.msbuild/6.0.2/build/coverlet.msbuild.targets(72,5): error :    at Coverlet.MSbuild.Tasks.CoverageResultTask.Execute() in /_/src/coverlet.msbuild.tasks/CoverageResultTask.cs:line 251 [/tmp/serilog_score_onnzbjc7/repo/test/Polly.Specs/Polly.Specs.csproj::TargetFramework=net8.0]\n\n    0 Warning(s)\n    4 Error(s)\n\nTime Elapsed 00:00:46.77\n\n[xUnit.net 00:00:00.46]     Polly.Core.Tests.Retry.RetryHelperTests.GetRetryDelay_Exponential_Is_Positive_When_No_Maximum_Delay(attempt: 1025) [FAIL]\n[xUnit.net 00:00:00.47]     Polly.Core.Tests.Issues.IssuesTests.InfiniteRetry_Delay_Does_Not_Overflow_2163 [FAIL]\n[xUnit.net 00:00:00.48]     Polly.Core.Tests.Retry.RetryHelperTests.GetRetryDelay_Exponential_Is_Positive_When_No_Maximum_Delay(attempt: 1024) [FAIL]\n[xUnit.net 00:00:00.53]     Polly.Core.Tests.Retry.RetryHelperTests.GetRetryDelay_Exponential_Does_Not_Exceed_MaxDelay(attempt: 1025) [FAIL]\n[xUnit.net 00:00:00.53]     Polly.Core.Tests.Retry.RetryHelperTests.GetRetryDelay_Exponential_Does_Not_Exceed_MaxDelay(attempt: 1024) [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 4,
+      "failed_tests": [
+        "Polly.Core.Tests.Issues.IssuesTests.InfiniteRetry_Delay_Does_Not_Overflow_2163",
+        "Polly.Core.Tests.Retry.RetryHelperTests.GetRetryDelay_Exponential_Is_Positive_When_No_Maximum_Delay",
+        "Polly.Core.Tests.Retry.RetryHelperTests.GetRetryDelay_Exponential_Does_Not_Exceed_MaxDelay"
+      ],
+      "instance_id": "polly-2164",
+      "missing_tests": [],
+      "passed_tests": 1,
+      "patch_bytes": 0,
+      "repo": "App-vNext/Polly",
+      "sdk": "8.0.404",
+      "slug": "polly",
+      "solution": "Polly.sln",
+      "task_id": "polly-2164"
+    },
+    "score": 0.0
+  },
+  "restsharp-2021": {
+    "elapsed_s": 17.3,
+    "metadata": {
+      "base_commit": "620a5576525ac9eab70bcc00337a15aa2750716c",
+      "dotnet_output_tail": "embly reference?) [/tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/Request/RestRequest.cs(28,19): error CS0246: The type or namespace name 'HttpResponseMessage' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestClient.cs(159,9): error CS0246: The type or namespace name 'HttpClient' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestClient.cs(187,9): error CS0246: The type or namespace name 'HttpClient' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestClient.cs(203,9): error CS0246: The type or namespace name 'HttpMessageHandler' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n         /tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestClient.Async.cs(142,9): error CS0246: The type or namespace name 'HttpResponseMessage' could not be found (are you missing a using directive or an assembly reference?) [/tmp/serilog_score_v0e9c1xp/repo/src/RestSharp/RestSharp.csproj::TargetFramework=net471]\n\n    87 Warning(s)\n    29 Error(s)\n\nTime Elapsed 00:00:12.27\n\n[xUnit.net 00:00:01.47]     RestSharp.Tests.Integrated.PostTests.Should_post_both_default_and_request_parameters [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:01.30]     RestSharp.Tests.Integrated.PostTests.Should_post_both_default_and_request_parameters [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 4,
+      "failed_tests": [
+        "RestSharp.Tests.Integrated.PostTests.Should_post_both_default_and_request_parameters"
+      ],
+      "instance_id": "restsharp__restsharp-2021",
+      "missing_tests": [],
+      "passed_tests": 3,
+      "patch_bytes": 0,
+      "repo": "restsharp/RestSharp",
+      "sdk": "7.0.100",
+      "slug": "restsharp",
+      "solution": "RestSharp.sln",
+      "task_id": "restsharp-2021"
+    },
+    "score": 0.0
+  },
+  "restsharp-2241": {
+    "elapsed_s": 23.6,
+    "metadata": {
+      "base_commit": "dd52ff6cd18cce2a74475f97374d431280ac10cf",
+      "dotnet_output_tail": "Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Helpers.DotnetHostHelper.GetMonoPath() in /_/src/Microsoft.TestPlatform.CoreUtilities/Helpers/DotnetHostHelper.cs:line 93\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Hosting.DefaultTestHostManager.GetTestHostProcessStartInfo(IEnumerable`1 sources, IDictionary`2 environmentVariables, TestRunnerConnectionInfo connectionInfo) in /_/src/Microsoft.TestPlatform.TestHostProvider/Hosting/DefaultTestHostManager.cs:line 218\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyOperationManager.SetupChannel(IEnumerable`1 sources, String runSettings) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyOperationManager.cs:line 226\n   at Microsoft.VisualStudio.TestPlatform.CrossPlatEngine.Client.ProxyExecutionManager.InitializeTestRun(TestRunCriteria testRunCriteria, IInternalTestRunEventsHandler eventHandler) in /_/src/Microsoft.TestPlatform.CrossPlatEngine/Client/ProxyExecutionManager.cs:line 182\nTest Run Aborted.\n[xUnit.net 00:00:00.46]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_empty_header_name [FAIL]\n[xUnit.net 00:00:00.69]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_null_header_value [FAIL]\n[xUnit.net 00:00:00.69]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_null_header_name [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.21]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_empty_header_name [FAIL]\n[xUnit.net 00:00:00.29]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_null_header_value [FAIL]\n[xUnit.net 00:00:00.29]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_null_header_name [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.23]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_empty_header_name [FAIL]\n[xUnit.net 00:00:00.30]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_null_header_value [FAIL]\n[xUnit.net 00:00:00.30]     RestSharp.Tests.RequestHeaderTests.Should_not_allow_null_header_name [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 9,
+      "failed_tests": [
+        "RestSharp.Tests.RequestHeaderTests.Should_not_allow_null_header_value",
+        "RestSharp.Tests.RequestHeaderTests.Should_not_allow_null_header_name",
+        "RestSharp.Tests.RequestHeaderTests.Should_not_allow_empty_header_name"
+      ],
+      "instance_id": "restsharp__restsharp-2241",
+      "missing_tests": [],
+      "passed_tests": 6,
+      "patch_bytes": 0,
+      "repo": "restsharp/RestSharp",
+      "sdk": "8.0.404",
+      "slug": "restsharp",
+      "solution": "RestSharp.sln",
+      "task_id": "restsharp-2241"
+    },
+    "score": 0.0
+  },
+  "spectreconsole-1531": {
+    "elapsed_s": 23.1,
+    "metadata": {
+      "base_commit": "c5e11626b521c47c45339d90ae7dcebc736a3224",
+      "dotnet_output_tail": "(4:5) ->\n       (InitializeSourceControlInformationFromSourceControlManager target) -> \n         /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_sca_oeyd/repo' has no remote. [/tmp/serilog_score_sca_oeyd/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj::TargetFramework=netstandard2.0]\n\n\n       \"/tmp/serilog_score_sca_oeyd/repo/src/Spectre.Console.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_sca_oeyd/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj\" (VSTest target) (4) ->\n       \"/tmp/serilog_score_sca_oeyd/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj\" (Build target) (4:5) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_sca_oeyd/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj::TargetFramework=netstandard2.0]\n\n    36 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:17.37\n\n[xUnit.net 00:00:00.37]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Version.Should_Not_Display_Version_If_Not_Specified [FAIL]\n[xUnit.net 00:00:00.49]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Not_Include_Application_Version_If_Not_Set [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.47]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Version.Should_Not_Display_Version_If_Not_Specified [FAIL]\n[xUnit.net 00:00:00.57]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Not_Include_Application_Version_If_Not_Set [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.31]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Version.Should_Not_Display_Version_If_Not_Specified [FAIL]\n[xUnit.net 00:00:00.38]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Not_Include_Application_Version_If_Not_Set [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 3,
+      "failed_tests": [
+        "Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Not_Include_Application_Version_If_Not_Set",
+        "Spectre.Console.Tests.Unit.Cli.CommandAppTests+Version.Should_Not_Display_Version_If_Not_Specified"
+      ],
+      "instance_id": "spectreconsole__spectre-console-1531",
+      "missing_tests": [],
+      "passed_tests": 1,
+      "patch_bytes": 0,
+      "repo": "spectreconsole/spectre.console",
+      "sdk": "8.0.204",
+      "slug": "spectreconsole",
+      "solution": "src/Spectre.Console.sln",
+      "task_id": "spectreconsole-1531"
+    },
+    "score": 0.0
+  },
+  "spectreconsole-1552": {
+    "elapsed_s": 13.6,
+    "metadata": {
+      "base_commit": "0e2ed511a5cfa303ba99c97ebb3f36c50cfa526f",
+      "dotnet_output_tail": "(Build target) (5:4) ->\n       (InitializeSourceControlInformationFromSourceControlManager target) -> \n         /opt/nuget/packages/microsoft.build.tasks.git/8.0.0/build/Microsoft.Build.Tasks.Git.targets(25,5): warning : Repository '/tmp/serilog_score_8d2i2r3u/repo' has no remote. [/tmp/serilog_score_8d2i2r3u/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj::TargetFramework=netstandard2.0]\n\n\n       \"/tmp/serilog_score_8d2i2r3u/repo/src/Spectre.Console.sln\" (VSTest target) (1) ->\n       \"/tmp/serilog_score_8d2i2r3u/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj\" (VSTest target) (5) ->\n       \"/tmp/serilog_score_8d2i2r3u/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj\" (Build target) (5:4) ->\n       (_GenerateSourceLinkFile target) -> \n         /opt/nuget/packages/microsoft.sourcelink.common/8.0.0/build/Microsoft.SourceLink.Common.targets(53,5): warning : Source control information is not available - the generated source link is empty. [/tmp/serilog_score_8d2i2r3u/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj::TargetFramework=netstandard2.0]\n\n    36 Warning(s)\n    0 Error(s)\n\nTime Elapsed 00:00:09.06\n\n[xUnit.net 00:00:00.26]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Output_Root_Command_Correctly_QuestionMark [FAIL]\n[xUnit.net 00:00:00.27]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Output_Root_Correctly_QuestionMark [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.32]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Output_Root_Command_Correctly_QuestionMark [FAIL]\n[xUnit.net 00:00:00.32]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Output_Root_Correctly_QuestionMark [FAIL]\nTest Run Failed.\n[xUnit.net 00:00:00.35]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Output_Root_Command_Correctly_QuestionMark [FAIL]\n[xUnit.net 00:00:00.36]     Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Output_Root_Correctly_QuestionMark [FAIL]\nTest Run Failed.\n",
+      "dotnet_returncode": 1,
+      "expected_tests": 2,
+      "failed_tests": [
+        "Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Output_Root_Correctly_QuestionMark",
+        "Spectre.Console.Tests.Unit.Cli.CommandAppTests+Help.Should_Output_Root_Command_Correctly_QuestionMark"
+      ],
+      "instance_id": "spectreconsole__spectre-console-1552",
+      "missing_tests": [],
+      "passed_tests": 0,
+      "patch_bytes": 0,
+      "repo": "spectreconsole/spectre.console",
+      "sdk": "8.0.204",
+      "slug": "spectreconsole",
+      "solution": "src/Spectre.Console.sln",
+      "task_id": "spectreconsole-1552"
+    },
+    "score": 0.0
+  }
+}

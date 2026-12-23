@@ -1,0 +1,50 @@
+[
+    {
+        "task_id": "autofac-1428",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "autofac-1451",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2056",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "messagepack-2057",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "moq-1079",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "moq-1081",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-2068",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "polly-2164",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "restsharp-2021",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "restsharp-2241",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1531",
+        "max_score": 1.0
+    },
+    {
+        "task_id": "spectreconsole-1552",
+        "max_score": 1.0
+    }
+]

@@ -1,0 +1,239 @@
+{
+  "allowlist": {
+    "judge": [
+      "base_commit",
+      "test_patch",
+      "FAIL_TO_PASS",
+      "PASS_TO_PASS"
+    ],
+    "student": [
+      "problem_statement"
+    ]
+  },
+  "extra_packages": [
+    {
+      "id": "System.Text.Json",
+      "version": "8.0.4"
+    },
+    {
+      "id": "WireMock.Net",
+      "version": "1.5.60"
+    },
+    {
+      "id": "JetBrains.Annotations",
+      "version": "2024.2.0"
+    },
+    {
+      "id": "Microsoft.NET.Test.Sdk",
+      "version": "17.10.0"
+    },
+    {
+      "id": "Polly",
+      "version": "8.4.1"
+    },
+    {
+      "id": "xunit.runner.visualstudio",
+      "version": "2.8.2"
+    },
+    {
+      "id": "xunit",
+      "version": "2.9.0"
+    },
+    {
+      "id": "Microsoft.NETCore.App.Ref",
+      "version": "8.0.0"
+    }
+  ],
+  "schema_version": 1,
+  "snapshot_format": "github-codeload-tar.gz",
+  "snapshots": {
+    "autofac-07cac9047f4059de2d72834042c9649cbd228085": {
+      "sha256": "b8f1466c413a5cbef5a80d4887711af077d3d36bd439a459d86f61399f2b79a6",
+      "size": 351542,
+      "url": "https://codeload.github.com/autofac/Autofac/tar.gz/07cac9047f4059de2d72834042c9649cbd228085"
+    },
+    "autofac-b222d0f635442dde23e219f14b2132932b028e81": {
+      "sha256": "9db325940cdd66f29c633466ea07495f791834dc62d6ca92f71f16f785c9aa57",
+      "size": 351013,
+      "url": "https://codeload.github.com/autofac/Autofac/tar.gz/b222d0f635442dde23e219f14b2132932b028e81"
+    },
+    "messagepack-44f79c1f3e23ff16ecadc22e8c135c449a1890ae": {
+      "sha256": "cf4b76fd65addd298135e9edd933e67e1648556fdf788be013ef8e891d595394",
+      "size": 1035266,
+      "url": "https://codeload.github.com/MessagePack-CSharp/MessagePack-CSharp/tar.gz/44f79c1f3e23ff16ecadc22e8c135c449a1890ae"
+    },
+    "moq-5077cec3ff2a493fe8713541dd925f751bffdb2e": {
+      "sha256": "2d4c3c4d7c71d59fa77bdac3d056c2bb91c3933818790ca10443879fd04f8d5e",
+      "size": 288183,
+      "url": "https://codeload.github.com/devlooped/moq/tar.gz/5077cec3ff2a493fe8713541dd925f751bffdb2e"
+    },
+    "moq-53231362ec8e8d70af4fc63de2eacfa97cd9b6a3": {
+      "sha256": "1ad1368fbd957d5b8241c05fae45b40a1238669bf3fac91f111018832beb3e49",
+      "size": 280610,
+      "url": "https://codeload.github.com/devlooped/moq/tar.gz/53231362ec8e8d70af4fc63de2eacfa97cd9b6a3"
+    },
+    "polly-5d81f99ef5f523032c17b6b59b32d575ec9dfb06": {
+      "sha256": "ccf59b5914c7cfd49258622b512683fff50e345f11834219ff49ac801a22e151",
+      "size": 3448006,
+      "url": "https://codeload.github.com/App-vNext/Polly/tar.gz/5d81f99ef5f523032c17b6b59b32d575ec9dfb06"
+    },
+    "polly-ef8459480e003e5eb97be8f05218cfdafde9e28a": {
+      "sha256": "938af695ddebf9e74d3e0ff344a769107e2f465bb8478d8daae476c216461714",
+      "size": 3434181,
+      "url": "https://codeload.github.com/App-vNext/Polly/tar.gz/ef8459480e003e5eb97be8f05218cfdafde9e28a"
+    },
+    "restsharp-620a5576525ac9eab70bcc00337a15aa2750716c": {
+      "sha256": "309b73f8ae872993159d2375205d633e85c47b16285c011dbe287a60f1dbc121",
+      "size": 2240900,
+      "url": "https://codeload.github.com/restsharp/RestSharp/tar.gz/620a5576525ac9eab70bcc00337a15aa2750716c"
+    },
+    "restsharp-dd52ff6cd18cce2a74475f97374d431280ac10cf": {
+      "sha256": "94187cdb4e041a36c0070638b8685a02aac1648fac48caccfa9530617c6a42f6",
+      "size": 2057654,
+      "url": "https://codeload.github.com/restsharp/RestSharp/tar.gz/dd52ff6cd18cce2a74475f97374d431280ac10cf"
+    },
+    "spectreconsole-0e2ed511a5cfa303ba99c97ebb3f36c50cfa526f": {
+      "sha256": "bcf2f8a4fd278f1eec8634bae5fe37774f597daa61899c4cd3d4a75d370f4b12",
+      "size": 5137544,
+      "url": "https://codeload.github.com/spectreconsole/spectre.console/tar.gz/0e2ed511a5cfa303ba99c97ebb3f36c50cfa526f"
+    },
+    "spectreconsole-c5e11626b521c47c45339d90ae7dcebc736a3224": {
+      "sha256": "994e000cf775b058b361239511374eee65f2596e284ad49062ebec5d0ad2abee",
+      "size": 5137361,
+      "url": "https://codeload.github.com/spectreconsole/spectre.console/tar.gz/c5e11626b521c47c45339d90ae7dcebc736a3224"
+    }
+  },
+  "suite": "swe_sharp",
+  "tasks": [
+    {
+      "base_commit": "b222d0f635442dde23e219f14b2132932b028e81",
+      "instance_id": "autofac__autofac-1428",
+      "repo": "autofac/Autofac",
+      "sdk": "8.0.401",
+      "slug": "autofac",
+      "solution": "Autofac.sln",
+      "task_id": "autofac-1428",
+      "test_args": []
+    },
+    {
+      "base_commit": "07cac9047f4059de2d72834042c9649cbd228085",
+      "instance_id": "autofac__autofac-1451",
+      "repo": "autofac/Autofac",
+      "sdk": "8.0.401",
+      "slug": "autofac",
+      "solution": "Autofac.sln",
+      "task_id": "autofac-1451",
+      "test_args": []
+    },
+    {
+      "base_commit": "44f79c1f3e23ff16ecadc22e8c135c449a1890ae",
+      "instance_id": "messagepack-csharp__messagepack-csharp-2056",
+      "repo": "MessagePack-CSharp/MessagePack-CSharp",
+      "sdk": "8.0.404",
+      "slug": "messagepack",
+      "solution": "MessagePack.sln",
+      "task_id": "messagepack-2056",
+      "test_args": [
+        "-p:TreatWarningsAsErrors=false",
+        "-p:WarningsNotAsErrors=NU1902"
+      ]
+    },
+    {
+      "base_commit": "44f79c1f3e23ff16ecadc22e8c135c449a1890ae",
+      "instance_id": "messagepack-csharp__messagepack-csharp-2057",
+      "repo": "MessagePack-CSharp/MessagePack-CSharp",
+      "sdk": "8.0.404",
+      "slug": "messagepack",
+      "solution": "MessagePack.sln",
+      "task_id": "messagepack-2057",
+      "test_args": [
+        "-p:TreatWarningsAsErrors=false",
+        "-p:WarningsNotAsErrors=NU1902"
+      ]
+    },
+    {
+      "base_commit": "53231362ec8e8d70af4fc63de2eacfa97cd9b6a3",
+      "instance_id": "devlooped__moq-1079",
+      "repo": "devlooped/moq",
+      "sdk": "6.0.300",
+      "slug": "moq",
+      "solution": "Moq.sln",
+      "task_id": "moq-1079",
+      "test_args": []
+    },
+    {
+      "base_commit": "5077cec3ff2a493fe8713541dd925f751bffdb2e",
+      "instance_id": "devlooped__moq-1081",
+      "repo": "devlooped/moq",
+      "sdk": "6.0.300",
+      "slug": "moq",
+      "solution": "Moq.sln",
+      "task_id": "moq-1081",
+      "test_args": []
+    },
+    {
+      "base_commit": "ef8459480e003e5eb97be8f05218cfdafde9e28a",
+      "instance_id": "polly-2068",
+      "repo": "App-vNext/Polly",
+      "sdk": "8.0.404",
+      "slug": "polly",
+      "solution": "Polly.sln",
+      "task_id": "polly-2068",
+      "test_args": [
+        "--framework=net8.0"
+      ]
+    },
+    {
+      "base_commit": "5d81f99ef5f523032c17b6b59b32d575ec9dfb06",
+      "instance_id": "polly-2164",
+      "repo": "App-vNext/Polly",
+      "sdk": "8.0.404",
+      "slug": "polly",
+      "solution": "Polly.sln",
+      "task_id": "polly-2164",
+      "test_args": [
+        "--framework=net8.0"
+      ]
+    },
+    {
+      "base_commit": "620a5576525ac9eab70bcc00337a15aa2750716c",
+      "instance_id": "restsharp__restsharp-2021",
+      "repo": "restsharp/RestSharp",
+      "sdk": "7.0.100",
+      "slug": "restsharp",
+      "solution": "RestSharp.sln",
+      "task_id": "restsharp-2021",
+      "test_args": []
+    },
+    {
+      "base_commit": "dd52ff6cd18cce2a74475f97374d431280ac10cf",
+      "instance_id": "restsharp__restsharp-2241",
+      "repo": "restsharp/RestSharp",
+      "sdk": "8.0.404",
+      "slug": "restsharp",
+      "solution": "RestSharp.sln",
+      "task_id": "restsharp-2241",
+      "test_args": []
+    },
+    {
+      "base_commit": "c5e11626b521c47c45339d90ae7dcebc736a3224",
+      "instance_id": "spectreconsole__spectre-console-1531",
+      "repo": "spectreconsole/spectre.console",
+      "sdk": "8.0.204",
+      "slug": "spectreconsole",
+      "solution": "src/Spectre.Console.sln",
+      "task_id": "spectreconsole-1531",
+      "test_args": []
+    },
+    {
+      "base_commit": "0e2ed511a5cfa303ba99c97ebb3f36c50cfa526f",
+      "instance_id": "spectreconsole__spectre-console-1552",
+      "repo": "spectreconsole/spectre.console",
+      "sdk": "8.0.204",
+      "slug": "spectreconsole",
+      "solution": "src/Spectre.Console.sln",
+      "task_id": "spectreconsole-1552",
+      "test_args": []
+    }
+  ]
+}

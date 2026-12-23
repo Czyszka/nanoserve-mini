@@ -1,13 +1,14 @@
 # Krok 0 + porównania — Qwen4 w harnessie C# (bez Avalonii)
 
-**Status:** draft (2026-12-22) — Cz. 0–4 wykonane: Qwen4 w LiteLLM
-(`qwen4-35b-a3b`, DP4×TP1 na GPU 4–7, Python frontend), smoke Karotte
-`serilog-2116` = 1.0; runner `run_eval_matrix.py` z `--parallel` i
-transkryptami per przebieg. **Baseline 1 powtórzenie na 12 serilog**
-(`results/raw/2026-12-22_qwen4_csharp_eval/`): DeepSeek 9/12 (75%, avg 112 s),
-Qwen4 6/12 (50%, avg 513 s, 4× więcej tokenów). Inkling zatrzymany.
-Następny krok: decyzja o 5 powtórzeniach / rozszerzeniu na 6 repo (bez
-Avalonii) i strojeniu harnessu.
+**Status:** draft (2026-12-22; rozszerzenie 2026-12-23) — Cz. 0–4 wykonane
+(Qwen4 w LiteLLM DP4×TP1, smoke `serilog-2116` = 1.0; baseline 12 serilog ×1:
+DeepSeek 9/12, Qwen4 6/12; runner z `--parallel` i transkryptami per przebieg).
+**Rozszerzenie C# na 6 repo (bez Avalonii) wykonane**:
+`results/raw/2026-12-22_swe_sharp_6repo/` — 12 zadań w Karotte (razem 24),
+gold **12/12 = 1.0**, pusty **12/12 = 0.0**, offline; obraz 11,5 GB
+(7 SDK, runtime 3.1/6/7/8, cache 4,7 GB). Inkling zatrzymany.
+Następny krok: baseline na 24 zadaniach / powtórzenia (5×) i strojenie
+harnessu pod Qwen4.
 **Kontekst:** #52, główny cel = harness C# (SWE-Sharp-Bench) z Qwen4; plan
 nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (kroki 0–3);
 pilot `serilog` w Karotte zamknięty (§2f, plan

@@ -1,0 +1,595 @@
+Building container image with command: 'docker build --file Containerfile --tag karotte .'
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Containerfile
+#1 transferring dockerfile: 15.14kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/amazonlinux:2023.8.20250818.0
+#2 DONE 0.6s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 224B done
+#3 DONE 0.0s
+
+#4 [stage-0  1/37] FROM docker.io/library/amazonlinux:2023.8.20250818.0@sha256:f5077958231a41decbd60c59c48cdb30519b77fdd326e829893470e3a8aa2e55
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 23.90MB 0.3s done
+#5 DONE 0.3s
+
+#6 [stage-0  5/37] RUN set -eu; mkdir -p /usr/share/dotnet /opt/nuget/packages;   for spec in     "Runtime 6.0.36 afb6018fcabec468ccd7ae2f1131d8c9de7f4de7645b8f0c223efbbdbfdc515fb0642a399ebfe372c02044416c4cae463c9c802cd156b9da4181efff0e33ee94"     "Runtime 7.0.20 87855297338555a7b577d7e314e5dbf2c2350f8c867a489cd1e535634bad5c123a1871464d37fc9421837ff5d426c2eadecbe0f60bbf3fd32bc2461f47790a40"     "Sdk 6.0.300 52d720e90cfb889a92d605d64e6d0e90b96209e1bd7eab00dab1d567017d7a5a4ff4adbc55aff4cffcea4b1bf92bb8d351859d00d8eb65059eec5e449886c938"     "Sdk 7.0.100 0a2e74486357a3ee16abb551ecd828836f90d8744d6e2b6b83556395c872090d9e5166f92a8d050331333d07d112c4b27e87100ba1af86cac8a37f1aee953078"     "Sdk 7.0.102 7667aae20a9e50d31d1fc004cdc5cb033d2682d3aa793dde28fa2869de5ac9114e8215a87447eb734e87073cfe9496c1c9b940133567f12b3a7dea31a813967f"     "Sdk 8.0.100 13905ea20191e70baeba50b0e9bbe5f752a7c34587878ee104744f9fb453bfe439994d38969722bdae7f60ee047d75dda8636f3ab62659450e9cd4024f38b2a5"     "Sdk 8.0.204 b45d3e3bc039d50764bfbe393b26cc929d93b22d69da74af6d35d4038ebcbc2f8410b047cdd0425c954d245e2594755c9f293c09f1ded3c97d33aebfaf878b5f"     "Sdk 8.0.401 4d2180e82c963318863476cf61c035bd3d82165e7b70751ba231225b5575df24d30c0789d5748c3a379e1e6896b57e59286218cacd440ffb0075c9355094fd8c"     "Sdk 8.0.404 2f166f7f3bd508154d72d1783ffac6e0e3c92023ccc2c6de49d22b411fc8b9e6dd03e7576acc1bb5870a6951181129ba77f3bf94bb45fe9c70105b1b896b9bb9"; do       kind=$(printf '%s' "$spec" | cut -d' ' -f1);       ver=$(printf '%s' "$spec" | cut -d' ' -f2);       sha=$(printf '%s' "$spec" | cut -d' ' -f3);       lower=$(printf '%s' "$kind" | tr 'A-Z' 'a-z');       file="dotnet-${lower}-${ver}-linux-x64.tar.gz";       url="https://builds.dotnet.microsoft.com/dotnet/${kind}/${ver}/${file}";       curl -fsSL -o "/tmp/${file}" "$url";       printf '%s  %s\n' "$sha" "/tmp/${file}" | sha512sum -c -;       tar -xzf "/tmp/${file}" -C /usr/share/dotnet;       rm -f "/tmp/${file}";   done;   chown -R root:root /usr/share/dotnet;   chmod -R go-w /usr/share/dotnet;   ln -sf /usr/share/dotnet/dotnet /usr/bin/dotnet;   dotnet --list-sdks; dotnet --list-runtimes
+#6 CACHED
+
+#7 [stage-0  9/37] COPY scripts/clear_execstack.py /tmp/clear_execstack.py
+#7 CACHED
+
+#8 [stage-0  7/37] RUN mkdir -p /workdir && chmod 1777 /workdir
+#8 CACHED
+
+#9 [stage-0 13/37] WORKDIR /root
+#9 CACHED
+
+#10 [stage-0  4/37] RUN uv python install --no-bin 3.12.11   && chmod 0644 /opt/uv/python/.lock   && uv run --python=3.12.11 /tmp/clear_execstack.py   /opt/uv/python/cpython-3.12.11-*/bin/python3   && chmod 0555 $(readlink -f /opt/uv/python/cpython-3.12.11-*/bin/python3)   && rm -rf /root/.cache/uv /tmp/uv-*.lock /tmp/clear_execstack.py
+#10 CACHED
+
+#11 [stage-0  2/37] RUN   dnf update -y &&   dnf install -y   shadow-utils   findutils   which   iptables   iptables-legacy   procps-ng   util-linux   diffutils   time   jq   strace   tree   binutils   e2fsprogs   git   libicu   && alternatives --set iptables /usr/sbin/iptables-nft   && (alternatives --set ip6tables /usr/sbin/ip6tables-nft 2>/dev/null; ln -sf iptables-nft /usr/sbin/ip6tables)     && dnf install -y curl-minimal tar gzip   && curl -LsSf https://astral.sh/uv/0.11.32/install.sh | sh   && chown -R root:root /opt/uv     && dnf clean all   && rm -rf /tmp/* /var/tmp/*
+#11 CACHED
+
+#12 [stage-0  8/37] COPY venvs/ /tmp/venvs/
+#12 CACHED
+
+#13 [stage-0  3/37] COPY scripts/clear_execstack.py /tmp/clear_execstack.py
+#13 CACHED
+
+#14 [stage-0 11/37] WORKDIR /workdir
+#14 CACHED
+
+#15 [stage-0 12/37] COPY --chown=student student_data/ /workdir/data/
+#15 CACHED
+
+#16 [stage-0 10/37] RUN --mount=type=secret,id=uv_env   if [ -f /run/secrets/uv_env ]; then set -a; . /run/secrets/uv_env; set +a; fi &&   uv run --python=3.12.11 /tmp/venvs/build_venvs.py /tmp/venvs/     && uv run --python=3.12.11 /tmp/clear_execstack.py   /opt/uv/python/cpython-*/bin/python3   && chmod 0555 $(readlink -f /opt/uv/python/cpython-*/bin/python3)     && rm -f /tmp/clear_execstack.py   && rm -rf /tmp/venvs/ /root/.cache/uv /tmp/uv-*.lock /root/.local/share/uv/credentials
+#16 CACHED
+
+#17 [stage-0  6/37] RUN groupadd -g 1000 student &&   sed -i 's/^CREATE_MAIL_SPOOL=.*/CREATE_MAIL_SPOOL=no/' /etc/default/useradd &&   useradd -M -d /workdir -u 1000 -g 1000 student &&   gpasswd -d student root 2>/dev/null || true &&   sed -i '/^student:/d' /etc/subuid /etc/subgid
+#17 CACHED
+
+#18 [stage-0 14/37] RUN mkdir /root_data && chmod 0700 /root_data &&   mkdir /intermediate_data && chmod 700 /intermediate_data
+#18 CACHED
+
+#19 [stage-0 15/37] COPY --chown=root root_data/ /root_data/
+#19 DONE 0.1s
+
+#20 [stage-0 16/37] RUN set -eu;   export NUGET_PACKAGES=/opt/nuget/packages DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1;   for snap in /root_data/serilog/snapshots/*.tar.gz; do     work=$(mktemp -d);     tar -xzf "$snap" -C "$work" --strip-components=1;     (cd "$work" && dotnet restore Serilog.sln -p:NuGetAudit=false --verbosity minimal);     rm -rf "$work";   done;   chown -R root:root /opt/nuget;   chmod -R a+rX /opt/nuget;   rm -rf /tmp/* /root/.nuget /root/.dotnet /root/.local/share/NuGet
+#20 1.588   Determining projects to restore...
+#20 5.183   Restored /tmp/tmp.b6NVUzUhND/src/Serilog/Serilog.csproj (in 2.37 sec).
+#20 5.877   Restored /tmp/tmp.b6NVUzUhND/test/TestDummies/TestDummies.csproj (in 3.08 sec).
+#20 5.893   Restored /tmp/tmp.b6NVUzUhND/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 3.08 sec).
+#20 5.894   Restored /tmp/tmp.b6NVUzUhND/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 3.08 sec).
+#20 5.944   Restored /tmp/tmp.b6NVUzUhND/test/Serilog.Tests/Serilog.Tests.csproj (in 3.14 sec).
+#20 6.671   Determining projects to restore...
+#20 7.910   Restored /tmp/tmp.bs1CdsBfTv/test/TestDummies/TestDummies.csproj (in 402 ms).
+#20 7.914   Restored /tmp/tmp.bs1CdsBfTv/src/Serilog/Serilog.csproj (in 402 ms).
+#20 8.034   Restored /tmp/tmp.bs1CdsBfTv/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 533 ms).
+#20 8.035   Restored /tmp/tmp.bs1CdsBfTv/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 533 ms).
+#20 8.081   Restored /tmp/tmp.bs1CdsBfTv/test/Serilog.Tests/Serilog.Tests.csproj (in 579 ms).
+#20 8.786   Determining projects to restore...
+#20 10.02   Restored /tmp/tmp.MBXZLQYtH5/test/TestDummies/TestDummies.csproj (in 399 ms).
+#20 10.02   Restored /tmp/tmp.MBXZLQYtH5/src/Serilog/Serilog.csproj (in 399 ms).
+#20 10.12   Restored /tmp/tmp.MBXZLQYtH5/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 511 ms).
+#20 10.12   Restored /tmp/tmp.MBXZLQYtH5/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 514 ms).
+#20 10.17   Restored /tmp/tmp.MBXZLQYtH5/test/Serilog.Tests/Serilog.Tests.csproj (in 561 ms).
+#20 11.34   Determining projects to restore...
+#20 14.45   Restored /tmp/tmp.15NSrJ8jsK/src/Serilog/Serilog.csproj (in 1.93 sec).
+#20 14.47   Restored /tmp/tmp.15NSrJ8jsK/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 1.96 sec).
+#20 14.50   Restored /tmp/tmp.15NSrJ8jsK/test/Serilog.Tests/Serilog.Tests.csproj (in 1.99 sec).
+#20 14.62   Restored /tmp/tmp.15NSrJ8jsK/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 2.11 sec).
+#20 14.83   Restored /tmp/tmp.15NSrJ8jsK/test/TestDummies/TestDummies.csproj (in 2.32 sec).
+#20 15.51   Determining projects to restore...
+#20 16.66   Restored /tmp/tmp.qVhgM5XHIv/test/TestDummies/TestDummies.csproj (in 301 ms).
+#20 16.66   Restored /tmp/tmp.qVhgM5XHIv/src/Serilog/Serilog.csproj (in 301 ms).
+#20 16.72   Restored /tmp/tmp.qVhgM5XHIv/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 471 ms).
+#20 16.73   Restored /tmp/tmp.qVhgM5XHIv/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 476 ms).
+#20 16.79   Restored /tmp/tmp.qVhgM5XHIv/test/Serilog.Tests/Serilog.Tests.csproj (in 535 ms).
+#20 17.53   Determining projects to restore...
+#20 18.64   Restored /tmp/tmp.W78bHQozYy/test/Serilog.Tests/Serilog.Tests.csproj (in 324 ms).
+#20 18.64   Restored /tmp/tmp.W78bHQozYy/src/Serilog/Serilog.csproj (in 312 ms).
+#20 18.64   Restored /tmp/tmp.W78bHQozYy/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 323 ms).
+#20 18.64   Restored /tmp/tmp.W78bHQozYy/test/TestDummies/TestDummies.csproj (in 312 ms).
+#20 18.64   Restored /tmp/tmp.W78bHQozYy/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 312 ms).
+#20 19.36   Determining projects to restore...
+#20 20.59   Restored /tmp/tmp.UGYozbAxbR/test/TestDummies/TestDummies.csproj (in 390 ms).
+#20 20.59   Restored /tmp/tmp.UGYozbAxbR/src/Serilog/Serilog.csproj (in 391 ms).
+#20 20.65   Restored /tmp/tmp.UGYozbAxbR/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 467 ms).
+#20 20.66   Restored /tmp/tmp.UGYozbAxbR/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 472 ms).
+#20 20.73   Restored /tmp/tmp.UGYozbAxbR/test/Serilog.Tests/Serilog.Tests.csproj (in 542 ms).
+#20 21.43   Determining projects to restore...
+#20 22.70   Restored /tmp/tmp.IxJpuggkLT/test/TestDummies/TestDummies.csproj (in 445 ms).
+#20 22.71   Restored /tmp/tmp.IxJpuggkLT/src/Serilog/Serilog.csproj (in 445 ms).
+#20 22.79   Restored /tmp/tmp.IxJpuggkLT/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 546 ms).
+#20 22.80   Restored /tmp/tmp.IxJpuggkLT/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 549 ms).
+#20 22.87   Restored /tmp/tmp.IxJpuggkLT/test/Serilog.Tests/Serilog.Tests.csproj (in 617 ms).
+#20 23.61   Determining projects to restore...
+#20 24.90   Restored /tmp/tmp.6hCOcyeCFc/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 480 ms).
+#20 24.91   Restored /tmp/tmp.6hCOcyeCFc/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 495 ms).
+#20 24.93   Restored /tmp/tmp.6hCOcyeCFc/test/Serilog.Tests/Serilog.Tests.csproj (in 523 ms).
+#20 25.22   Restored /tmp/tmp.6hCOcyeCFc/src/Serilog/Serilog.csproj (in 821 ms).
+#20 25.23   Restored /tmp/tmp.6hCOcyeCFc/test/TestDummies/TestDummies.csproj (in 828 ms).
+#20 25.93   Determining projects to restore...
+#20 26.94   Restored /tmp/tmp.IUnwBx4vFA/test/Serilog.Tests/Serilog.Tests.csproj (in 357 ms).
+#20 26.94   Restored /tmp/tmp.IUnwBx4vFA/test/TestDummies/TestDummies.csproj (in 357 ms).
+#20 26.94   Restored /tmp/tmp.IUnwBx4vFA/src/Serilog/Serilog.csproj (in 357 ms).
+#20 26.94   Restored /tmp/tmp.IUnwBx4vFA/test/Serilog.ApprovalTests/Serilog.ApprovalTests.csproj (in 357 ms).
+#20 26.94   Restored /tmp/tmp.IUnwBx4vFA/test/Serilog.PerformanceTests/Serilog.PerformanceTests.csproj (in 357 ms).
+#20 DONE 28.1s
+
+#21 [stage-0 17/37] COPY scripts/restore_swe_sharp_cache.py /tmp/restore_swe_sharp_cache.py
+#21 DONE 0.0s
+
+#22 [stage-0 18/37] RUN set -eu;   export NUGET_PACKAGES=/opt/nuget/packages DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1;   uv run --python=3.12.11 /tmp/restore_swe_sharp_cache.py /root_data/swe_sharp;   chown -R root:root /opt/nuget;   chmod -R a+rX /opt/nuget;   rm -f /tmp/restore_swe_sharp_cache.py;   rm -rf /tmp/* /root/.nuget /root/.dotnet /root/.local/share/NuGet
+#22 0.613 restoring autofac-b222d0f635442dde23e219f14b2132932b028e81: dotnet restore Autofac.sln -p:NuGetAudit=false --verbosity minimal
+#22 1.855   Determining projects to restore...
+#22 5.143   Restored /tmp/restore_k34smdkh/repo/src/Autofac/Autofac.csproj (in 1.6 sec).
+#22 5.145   Restored /tmp/restore_k34smdkh/repo/test/Autofac.Test.Scenarios.ScannedAssembly/Autofac.Test.Scenarios.ScannedAssembly.csproj (in 1.6 sec).
+#22 5.145   Restored /tmp/restore_k34smdkh/repo/test/Autofac.Test.Scenarios.LoadContext/Autofac.Test.Scenarios.LoadContext.csproj (in 1.6 sec).
+#22 5.237   Restored /tmp/restore_k34smdkh/repo/test/Autofac.Specification.Test/Autofac.Specification.Test.csproj (in 1.71 sec).
+#22 5.245   Restored /tmp/restore_k34smdkh/repo/test/Autofac.Test/Autofac.Test.csproj (in 1.72 sec).
+#22 5.324   Restored /tmp/restore_k34smdkh/repo/bench/Autofac.Benchmarks/Autofac.Benchmarks.csproj (in 1.8 sec).
+#22 5.337   Restored /tmp/restore_k34smdkh/repo/bench/Autofac.BenchmarkProfiling/Autofac.BenchmarkProfiling.csproj (in 1.81 sec).
+#22 5.560   Restored /tmp/restore_k34smdkh/repo/codegen/Autofac.CodeGen/Autofac.CodeGen.csproj (in 2.04 sec).
+#22 5.595   Restored /tmp/restore_k34smdkh/repo/test/Autofac.Test.Compilation/Autofac.Test.Compilation.csproj (in 2.07 sec).
+#22 5.649   Restored /tmp/restore_k34smdkh/repo/test/Autofac.Test.CodeGen/Autofac.Test.CodeGen.csproj (in 2.12 sec).
+#22 5.925 restoring autofac-07cac9047f4059de2d72834042c9649cbd228085: dotnet restore Autofac.sln -p:NuGetAudit=false --verbosity minimal
+#22 6.647   Determining projects to restore...
+#22 8.444   Restored /tmp/restore_h0bwlxod/repo/codegen/Autofac.CodeGen/Autofac.CodeGen.csproj (in 456 ms).
+#22 8.444   Restored /tmp/restore_h0bwlxod/repo/test/Autofac.Test.Scenarios.LoadContext/Autofac.Test.Scenarios.LoadContext.csproj (in 440 ms).
+#22 8.444   Restored /tmp/restore_h0bwlxod/repo/src/Autofac/Autofac.csproj (in 445 ms).
+#22 8.444   Restored /tmp/restore_h0bwlxod/repo/test/Autofac.Test.Scenarios.ScannedAssembly/Autofac.Test.Scenarios.ScannedAssembly.csproj (in 439 ms).
+#22 8.473   Restored /tmp/restore_h0bwlxod/repo/bench/Autofac.BenchmarkProfiling/Autofac.BenchmarkProfiling.csproj (in 488 ms).
+#22 8.478   Restored /tmp/restore_h0bwlxod/repo/test/Autofac.Specification.Test/Autofac.Specification.Test.csproj (in 493 ms).
+#22 8.482   Restored /tmp/restore_h0bwlxod/repo/bench/Autofac.Benchmarks/Autofac.Benchmarks.csproj (in 493 ms).
+#22 8.485   Restored /tmp/restore_h0bwlxod/repo/test/Autofac.Test.Compilation/Autofac.Test.Compilation.csproj (in 499 ms).
+#22 8.485   Restored /tmp/restore_h0bwlxod/repo/test/Autofac.Test/Autofac.Test.csproj (in 495 ms).
+#22 8.493   Restored /tmp/restore_h0bwlxod/repo/test/Autofac.Test.CodeGen/Autofac.Test.CodeGen.csproj (in 505 ms).
+#22 8.652 restoring moq-53231362ec8e8d70af4fc63de2eacfa97cd9b6a3: dotnet restore Moq.sln -p:NuGetAudit=false --verbosity minimal
+#22 9.293   Determining projects to restore...
+#22 9.313 /tmp/restore_2vr0xvhy/repo/tests/Moq.Tests.FSharpTypes/Moq.Tests.FSharpTypes.fsproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: FSharp.Core 8.0.403, FSharp.Core 4.5.4.
+#22 9.602 /tmp/restore_2vr0xvhy/repo/tests/Moq.Tests.FSharpTypes/Moq.Tests.FSharpTypes.fsproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: FSharp.Core 8.0.403, FSharp.Core 4.5.4. [TargetFramework=net472]
+#22 9.636 /tmp/restore_2vr0xvhy/repo/tests/Moq.Tests.FSharpTypes/Moq.Tests.FSharpTypes.fsproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: FSharp.Core 8.0.403, FSharp.Core 4.5.4. [TargetFramework=netcoreapp3.1]
+#22 12.36   Restored /tmp/restore_2vr0xvhy/repo/tests/Moq.Tests.FSharpTypes/Moq.Tests.FSharpTypes.fsproj (in 2.47 sec).
+#22 12.80   Restored /tmp/restore_2vr0xvhy/repo/src/Moq/Moq.csproj (in 2.92 sec).
+#22 13.20   Restored /tmp/restore_2vr0xvhy/repo/tests/Moq.Tests.VisualBasic/Moq.Tests.VisualBasic.vbproj (in 3.32 sec).
+#22 13.20   Restored /tmp/restore_2vr0xvhy/repo/tests/Moq.Tests/Moq.Tests.csproj (in 3.32 sec).
+#22 13.35 restoring moq-5077cec3ff2a493fe8713541dd925f751bffdb2e: dotnet restore Moq.sln -p:NuGetAudit=false --verbosity minimal
+#22 13.96   Determining projects to restore...
+#22 13.98 /tmp/restore_e33dd7j3/repo/tests/Moq.Tests.FSharpTypes/Moq.Tests.FSharpTypes.fsproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: FSharp.Core 8.0.403, FSharp.Core 4.5.4.
+#22 14.29 /tmp/restore_e33dd7j3/repo/tests/Moq.Tests.FSharpTypes/Moq.Tests.FSharpTypes.fsproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: FSharp.Core 8.0.403, FSharp.Core 4.5.4. [TargetFramework=net472]
+#22 14.32 /tmp/restore_e33dd7j3/repo/tests/Moq.Tests.FSharpTypes/Moq.Tests.FSharpTypes.fsproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: FSharp.Core 8.0.403, FSharp.Core 4.5.4. [TargetFramework=netcoreapp3.1]
+#22 14.85   Restored /tmp/restore_e33dd7j3/repo/tests/Moq.Tests.FSharpTypes/Moq.Tests.FSharpTypes.fsproj (in 286 ms).
+#22 14.99   Restored /tmp/restore_e33dd7j3/repo/src/Moq/Moq.csproj (in 436 ms).
+#22 15.02   Restored /tmp/restore_e33dd7j3/repo/tests/Moq.Tests/Moq.Tests.csproj (in 463 ms).
+#22 15.02   Restored /tmp/restore_e33dd7j3/repo/tests/Moq.Tests.VisualBasic/Moq.Tests.VisualBasic.vbproj (in 464 ms).
+#22 15.35 restoring messagepack-44f79c1f3e23ff16ecadc22e8c135c449a1890ae: dotnet restore MessagePack.sln -p:TreatWarningsAsErrors=false -p:WarningsNotAsErrors=NU1902 -p:NuGetAudit=false --verbosity minimal
+#22 15.59 
+#22 16.44   Determining projects to restore...
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/tests/MessagePack.SourceGenerator.MapModeExecutionTests/MessagePack.SourceGenerator.MapModeExecutionTests.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/tests/MessagePack.AspNetCoreMvcFormatter.Tests/MessagePack.AspNetCoreMvcFormatter.Tests.csproj (in 2.56 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/tests/MessagePack.Tests/MessagePack.Tests.csproj (in 2.45 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/sandbox/MessagePack.Internal/MessagePack.Internal.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/tests/MessagePack.Internal.Tests/MessagePack.Internal.Tests.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.Annotations/MessagePack.Annotations.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.ReactiveProperty/MessagePack.ReactiveProperty.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.Experimental/MessagePack.Experimental.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/sandbox/SharedData/SharedData.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/tests/MessagePack.SourceGenerator.ExecutionTests/MessagePack.SourceGenerator.ExecutionTests.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/tests/MessagePack.Experimental.Tests/MessagePack.Experimental.Tests.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.ImmutableCollection/MessagePack.ImmutableCollection.csproj (in 2.44 sec).
+#22 20.93   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.UnityShims/MessagePack.UnityShims.csproj (in 2.44 sec).
+#22 21.00   Restored /tmp/restore_ljo0tnw4/repo/tests/MessagePack.GeneratedCode.Tests/MessagePack.GeneratedCode.Tests.csproj (in 2.65 sec).
+#22 21.01   Restored /tmp/restore_ljo0tnw4/repo/sandbox/Sandbox/Sandbox.csproj (in 2.66 sec).
+#22 21.19   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.AspNetCoreMvcFormatter/MessagePack.AspNetCoreMvcFormatter.csproj (in 2.84 sec).
+#22 21.31   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.SourceGenerator/MessagePack.SourceGenerator.csproj (in 2.96 sec).
+#22 21.32   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.Analyzers.CodeFixes/MessagePack.Analyzers.CodeFixes.csproj (in 2.97 sec).
+#22 21.33   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack.Analyzers/MessagePack.Analyzers.csproj (in 2.98 sec).
+#22 21.67   Restored /tmp/restore_ljo0tnw4/repo/sandbox/TestData2/TestData2.csproj (in 3.31 sec).
+#22 21.67   Restored /tmp/restore_ljo0tnw4/repo/sandbox/DynamicCodeDumper/DynamicCodeDumper.csproj (in 3.32 sec).
+#22 21.68   Restored /tmp/restore_ljo0tnw4/repo/benchmark/CollectionsMarshalBenchmark/CollectionsMarshalBenchmark.csproj (in 3.33 sec).
+#22 21.69   Restored /tmp/restore_ljo0tnw4/repo/benchmark/ExperimentalBenchmark/ExperimentalBenchmark.csproj (in 3.33 sec).
+#22 21.69   Restored /tmp/restore_ljo0tnw4/repo/src/MessagePack/MessagePack.csproj (in 3.34 sec).
+#22 21.69   Restored /tmp/restore_ljo0tnw4/repo/sandbox/PerfNetFramework/PerfNetFramework.csproj (in 3.33 sec).
+#22 21.69   Restored /tmp/restore_ljo0tnw4/repo/benchmark/SerializerBenchmark/SerializerBenchmark.csproj (in 3.34 sec).
+#22 21.70   Restored /tmp/restore_ljo0tnw4/repo/sandbox/PerfBenchmarkDotNet/PerfBenchmarkDotNet.csproj (in 3.35 sec).
+#22 22.68   Restored /tmp/restore_ljo0tnw4/repo/tests/MessagePack.SourceGenerator.Tests/MessagePack.SourceGenerator.Tests.csproj (in 4.33 sec).
+#22 22.71 
+#22 22.72 Build succeeded.
+#22 22.72     0 Warning(s)
+#22 22.72     0 Error(s)
+#22 22.72 
+#22 22.72 Time Elapsed 00:00:07.13
+#22 23.17 restoring polly-ef8459480e003e5eb97be8f05218cfdafde9e28a: dotnet restore Polly.sln -p:NuGetAudit=false --verbosity minimal
+#22 24.19   Determining projects to restore...
+#22 25.09 /usr/share/dotnet/sdk/8.0.404/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: The target framework 'net7.0' is out of support and will not receive security updates in the future. Please refer to https://aka.ms/dotnet-core-support for more information about the support policy. [/tmp/restore_tdl2xph3/repo/bench/Polly.Core.Benchmarks/Polly.Core.Benchmarks.csproj::TargetFramework=net7.0]
+#22 25.19 /usr/share/dotnet/sdk/8.0.404/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: The target framework 'net7.0' is out of support and will not receive security updates in the future. Please refer to https://aka.ms/dotnet-core-support for more information about the support policy. [/tmp/restore_tdl2xph3/repo/bench/Polly.Benchmarks/Polly.Benchmarks.csproj::TargetFramework=net7.0]
+#22 27.10   Restored /tmp/restore_tdl2xph3/repo/src/Polly/Polly.csproj (in 1.26 sec).
+#22 27.10   Restored /tmp/restore_tdl2xph3/repo/src/Polly.Core/Polly.Core.csproj (in 1.26 sec).
+#22 27.10   Restored /tmp/restore_tdl2xph3/repo/src/Polly.Extensions/Polly.Extensions.csproj (in 1.26 sec).
+#22 27.10   Restored /tmp/restore_tdl2xph3/repo/src/Polly.RateLimiting/Polly.RateLimiting.csproj (in 1.26 sec).
+#22 27.10   Restored /tmp/restore_tdl2xph3/repo/test/Polly.TestUtils/Polly.TestUtils.csproj (in 1.26 sec).
+#22 27.10   Restored /tmp/restore_tdl2xph3/repo/src/Polly.Testing/Polly.Testing.csproj (in 1.26 sec).
+#22 27.13   Restored /tmp/restore_tdl2xph3/repo/bench/Polly.Core.Benchmarks/Polly.Core.Benchmarks.csproj (in 1.31 sec).
+#22 27.22   Restored /tmp/restore_tdl2xph3/repo/bench/Polly.Benchmarks/Polly.Benchmarks.csproj (in 1.4 sec).
+#22 27.71   Restored /tmp/restore_tdl2xph3/repo/src/Snippets/Snippets.csproj (in 1.89 sec).
+#22 27.85   Restored /tmp/restore_tdl2xph3/repo/test/Polly.RateLimiting.Tests/Polly.RateLimiting.Tests.csproj (in 2.03 sec).
+#22 27.86   Restored /tmp/restore_tdl2xph3/repo/test/Polly.Extensions.Tests/Polly.Extensions.Tests.csproj (in 2.03 sec).
+#22 27.86   Restored /tmp/restore_tdl2xph3/repo/test/Polly.Testing.Tests/Polly.Testing.Tests.csproj (in 2.03 sec).
+#22 27.86   Restored /tmp/restore_tdl2xph3/repo/test/Polly.Specs/Polly.Specs.csproj (in 2.03 sec).
+#22 27.86   Restored /tmp/restore_tdl2xph3/repo/test/Polly.Core.Tests/Polly.Core.Tests.csproj (in 2.03 sec).
+#22 29.84   Restored /tmp/restore_tdl2xph3/repo/test/Polly.AotTest/Polly.AotTest.csproj (in 4.02 sec).
+#22 30.31 restoring polly-5d81f99ef5f523032c17b6b59b32d575ec9dfb06: dotnet restore Polly.sln -p:NuGetAudit=false --verbosity minimal
+#22 31.00   Determining projects to restore...
+#22 33.52   Restored /tmp/restore_4j_k58uw/repo/test/Polly.TestUtils/Polly.TestUtils.csproj (in 1.12 sec).
+#22 33.52   Restored /tmp/restore_4j_k58uw/repo/src/Polly.Testing/Polly.Testing.csproj (in 1.12 sec).
+#22 33.57   Restored /tmp/restore_4j_k58uw/repo/bench/Polly.Core.Benchmarks/Polly.Core.Benchmarks.csproj (in 1.18 sec).
+#22 33.57   Restored /tmp/restore_4j_k58uw/repo/src/Snippets/Snippets.csproj (in 1.19 sec).
+#22 33.57   Restored /tmp/restore_4j_k58uw/repo/bench/Polly.Benchmarks/Polly.Benchmarks.csproj (in 1.19 sec).
+#22 33.59   Restored /tmp/restore_4j_k58uw/repo/test/Polly.AotTest/Polly.AotTest.csproj (in 1.22 sec).
+#22 33.61   Restored /tmp/restore_4j_k58uw/repo/src/Polly/Polly.csproj (in 1.23 sec).
+#22 33.62   Restored /tmp/restore_4j_k58uw/repo/src/Polly.Core/Polly.Core.csproj (in 1.24 sec).
+#22 33.69   Restored /tmp/restore_4j_k58uw/repo/src/Polly.RateLimiting/Polly.RateLimiting.csproj (in 1.25 sec).
+#22 33.70   Restored /tmp/restore_4j_k58uw/repo/src/Polly.Extensions/Polly.Extensions.csproj (in 1.32 sec).
+#22 33.71   Restored /tmp/restore_4j_k58uw/repo/test/Polly.Core.Tests/Polly.Core.Tests.csproj (in 1.33 sec).
+#22 33.72   Restored /tmp/restore_4j_k58uw/repo/test/Polly.Testing.Tests/Polly.Testing.Tests.csproj (in 1.34 sec).
+#22 33.72   Restored /tmp/restore_4j_k58uw/repo/test/Polly.Specs/Polly.Specs.csproj (in 1.34 sec).
+#22 33.74   Restored /tmp/restore_4j_k58uw/repo/test/Polly.RateLimiting.Tests/Polly.RateLimiting.Tests.csproj (in 1.35 sec).
+#22 33.74   Restored /tmp/restore_4j_k58uw/repo/test/Polly.Extensions.Tests/Polly.Extensions.Tests.csproj (in 1.35 sec).
+#22 33.97 restoring restsharp-620a5576525ac9eab70bcc00337a15aa2750716c: dotnet restore RestSharp.sln -p:NuGetAudit=false --verbosity minimal
+#22 34.67   Determining projects to restore...
+#22 34.70 /tmp/restore_81djbmix/repo/src/RestSharp/RestSharp.csproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: System.Text.Json 7.0.2, System.Text.Json 5.0.1.
+#22 35.19 /tmp/restore_81djbmix/repo/src/RestSharp/RestSharp.csproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: System.Text.Json 7.0.2, System.Text.Json 5.0.1. [TargetFramework=netstandard2.0]
+#22 35.21 /tmp/restore_81djbmix/repo/src/RestSharp/RestSharp.csproj : warning NU1504: Duplicate 'PackageReference' items found. Remove the duplicate items or use the Update functionality to ensure a consistent restore behavior. The duplicate 'PackageReference' items are: System.Text.Json 7.0.2, System.Text.Json 5.0.1. [TargetFramework=net471]
+#22 37.41   Restored /tmp/restore_81djbmix/repo/gen/SourceGenerator/SourceGenerator.csproj (in 1.78 sec).
+#22 37.46   Restored /tmp/restore_81djbmix/repo/test/RestSharp.InteractiveTests/RestSharp.InteractiveTests.csproj (in 1.83 sec).
+#22 37.46   Restored /tmp/restore_81djbmix/repo/benchmarks/RestSharp.Benchmarks/RestSharp.Benchmarks.csproj (in 1.83 sec).
+#22 37.63   Restored /tmp/restore_81djbmix/repo/test/RestSharp.Tests.Shared/RestSharp.Tests.Shared.csproj (in 1.98 sec).
+#22 37.66   Restored /tmp/restore_81djbmix/repo/test/RestSharp.Tests.Legacy/RestSharp.Tests.Legacy.csproj (in 1.99 sec).
+#22 37.66   Restored /tmp/restore_81djbmix/repo/test/RestSharp.Tests.Serializers.Xml/RestSharp.Tests.Serializers.Xml.csproj (in 1.99 sec).
+#22 37.67   Restored /tmp/restore_81djbmix/repo/test/RestSharp.Tests.Integrated/RestSharp.Tests.Integrated.csproj (in 2 sec).
+#22 37.67   Restored /tmp/restore_81djbmix/repo/test/RestSharp.Tests/RestSharp.Tests.csproj (in 2 sec).
+#22 37.67   Restored /tmp/restore_81djbmix/repo/test/RestSharp.Tests.Serializers.Json/RestSharp.Tests.Serializers.Json.csproj (in 2 sec).
+#22 37.67   Restored /tmp/restore_81djbmix/repo/test/RestSharp.Tests.Serializers.Csv/RestSharp.Tests.Serializers.Csv.csproj (in 2 sec).
+#22 37.97   Restored /tmp/restore_81djbmix/repo/src/RestSharp.Serializers.Xml/RestSharp.Serializers.Xml.csproj (in 2.35 sec).
+#22 37.97   Restored /tmp/restore_81djbmix/repo/src/RestSharp.Serializers.NewtonsoftJson/RestSharp.Serializers.NewtonsoftJson.csproj (in 2.35 sec).
+#22 37.99   Restored /tmp/restore_81djbmix/repo/src/RestSharp.Serializers.CsvHelper/RestSharp.Serializers.CsvHelper.csproj (in 2.37 sec).
+#22 38.00   Restored /tmp/restore_81djbmix/repo/src/RestSharp/RestSharp.csproj (in 2.38 sec).
+#22 38.24 restoring restsharp-dd52ff6cd18cce2a74475f97374d431280ac10cf: dotnet restore RestSharp.sln -p:NuGetAudit=false --verbosity minimal
+#22 38.92   Determining projects to restore...
+#22 39.38 /usr/share/dotnet/sdk/8.0.404/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: The target framework 'net7.0' is out of support and will not receive security updates in the future. Please refer to https://aka.ms/dotnet-core-support for more information about the support policy. [/tmp/restore__dbujr0y/repo/benchmarks/RestSharp.Benchmarks/RestSharp.Benchmarks.csproj]
+#22 39.55 /usr/share/dotnet/sdk/8.0.404/Sdks/Microsoft.NET.Sdk/targets/Microsoft.NET.EolTargetFrameworks.targets(32,5): warning NETSDK1138: The target framework 'net7.0' is out of support and will not receive security updates in the future. Please refer to https://aka.ms/dotnet-core-support for more information about the support policy. [/tmp/restore__dbujr0y/repo/test/RestSharp.InteractiveTests/RestSharp.InteractiveTests.csproj::TargetFramework=net7.0]
+#22 42.52   Restored /tmp/restore__dbujr0y/repo/gen/SourceGenerator/SourceGenerator.csproj (in 2.19 sec).
+#22 42.65   Restored /tmp/restore__dbujr0y/repo/src/RestSharp/RestSharp.csproj (in 2.23 sec).
+#22 42.66   Restored /tmp/restore__dbujr0y/repo/src/RestSharp.Serializers.CsvHelper/RestSharp.Serializers.CsvHelper.csproj (in 2.22 sec).
+#22 42.66   Restored /tmp/restore__dbujr0y/repo/src/RestSharp.Serializers.Xml/RestSharp.Serializers.Xml.csproj (in 2.22 sec).
+#22 42.66   Restored /tmp/restore__dbujr0y/repo/src/RestSharp.Serializers.NewtonsoftJson/RestSharp.Serializers.NewtonsoftJson.csproj (in 2.22 sec).
+#22 42.78   Restored /tmp/restore__dbujr0y/repo/test/RestSharp.Tests.Serializers.Xml/RestSharp.Tests.Serializers.Xml.csproj (in 2.46 sec).
+#22 43.84   Restored /tmp/restore__dbujr0y/repo/benchmarks/RestSharp.Benchmarks/RestSharp.Benchmarks.csproj (in 3.52 sec).
+#22 44.04   Restored /tmp/restore__dbujr0y/repo/test/RestSharp.Tests.Serializers.Csv/RestSharp.Tests.Serializers.Csv.csproj (in 3.7 sec).
+#22 44.05   Restored /tmp/restore__dbujr0y/repo/test/RestSharp.InteractiveTests/RestSharp.InteractiveTests.csproj (in 3.71 sec).
+#22 44.06   Restored /tmp/restore__dbujr0y/repo/test/RestSharp.Tests.Shared/RestSharp.Tests.Shared.csproj (in 3.72 sec).
+#22 44.06   Restored /tmp/restore__dbujr0y/repo/test/RestSharp.Tests.Integrated/RestSharp.Tests.Integrated.csproj (in 3.72 sec).
+#22 44.06   Restored /tmp/restore__dbujr0y/repo/test/RestSharp.Tests/RestSharp.Tests.csproj (in 3.72 sec).
+#22 44.07   Restored /tmp/restore__dbujr0y/repo/test/RestSharp.Tests.Serializers.Json/RestSharp.Tests.Serializers.Json.csproj (in 3.72 sec).
+#22 44.64 restoring spectreconsole-c5e11626b521c47c45339d90ae7dcebc736a3224: dotnet restore src/Spectre.Console.sln -p:NuGetAudit=false --verbosity minimal
+#22 45.25   Determining projects to restore...
+#22 47.24   Restored /tmp/restore__3mt7fea/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj (in 1.12 sec).
+#22 47.24   Restored /tmp/restore__3mt7fea/repo/src/Spectre.Console.Json/Spectre.Console.Json.csproj (in 1.12 sec).
+#22 47.24   Restored /tmp/restore__3mt7fea/repo/src/Spectre.Console.ImageSharp/Spectre.Console.ImageSharp.csproj (in 1.12 sec).
+#22 47.28   Restored /tmp/restore__3mt7fea/repo/src/Spectre.Console/Spectre.Console.csproj (in 1.18 sec).
+#22 47.28   Restored /tmp/restore__3mt7fea/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj (in 1.18 sec).
+#22 47.36   Restored /tmp/restore__3mt7fea/repo/test/Spectre.Console.Tests/Spectre.Console.Tests.csproj (in 1.27 sec).
+#22 47.36   Restored /tmp/restore__3mt7fea/repo/test/Spectre.Console.Cli.Tests/Spectre.Console.Cli.Tests.csproj (in 1.27 sec).
+#22 47.96 restoring spectreconsole-0e2ed511a5cfa303ba99c97ebb3f36c50cfa526f: dotnet restore src/Spectre.Console.sln -p:NuGetAudit=false --verbosity minimal
+#22 48.58   Determining projects to restore...
+#22 50.52   Restored /tmp/restore_0_us6ful/repo/src/Spectre.Console/Spectre.Console.csproj (in 1.11 sec).
+#22 50.52   Restored /tmp/restore_0_us6ful/repo/src/Spectre.Console.Cli/Spectre.Console.Cli.csproj (in 1.1 sec).
+#22 50.52   Restored /tmp/restore_0_us6ful/repo/src/Spectre.Console.Testing/Spectre.Console.Testing.csproj (in 1.09 sec).
+#22 50.52   Restored /tmp/restore_0_us6ful/repo/src/Spectre.Console.ImageSharp/Spectre.Console.ImageSharp.csproj (in 1.1 sec).
+#22 50.52   Restored /tmp/restore_0_us6ful/repo/src/Spectre.Console.Json/Spectre.Console.Json.csproj (in 1.1 sec).
+#22 50.54   Restored /tmp/restore_0_us6ful/repo/test/Spectre.Console.Tests/Spectre.Console.Tests.csproj (in 1.14 sec).
+#22 50.55   Restored /tmp/restore_0_us6ful/repo/test/Spectre.Console.Cli.Tests/Spectre.Console.Cli.Tests.csproj (in 1.14 sec).
+#22 50.65 restored 11 snapshots
+#22 DONE 62.5s
+
+#23 [stage-0 19/37] RUN printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<configuration><packageSources><clear /></packageSources></configuration>' > /workdir/NuGet.Config   && chmod 0444 /workdir/NuGet.Config   && mkdir -p /root/.nuget/NuGet   && printf '%s\n' '<?xml version="1.0" encoding="utf-8"?>' '<configuration><packageSources><clear /></packageSources></configuration>' > /root/.nuget/NuGet/NuGet.Config   && chmod 0444 /root/.nuget/NuGet/NuGet.Config
+#23 DONE 0.2s
+
+#24 [stage-0 20/37] COPY --chown=root intermediate_data/ /intermediate_data/
+#24 DONE 0.0s
+
+#25 [stage-0 21/37] COPY --chown=root --chmod=444 shared_data/ /workdir/shared/
+#25 DONE 0.0s
+
+#26 [stage-0 22/37] RUN chmod 1755 /workdir/shared &&   find /workdir/shared -mindepth 1 -type d -exec chmod 555 {} ;
+#26 DONE 0.4s
+
+#27 [stage-0 23/37] COPY .karotte/ /root/.karotte/
+#27 DONE 0.0s
+
+#28 [stage-0 24/37] COPY pyproject.toml uv.lock .manifest.json /root/
+#28 DONE 0.0s
+
+#29 [stage-0 25/37] RUN --mount=type=secret,id=uv_env   if [ -f /run/secrets/uv_env ]; then set -a; . /run/secrets/uv_env; set +a; fi &&   uv sync --python=3.12.11 --no-install-package environment &&   /root/.venv/bin/karotte agents install --manifest /root/.manifest.json &&   chmod 0644 /root/.venv/.lock &&   rm -rf /root/.cache/uv /tmp/uv-*.lock /root/.local/share/uv/credentials
+#29 0.365 Using CPython 3.12.11
+#29 0.365 Creating virtual environment at: .venv
+#29 0.385 Resolved 123 packages in 2ms
+#29 0.614 Downloading beartype (1.5MiB)
+#29 0.614 Downloading pygments (1.2MiB)
+#29 0.615 Downloading hf-xet (4.1MiB)
+#29 0.616 Downloading aiohttp (1.8MiB)
+#29 0.616 Downloading pydantic-core (2.2MiB)
+#29 0.617 Downloading tiktoken (1.1MiB)
+#29 0.618 Downloading tokenizers (3.2MiB)
+#29 0.623 Downloading cryptography (4.7MiB)
+#29 0.625 Downloading openai (2.4MiB)
+#29 0.625 Downloading botocore (16.7MiB)
+#29 0.626 Downloading litellm (52.1MiB)
+#29 1.828  Downloaded tiktoken
+#29 1.934  Downloaded pygments
+#29 2.098  Downloaded beartype
+#29 2.349  Downloaded aiohttp
+#29 2.577  Downloaded pydantic-core
+#29 2.922  Downloaded openai
+#29 3.043  Downloaded tokenizers
+#29 3.447  Downloaded hf-xet
+#29 3.698  Downloaded cryptography
+#29 5.996  Downloaded botocore
+#29 10.52  Downloaded litellm
+#29 10.53 Prepared 109 packages in 10.13s
+#29 11.57 Installed 109 packages in 1.04s
+#29 11.57  + aiofile==3.12.3
+#29 11.57  + aiohappyeyeballs==2.7.1
+#29 11.57  + aiohttp==3.14.5
+#29 11.57  + aiosignal==1.4.0
+#29 11.57  + annotated-doc==0.0.7
+#29 11.57  + annotated-types==0.8.0
+#29 11.57  + anyio==4.16.0
+#29 11.57  + attrs==26.1.0
+#29 11.57  + beartype==0.23.1
+#29 11.57  + boto3==1.44.18
+#29 11.57  + botocore==1.44.18
+#29 11.57  + cachetools==8.0.5
+#29 11.57  + caio==0.12.10
+#29 11.57  + certifi==2026.11.20
+#29 11.57  + cffi==2.1.1
+#29 11.57  + charset-normalizer==3.5.3
+#29 11.57  + click==8.5.1
+#29 11.57  + cryptography==51.0.1
+#29 11.57  + cyclopts==5.7.2
+#29 11.57  + dnspython==2.9.2
+#29 11.57  + docstring-parser==0.18.0
+#29 11.57  + email-validator==2.4.0
+#29 11.57  + exceptiongroup==1.3.2
+#29 11.57  + fastmcp==4.2.6
+#29 11.57  + fastmcp-slim==4.2.6
+#29 11.57  + fastuuid==0.14.0
+#29 11.57  + filelock==4.3.2
+#29 11.57  + frozenlist==1.8.0
+#29 11.57  + fsspec==2026.9.0
+#29 11.57  + griffelib==2.4.1
+#29 11.57  + h11==0.16.0
+#29 11.57  + h2==4.4.1
+#29 11.57  + hf-xet==1.8.0
+#29 11.57  + hpack==4.2.0
+#29 11.57  + httpcore==1.0.9
+#29 11.57  + httpcore2==2.18.0
+#29 11.57  + httpx==0.29.0
+#29 11.57  + httpx2==2.18.0
+#29 11.57  + huggingface-hub==2.6.0
+#29 11.57  + hyperframe==6.1.0
+#29 11.57  + idna==3.21
+#29 11.57  + importlib-metadata==8.9.0
+#29 11.57  + jinja2==3.1.6
+#29 11.57  + jiter==0.19.0
+#29 11.57  + jmespath==1.1.0
+#29 11.57  + joserfc==1.8.0
+#29 11.57  + jsonref==1.1.0
+#29 11.57  + jsonschema==4.26.0
+#29 11.57  + jsonschema-path==0.5.0
+#29 11.57  + jsonschema-specifications==2025.9.1
+#29 11.57  + karotte==3.0.166
+#29 11.57  + linkify-it-py==2.2.0
+#29 11.57  + litellm==1.112.1
+#29 11.57  + loguru==0.8.0
+#29 11.57  + markdown-it-py==4.3.0
+#29 11.57  + markupsafe==3.0.4
+#29 11.57  + mcp==2.3.0
+#29 11.57  + mcp-types==2.3.0
+#29 11.57  + mdit-py-plugins==0.7.0
+#29 11.57  + mdurl==0.1.2
+#29 11.57  + multidict==7.2.1
+#29 11.57  + openai==3.63.0
+#29 11.57  + openapi-pydantic==0.6.0
+#29 11.57  + opentelemetry-api==1.45.3
+#29 11.57  + packaging==26.4
+#29 11.57  + pathable==0.6.0
+#29 11.57  + platformdirs==4.14.9
+#29 11.57  + propcache==0.5.4
+#29 11.57  + psutil==7.2.2
+#29 11.57  + py-key-value-aio==0.5.0
+#29 11.57  + pycparser==3.12
+#29 11.57  + pydantic==2.14.4
+#29 11.57  + pydantic-core==2.50.5
+#29 11.57  + pydantic-settings==2.16.4
+#29 11.57  + pygments==2.21.0
+#29 11.57  + pyjwt==2.15.1
+#29 11.57  + pyperclip==1.11.0
+#29 11.57  + python-dateutil==2.9.0.post0
+#29 11.57  + python-dotenv==1.2.4
+#29 11.57  + python-multipart==0.0.34
+#29 11.57  + pyyaml==6.0.4
+#29 11.57  + referencing==0.37.0
+#29 11.57  + regex==2026.12.2
+#29 11.57  + requests==2.34.2
+#29 11.57  + rich==15.0.0
+#29 11.57  + rich-rst==2.2.0
+#29 11.57  + rpds-py==2026.9.1
+#29 11.57  + s3transfer==0.19.3
+#29 11.57  + shellingham==1.5.4
+#29 11.57  + six==1.17.0
+#29 11.57  + sniffio==1.3.1
+#29 11.57  + sse-starlette==3.7.1
+#29 11.57  + starlette==1.10.0
+#29 11.57  + tenacity==9.2.1
+#29 11.57  + textual==8.2.8
+#29 11.57  + tiktoken==0.14.0
+#29 11.57  + tokenizers==0.23.3
+#29 11.57  + tqdm==4.70.1
+#29 11.57  + truststore==0.10.5
+#29 11.57  + typer==0.29.3
+#29 11.57  + typing-extensions==4.16.0
+#29 11.57  + typing-inspection==0.4.5
+#29 11.57  + uncalled-for==0.6.4
+#29 11.57  + urllib3==2.8.0
+#29 11.57  + uvicorn==0.55.0
+#29 11.57  + watchfiles==1.3.0
+#29 11.57  + websockets==17.4
+#29 11.57  + yarl==1.25.1
+#29 11.57  + zipp==4.1.2
+#29 23.71 2026-12-23 07:02:33.841 +00:00 | INFO     | karotte.cli.agents:install:166 - Installing agent claude-code v2.1.332
+#29 23.71 2026-12-23 07:02:33.841 +00:00 | INFO     | karotte.cli.agents:install:168 - $ set -e; arch="$(uname -m)"; case "$arch" in amd64) arch=x86_64 ;; arm64) arch=aarch64 ;; esac; case "$arch" in x86_64) arch=x64; url="https://downloads.claude.ai/claude-code-releases/2.1.332/linux-$arch/claude"; sha=a2df1f41bb00250992926420d0063f89b127cb81abdd284dbefb80c50ff1d026 ;; aarch64) arch=arm64; url="https://downloads.claude.ai/claude-code-releases/2.1.332/linux-$arch/claude"; sha=50c305fcb8912851ce774429131d94ed6f84edbe3d8d0ed7a59dade5d893acc0 ;; *) echo "claude-code: unsupported arch $arch" >&2; exit 1 ;; esac; tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT; curl -fsSL "$url" -o "$tmp/download"; echo "$sha  $tmp/download" | sha256sum -c -; mv "$tmp/download" "$tmp/bin"; chmod 755 "$tmp/bin"; mkdir -p "$(dirname /opt/agents/bin/claude)"; mv "$tmp/bin" /opt/agents/bin/claude
+#29 32.16 /tmp/tmp.Llykt6gE1R/download: OK
+#29 32.18 2026-12-23 07:02:42.304 +00:00 | INFO     | karotte.cli.agents:install:174 - Removing group/other write from /opt/agents
+#29 DONE 34.5s
+
+#30 [stage-0 26/37] COPY src/ /root/src/
+#30 DONE 0.0s
+
+#31 [stage-0 27/37] RUN --mount=type=secret,id=uv_env   if [ -f /run/secrets/uv_env ]; then set -a; . /run/secrets/uv_env; set +a; fi &&   uv pip install .   && rm -rf /root/.cache/uv /tmp/uv-*.lock /root/.local/share/uv/credentials
+#31 1.565 Resolved 110 packages in 1.23s
+#31 1.569    Building environment @ file:///root
+#31 1.571 warning: `build_system.requires = ["uv_build>=0.6.5"]` is missing an upper bound on the `uv_build` version such as `<0.12`. Without bounding the `uv_build` version, the source distribution will break when a future, breaking version of `uv_build` is released.
+#31 1.585       Built environment @ file:///root
+#31 1.620 Prepared 1 package in 52ms
+#31 1.629 Installed 1 package in 8ms
+#31 1.629  + environment==0.1.0 (from file:///root)
+#31 DONE 1.7s
+
+#32 [stage-0 28/37] RUN echo -e "\033[34mStudent uses $(python --version)\033[0m"
+#32 0.314 [34mStudent uses Python 3.12.11[0m
+#32 DONE 0.3s
+
+#33 [stage-0 29/37] RUN chmod 0700 /root /root_data /intermediate_data
+#33 DONE 0.4s
+
+#34 [stage-0 30/37] COPY scripts/warm_extra_packages.py /tmp/warm_extra_packages.py
+#34 DONE 0.0s
+
+#35 [stage-0 31/37] RUN set -eu;   export NUGET_PACKAGES=/opt/nuget/packages DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1;   uv run --python=3.12.11 /tmp/warm_extra_packages.py /root_data/swe_sharp;   chown -R root:root /opt/nuget;   chmod -R a+rX /opt/nuget;   rm -f /tmp/warm_extra_packages.py;   rm -rf /tmp/* /root/.cache/uv /root/.dotnet /root/.local/share/NuGet
+#35 0.489 warning: `VIRTUAL_ENV=/workdir/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+#35 0.590    Building environment @ file:///root
+#35 0.591 warning: `build_system.requires = ["uv_build>=0.6.5"]` is missing an upper bound on the `uv_build` version such as `<0.12`. Without bounding the `uv_build` version, the source distribution will break when a future, breaking version of `uv_build` is released.
+#35 0.592       Built environment @ file:///root
+#35 0.626 Uninstalled 1 package in 5ms
+#35 0.627 Installed 1 package in 1ms
+#35 1.288 seeded special package Microsoft.NETCore.App.Ref 8.0.0
+#35 1.289 warming extra packages: [{'id': 'System.Text.Json', 'version': '8.0.4'}, {'id': 'WireMock.Net', 'version': '1.5.60'}, {'id': 'JetBrains.Annotations', 'version': '2024.2.0'}, {'id': 'Microsoft.NET.Test.Sdk', 'version': '17.10.0'}, {'id': 'Polly', 'version': '8.4.1'}, {'id': 'xunit.runner.visualstudio', 'version': '2.8.2'}, {'id': 'xunit', 'version': '2.9.0'}]
+#35 2.080   Determining projects to restore...
+#35 4.458   Restored /tmp/warm_0lhdbkqg/Warm.csproj (in 2.11 sec).
+#35 DONE 34.7s
+
+#36 [stage-0 32/37] RUN curl -fsSL -o /tmp/dotnet-runtime-3.1.32-linux-x64.tar.gz https://builds.dotnet.microsoft.com/dotnet/Runtime/3.1.32/dotnet-runtime-3.1.32-linux-x64.tar.gz   && echo "a1de9bbc3d2e3a4f5f52b7742c678b182a58a724d36232997511e390027044d60144a7e010a29d6ee016ec91f2911daef28ac5712a827fff8bdde73314b7e002  /tmp/dotnet-runtime-3.1.32-linux-x64.tar.gz" | sha512sum -c -   && tar -xzf /tmp/dotnet-runtime-3.1.32-linux-x64.tar.gz -C /usr/share/dotnet --wildcards './shared/*' './host/fxr/*'   && chown -R root:root /usr/share/dotnet   && chmod -R go-w /usr/share/dotnet   && rm -f /tmp/dotnet-runtime-3.1.32-linux-x64.tar.gz   && dotnet --list-sdks   && dotnet --list-runtimes
+#36 0.775 /tmp/dotnet-runtime-3.1.32-linux-x64.tar.gz: OK
+#36 27.73 6.0.300 [/usr/share/dotnet/sdk]
+#36 27.73 7.0.100 [/usr/share/dotnet/sdk]
+#36 27.73 7.0.102 [/usr/share/dotnet/sdk]
+#36 27.73 8.0.100 [/usr/share/dotnet/sdk]
+#36 27.73 8.0.204 [/usr/share/dotnet/sdk]
+#36 27.73 8.0.401 [/usr/share/dotnet/sdk]
+#36 27.73 8.0.404 [/usr/share/dotnet/sdk]
+#36 27.74 Microsoft.AspNetCore.App 6.0.5 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+#36 27.74 Microsoft.AspNetCore.App 7.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+#36 27.74 Microsoft.AspNetCore.App 7.0.2 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+#36 27.74 Microsoft.AspNetCore.App 8.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+#36 27.74 Microsoft.AspNetCore.App 8.0.4 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+#36 27.74 Microsoft.AspNetCore.App 8.0.8 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+#36 27.74 Microsoft.AspNetCore.App 8.0.11 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]
+#36 27.74 Microsoft.NETCore.App 3.1.32 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 6.0.5 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 6.0.36 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 7.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 7.0.2 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 7.0.20 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 8.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 8.0.4 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 8.0.8 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 27.74 Microsoft.NETCore.App 8.0.11 [/usr/share/dotnet/shared/Microsoft.NETCore.App]
+#36 DONE 28.0s
+
+#37 [stage-0 33/37] RUN dnf install -y xz && dnf clean all   && curl -fsSL -o /tmp/libssl1.1.deb http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/libssl1.1_1.1.1f-1ubuntu2_amd64.deb   && echo "09ee28588a1fb5613ddc6c26a992d5a76931b3cf22c022930da413a5e580599e  /tmp/libssl1.1.deb" | sha256sum -c -   && mkdir -p /tmp/libssl   && ar p /tmp/libssl1.1.deb data.tar.xz | tar -xJf - -C /tmp/libssl ./usr/lib/x86_64-linux-gnu/libcrypto.so.1.1 ./usr/lib/x86_64-linux-gnu/libssl.so.1.1   && cp /tmp/libssl/usr/lib/x86_64-linux-gnu/libcrypto.so.1.1 /tmp/libssl/usr/lib/x86_64-linux-gnu/libssl.so.1.1 /usr/lib64/   && ldconfig   && chown -R root:root /usr/lib64/libcrypto.so.1.1 /usr/lib64/libssl.so.1.1   && chmod 0644 /usr/lib64/libcrypto.so.1.1 /usr/lib64/libssl.so.1.1   && rm -rf /tmp/libssl /tmp/libssl1.1.deb
+#37 1.799 Amazon Linux 2023 repository                     32 MB/s |  44 MB     00:01    
+#37 10.38 Last metadata expiration check: 0:00:09 ago on Wed Dec 23 07:03:51 2026.
+#37 10.85 Dependencies resolved.
+#37 10.86 ================================================================================
+#37 10.86  Package   Architecture  Version                       Repository          Size
+#37 10.86 ================================================================================
+#37 10.86 Installing:
+#37 10.86  xz        x86_64        5.2.5-9.amzn2023.0.2          amazonlinux        215 k
+#37 10.86 
+#37 10.86 Transaction Summary
+#37 10.86 ================================================================================
+#37 10.86 Install  1 Package
+#37 10.86 
+#37 10.86 Total download size: 215 k
+#37 10.86 Installed size: 670 k
+#37 10.86 Downloading Packages:
+#37 11.56 xz-5.2.5-9.amzn2023.0.2.x86_64.rpm              2.0 MB/s | 215 kB     00:00    
+#37 11.56 --------------------------------------------------------------------------------
+#37 11.56 Total                                           308 kB/s | 215 kB     00:00     
+#37 11.58 Running transaction check
+#37 11.59 Transaction check succeeded.
+#37 11.59 Running transaction test
+#37 11.61 Transaction test succeeded.
+#37 11.61 Running transaction
+#37 11.63   Preparing        :                                                        1/1 
+#37 11.65   Installing       : xz-5.2.5-9.amzn2023.0.2.x86_64                         1/1 
+#37 11.66   Running scriptlet: xz-5.2.5-9.amzn2023.0.2.x86_64                         1/1 
+#37 11.76   Verifying        : xz-5.2.5-9.amzn2023.0.2.x86_64                         1/1 
+#37 11.79 
+#37 11.81 Installed:
+#37 11.81   xz-5.2.5-9.amzn2023.0.2.x86_64                                                
+#37 11.81 
+#37 11.81 Complete!
+#37 12.05 9 files removed
+#37 12.38 /tmp/libssl1.1.deb: OK
+#37 DONE 12.6s
+
+#38 [stage-0 34/37] COPY scripts/distrust_roots.sh /tmp/distrust_roots.sh
+#38 DONE 0.1s
+
+#39 [stage-0 35/37] RUN bash /tmp/distrust_roots.sh && rm -f /tmp/distrust_roots.sh
+#39 DONE 3.9s
+
+#40 [stage-0 36/37] RUN . /root/.venv/bin/activate && karotte check
+#40 1.054 Available tasks: 25
+#40 1.416 Available MCP tools:
+#40 1.416   - bash
+#40 1.416   - replace_in_file
+#40 1.416   - view_image_file
+#40 1.416   - view_lines_in_file
+#40 1.416 Loader path check passed.
+#40 1.424 Credential check passed.
+#40 1.443 Protected store permission check passed.
+#40 4.201 Environment permission checks passed.
+#40 4.202 Check passed.
+#40 DONE 4.9s
+
+#41 [stage-0 37/37] WORKDIR /workdir
+#41 DONE 0.0s
+
+#42 exporting to image
+#42 exporting layers
+#42 exporting layers 33.2s done
+#42 writing image sha256:8fb1d6bcd30d6664d2f0fe2e6646e2c2a4793d25284b05ce05e51706e7ce11ec done
+#42 naming to docker.io/library/karotte done
+#42 DONE 33.3s
+Environment container image built successfully.

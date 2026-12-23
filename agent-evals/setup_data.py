@@ -16,8 +16,10 @@ def main():
     scripts_dir = Path(__file__).resolve().parent / "scripts"
     sys.path.insert(0, str(scripts_dir))
     from prepare_serilog_data import main as prepare_serilog_data
+    from prepare_swe_sharp_data import main as prepare_swe_sharp_data
 
     prepare_serilog_data()
+    prepare_swe_sharp_data()
 
 
 if __name__ == "__main__":

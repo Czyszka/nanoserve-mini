@@ -123,10 +123,15 @@ status, not a task list. Update when work moves.
   jako `qwen4-35b-a3b`; Inkling zatrzymany. Baseline 12 serilog ×1:
   DeepSeek **9/12 (75%)**, Qwen4 **6/12 (50%)**, Qwen4 ~4× więcej tokenów
   i ~5× dłuższy czas (`results/raw/2026-12-22_qwen4_csharp_eval/`).
-  **Następny krok:** decyzja o powtórzeniach (5×) i rozszerzeniu na 6 repo
-  (bez Avalonii), strojenie harnessu pod Qwen4. **Otwarte:** patch harnessu
-  jako utrzymywany artefakt / upstream do `prose`; compose perliczki
-  zsynchronizowany z hostem (`a50444f`, Qwen4 `e4ff89d`/`9686d67`).
+  **Rozszerzenie C# na 6 repo (2026-12-23):** suita `swe_sharp` —
+  autofac, moq, messagepack, polly, restsharp, spectreconsole (12 zadań,
+  Avalonia wykluczona); walidacja offline gold **12/12 = 1.0**, pusty
+  **12/12 = 0.0** (`results/raw/2026-12-22_swe_sharp_6repo/`); obraz 11,5 GB
+  (7 SDK, runtime 3.1/6/7/8, cache 4,7 GB). `karotte tasks list` = 24 zadania.
+  **Następny krok:** baseline na 24 zadaniach / powtórzenia (5×), strojenie
+  harnessu pod Qwen4. **Otwarte:** patch harnessu jako utrzymywany artefakt /
+  upstream do `prose`; compose perliczki zsynchronizowany z hostem (`a50444f`,
+  Qwen4 `e4ff89d`/`9686d67`).
 - **#34 — observability/DCGM:** dashboard Phase 1 zwalidowany pod obciążeniem
   (2026-06-05, 18 paneli na realnych nazwach v0.20); prep DCGM gotowy
   2026-08-11 (exporter w compose + CSV liczników + scrape job + dashboardy

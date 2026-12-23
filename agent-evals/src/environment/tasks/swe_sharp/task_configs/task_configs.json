@@ -1,0 +1,98 @@
+[
+    {
+        "task_id": "autofac-1428",
+        "instance_id": "autofac__autofac-1428",
+        "repo": "autofac/Autofac",
+        "slug": "autofac",
+        "base_commit": "b222d0f635442dde23e219f14b2132932b028e81",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "autofac-1451",
+        "instance_id": "autofac__autofac-1451",
+        "repo": "autofac/Autofac",
+        "slug": "autofac",
+        "base_commit": "07cac9047f4059de2d72834042c9649cbd228085",
+        "sdk": "8.0.401"
+    },
+    {
+        "task_id": "messagepack-2056",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2056",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "44f79c1f3e23ff16ecadc22e8c135c449a1890ae",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "messagepack-2057",
+        "instance_id": "messagepack-csharp__messagepack-csharp-2057",
+        "repo": "MessagePack-CSharp/MessagePack-CSharp",
+        "slug": "messagepack",
+        "base_commit": "44f79c1f3e23ff16ecadc22e8c135c449a1890ae",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "moq-1079",
+        "instance_id": "devlooped__moq-1079",
+        "repo": "devlooped/moq",
+        "slug": "moq",
+        "base_commit": "53231362ec8e8d70af4fc63de2eacfa97cd9b6a3",
+        "sdk": "6.0.300"
+    },
+    {
+        "task_id": "moq-1081",
+        "instance_id": "devlooped__moq-1081",
+        "repo": "devlooped/moq",
+        "slug": "moq",
+        "base_commit": "5077cec3ff2a493fe8713541dd925f751bffdb2e",
+        "sdk": "6.0.300"
+    },
+    {
+        "task_id": "polly-2068",
+        "instance_id": "polly-2068",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "ef8459480e003e5eb97be8f05218cfdafde9e28a",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "polly-2164",
+        "instance_id": "polly-2164",
+        "repo": "App-vNext/Polly",
+        "slug": "polly",
+        "base_commit": "5d81f99ef5f523032c17b6b59b32d575ec9dfb06",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "restsharp-2021",
+        "instance_id": "restsharp__restsharp-2021",
+        "repo": "restsharp/RestSharp",
+        "slug": "restsharp",
+        "base_commit": "620a5576525ac9eab70bcc00337a15aa2750716c",
+        "sdk": "7.0.100"
+    },
+    {
+        "task_id": "restsharp-2241",
+        "instance_id": "restsharp__restsharp-2241",
+        "repo": "restsharp/RestSharp",
+        "slug": "restsharp",
+        "base_commit": "dd52ff6cd18cce2a74475f97374d431280ac10cf",
+        "sdk": "8.0.404"
+    },
+    {
+        "task_id": "spectreconsole-1531",
+        "instance_id": "spectreconsole__spectre-console-1531",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "c5e11626b521c47c45339d90ae7dcebc736a3224",
+        "sdk": "8.0.204"
+    },
+    {
+        "task_id": "spectreconsole-1552",
+        "instance_id": "spectreconsole__spectre-console-1552",
+        "repo": "spectreconsole/spectre.console",
+        "slug": "spectreconsole",
+        "base_commit": "0e2ed511a5cfa303ba99c97ebb3f36c50cfa526f",
+        "sdk": "8.0.204"
+    }
+]
