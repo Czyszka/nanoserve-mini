@@ -1,6 +1,6 @@
 # Krok 0 + porównania — Qwen4 w harnessie C# (bez Avalonii)
 
-**Status:** draft (2026-12-22; rozszerzenie 2026-12-23) — Cz. 0–4 wykonane
+**Status:** closed (2026-12-22; rozszerzenie i walidacja 2026-12-23) — Cz. 0–6 wykonane
 (Qwen4 w LiteLLM DP4×TP1, smoke `serilog-2116` = 1.0; baseline 12 serilog ×1:
 DeepSeek 9/12, Qwen4 6/12; runner z `--parallel` i transkryptami per przebieg).
 **Rozszerzenie C# na 6 repo (bez Avalonii) wykonane**:
