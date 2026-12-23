@@ -12,7 +12,12 @@ gold **12/12 = 1.0**, pusty **12/12 = 0.0**, offline; obraz 11,5 GB
 Strojenie (2026-12-23): kontekst 200k/160k i instrukcja z `dotnet build`/
 `dotnet test` — oba bez poprawy score na podzbiorze 4 zadań (2/4, przebiegi
 dłuższe), wycofane (`results/raw/2026-12-23_qwen4_tuning/NOTES.md`).
-Następny krok: diagnoza transkryptów niezaliczonych zadań, potem powtórzenia (5×).
+Diagnoza porażek (2026-12-23): 12 porażek Qwen4 to głównie hidden test patch
+z dokładnym kontraktem API spoza issue (compile-errory, walidacja restsharp,
+policy spectre); 9/12 porażek wspólnych z DeepSeekiem — nie błąd sędziego
+(`results/raw/2026-12-23_qwen4_failure_diagnosis/NOTES.md`).
+Następny krok: powtórzenia (5×) lub filtr zadań API-ambiguous / walidacja
+pozostałych ~85 zadań.
 **Kontekst:** #52, główny cel = harness C# (SWE-Sharp-Bench) z Qwen4; plan
 nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (kroki 0–3);
 pilot `serilog` w Karotte zamknięty (§2f, plan

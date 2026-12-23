@@ -132,8 +132,13 @@ status, not a task list. Update when work moves.
   **Strojenie (2026-12-23):** kontekst 200k/160k i instrukcja z
   `dotnet build`/`dotnet test` — oba bez poprawy score (2/4 na podzbiorze,
   dłuższe przebiegi), wycofane (`results/raw/2026-12-23_qwen4_tuning/`).
-  **Następny krok:** diagnoza transkryptów niezaliczonych zadań, potem
-  powtórzenia (5×).
+  **Diagnoza porażek (2026-12-23):** 12 porażek Qwen4 to głównie hidden test
+  patch kodujący dokładny kontrakt API spoza issue (compile-errory 1890/1906/
+  1908/1955/2055, walidacja restsharp, policy spectre) — te same testy padają
+  u DeepSeeka (9/12 wspólnych); złoty sędzia OK
+  (`results/raw/2026-12-23_qwen4_failure_diagnosis/NOTES.md`).
+  **Następny krok:** powtórzenia (5×) lub filtr zadań API-ambiguous /
+  walidacja pozostałych ~85 zadań.
   **Otwarte:** patch harnessu jako utrzymywany artefakt /
   upstream do `prose`; compose perliczki zsynchronizowany z hostem (`a50444f`,
   Qwen4 `e4ff89d`/`9686d67`).
