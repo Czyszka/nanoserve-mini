@@ -148,7 +148,8 @@ status, not a task list. Update when work moves.
   swe_sharp, 87 snapshotów), obraz 41,6 GB; `task_filter.json` (7 starych
   ambiguous) → 97 domyślnych (`results/raw/2026-12-23_swe_sharp_85/`).
   **Następny krok:** decyzja o włączeniu 80 nowych zadań do porównań i
-  ewentualne powtórzenia (5×).
+  ewentualne powtórzenia (5×). Podsumowanie etapu (materiał do dokumentacji):
+  `docs/project/2026-12-23-podsumowanie-harness-csharp-qwen4.md`.
   **Otwarte:** patch harnessu jako utrzymywany artefakt /
   upstream do `prose`; compose perliczki zsynchronizowany z hostem (`a50444f`,
   Qwen4 `e4ff89d`/`9686d67`).
