@@ -1,0 +1,46 @@
+{
+  "models": {
+    "qwen4-35b-a3b": {
+      "avg_elapsed_s": 1034.1,
+      "errors": 0,
+      "input_tokens": 47788040,
+      "mean_score": 0.5,
+      "output_tokens": 420232,
+      "runs": 4,
+      "scored_runs": 4,
+      "solved": 2,
+      "tasks": {
+        "autofac-1428": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "messagepack-2056": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        },
+        "serilog-1897": {
+          "repeats": 1,
+          "scores": [
+            1.0
+          ],
+          "solved": 1
+        },
+        "serilog-1955": {
+          "repeats": 1,
+          "scores": [
+            0.0
+          ],
+          "solved": 0
+        }
+      },
+      "tool_calls": 380
+    }
+  },
+  "total_runs": 4
+}

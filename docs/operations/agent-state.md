@@ -129,7 +129,11 @@ status, not a task list. Update when work moves.
   Avalonia wykluczona); walidacja offline gold **12/12 = 1.0**, pusty
   **12/12 = 0.0** (`results/raw/2026-12-22_swe_sharp_6repo/`); obraz 11,5 GB
   (7 SDK, runtime 3.1/6/7/8, cache 4,7 GB). `karotte tasks list` = 24 zadania.
-  **Następny krok:** powtórzenia (5×) i strojenie harnessu pod Qwen4.
+  **Strojenie (2026-12-23):** kontekst 200k/160k i instrukcja z
+  `dotnet build`/`dotnet test` — oba bez poprawy score (2/4 na podzbiorze,
+  dłuższe przebiegi), wycofane (`results/raw/2026-12-23_qwen4_tuning/`).
+  **Następny krok:** diagnoza transkryptów niezaliczonych zadań, potem
+  powtórzenia (5×).
   **Otwarte:** patch harnessu jako utrzymywany artefakt /
   upstream do `prose`; compose perliczki zsynchronizowany z hostem (`a50444f`,
   Qwen4 `e4ff89d`/`9686d67`).

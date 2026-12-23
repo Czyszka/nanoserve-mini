@@ -9,7 +9,10 @@ gold **12/12 = 1.0**, pusty **12/12 = 0.0**, offline; obraz 11,5 GB
 (7 SDK, runtime 3.1/6/7/8, cache 4,7 GB). Inkling zatrzymany.
 **Baseline 24 zadania ×1 (2026-12-23):** DeepSeek **15/24 (62,5%)**, Qwen4
 **12/24 (50%)**; na 12 nowych repo remis 6/12 (te same zadania).
-Następny krok: powtórzenia (5×) i strojenie harnessu pod Qwen4.
+Strojenie (2026-12-23): kontekst 200k/160k i instrukcja z `dotnet build`/
+`dotnet test` — oba bez poprawy score na podzbiorze 4 zadań (2/4, przebiegi
+dłuższe), wycofane (`results/raw/2026-12-23_qwen4_tuning/NOTES.md`).
+Następny krok: diagnoza transkryptów niezaliczonych zadań, potem powtórzenia (5×).
 **Kontekst:** #52, główny cel = harness C# (SWE-Sharp-Bench) z Qwen4; plan
 nadrzędny `docs/plans/2026-12-11-qwen4-claude-code-potok.md` (kroki 0–3);
 pilot `serilog` w Karotte zamknięty (§2f, plan
